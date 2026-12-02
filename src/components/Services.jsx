@@ -49,9 +49,8 @@ export default function Services() {
             return (
               <article
                 key={service.id}
-                className={`glass-card ${cardClass}`}
+                className={`glass-card card-pad ${cardClass}`}
                 style={{
-                  padding: '1.5rem',
                   borderTop: `2px solid ${accentColor}`,
                 }}
               >

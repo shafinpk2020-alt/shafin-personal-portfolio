@@ -27,22 +27,13 @@ function ProjectVisualPreview({ project }) {
           marginBottom: '1.15rem',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '0.7rem',
-            paddingBottom: '0.45rem',
-            borderBottom: '1px solid var(--border-subtle)',
-          }}
-        >
+        <div className="preview-header-row">
           <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-dev)' }}>
             PORTAL UI PREVIEW // 5 MODULES
           </span>
           <Users size={14} color="var(--accent-dev)" />
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.45rem' }}>
+        <div className="placement-modules-grid">
           {project.modules.map((mod) => (
             <div
               key={mod}
@@ -58,8 +49,8 @@ function ProjectVisualPreview({ project }) {
                 gap: '0.4rem',
               }}
             >
-              <span style={{ width: 6, height: 6, borderRadius: 99, background: 'var(--accent-dev)' }} />
-              {mod}
+              <span style={{ width: 6, height: 6, borderRadius: 99, background: 'var(--accent-dev)', flexShrink: 0 }} />
+              <span>{mod}</span>
             </div>
           ))}
         </div>
@@ -78,16 +69,7 @@ function ProjectVisualPreview({ project }) {
           marginBottom: '1.15rem',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '0.65rem',
-            paddingBottom: '0.45rem',
-            borderBottom: '1px solid var(--border-subtle)',
-          }}
-        >
+        <div className="preview-header-row">
           <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-sec)' }}>
             BLUEWATCH MINI-SOC // EVENT VIEW
           </span>
@@ -97,29 +79,11 @@ function ProjectVisualPreview({ project }) {
           </span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }} className="font-mono">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              padding: '0.4rem 0.6rem',
-              borderRadius: '0.45rem',
-              background: 'var(--bg-card)',
-              fontSize: '0.73rem',
-            }}
-          >
+          <div className="soc-log-row">
             <span style={{ color: 'var(--accent-sec)' }}>[LOG] Login Event Tracking</span>
             <span style={{ color: 'var(--text-muted)' }}>SQLite</span>
           </div>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              padding: '0.4rem 0.6rem',
-              borderRadius: '0.45rem',
-              background: 'var(--bg-card)',
-              fontSize: '0.73rem',
-            }}
-          >
+          <div className="soc-log-row">
             <span style={{ color: 'var(--accent-dev)' }}>[ALERT] Suspicious Login Check</span>
             <span style={{ color: 'var(--text-muted)' }}>Monitored</span>
           </div>
@@ -131,19 +95,10 @@ function ProjectVisualPreview({ project }) {
   if (project.visualType === 'ai-yoga') {
     return (
       <div
-        style={{
-          background: 'var(--bg-inset)',
-          border: '1px solid var(--accent-highlight-border)',
-          borderRadius: '0.8rem',
-          padding: '0.9rem',
-          marginBottom: '1.15rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.85rem',
-        }}
+        className="preview-summary-box"
+        style={{ border: '1px solid var(--accent-highlight-border)' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', minWidth: 0 }}>
           <span
             style={{
               width: 38,
@@ -153,11 +108,12 @@ function ProjectVisualPreview({ project }) {
               placeItems: 'center',
               background: 'var(--accent-highlight-soft)',
               color: 'var(--accent-highlight)',
+              flexShrink: 0,
             }}
           >
             <BrainCircuit size={20} />
           </span>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-highlight)' }}>
               AI / COMPUTER VISION
             </div>
@@ -173,19 +129,10 @@ function ProjectVisualPreview({ project }) {
 
   return (
     <div
-      style={{
-        background: 'var(--bg-inset)',
-        border: '1px solid var(--accent-dev-border)',
-        borderRadius: '0.8rem',
-        padding: '0.9rem',
-        marginBottom: '1.15rem',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '0.85rem',
-      }}
+      className="preview-summary-box"
+      style={{ border: '1px solid var(--accent-dev-border)' }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', minWidth: 0 }}>
         <span
           style={{
             width: 38,
@@ -195,11 +142,12 @@ function ProjectVisualPreview({ project }) {
             placeItems: 'center',
             background: 'var(--accent-dev-soft)',
             color: 'var(--accent-dev)',
+            flexShrink: 0,
           }}
         >
           <FileCode2 size={20} />
         </span>
-        <div>
+        <div style={{ minWidth: 0 }}>
           <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-dev)' }}>
             PYTHON EXTRACTION
           </div>
@@ -218,12 +166,18 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
+    if (!selectedProject) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setSelectedProject(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProject]);
 
   const filtered = PROJECTS.filter((p) => {
     if (filter === 'all') return true;
@@ -233,16 +187,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: '1.25rem',
-            marginBottom: '2.5rem',
-          }}
-        >
+        <div className="section-header-row">
           <div className="section-header" style={{ marginBottom: 0 }}>
             <span className="section-eyebrow">03 / FEATURED PROJECTS</span>
             <h2 className="section-title">Development &amp; Security Projects</h2>
@@ -254,15 +199,7 @@ export default function Projects() {
           <div
             role="group"
             aria-label="Filter projects by category"
-            style={{
-              display: 'inline-flex',
-              flexWrap: 'wrap',
-              gap: '0.4rem',
-              padding: '0.35rem',
-              borderRadius: '0.75rem',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-            }}
+            className="filter-bar"
           >
             {[
               { key: 'all', label: 'All Projects' },
@@ -276,15 +213,7 @@ export default function Projects() {
                   key={tab.key}
                   type="button"
                   onClick={() => setFilter(tab.key)}
-                  style={{
-                    padding: '0.45rem 0.85rem',
-                    borderRadius: '0.52rem',
-                    border: 'none',
-                    fontSize: '0.82rem',
-                    fontWeight: 600,
-                    background: active ? 'var(--accent-dev-soft)' : 'transparent',
-                    color: active ? 'var(--accent-dev)' : 'var(--text-secondary)',
-                  }}
+                  className={`filter-tab${active ? ' is-active-dev' : ''}`}
                 >
                   {tab.label}
                 </button>
@@ -308,9 +237,8 @@ export default function Projects() {
             return (
               <article
                 key={project.id}
-                className={`glass-card ${cardClass}`}
+                className={`glass-card card-pad ${cardClass}`}
                 style={{
-                  padding: '1.6rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',

@@ -24,12 +24,18 @@ export default function ResumeAndProfiles() {
   const [previewMode, setPreviewMode] = useState('pdf'); // 'pdf' | 'summary'
 
   useEffect(() => {
+    if (!previewOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setPreviewOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [previewOpen]);
 
   const allSkillCategories = [
     ...SKILL_DOMAINS.development.categories,
@@ -40,22 +46,14 @@ export default function ResumeAndProfiles() {
     <section id="resume" className="section section-alt">
       <div className="container">
         <div
-          className="glass-card"
+          className="glass-card resume-card"
           style={{
-            padding: '2rem',
             background:
               'linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%)',
             borderColor: 'var(--accent-dev-border)',
           }}
         >
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '2rem',
-              alignItems: 'center',
-            }}
-          >
+          <div className="resume-split-grid">
             <div>
               <span className="section-eyebrow">09 / RESUME &amp; PROFILES</span>
               <h2 className="section-title" style={{ marginBottom: '0.7rem' }}>
@@ -88,29 +86,30 @@ export default function ResumeAndProfiles() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gap: '0.75rem' }}>
+            <div style={{ display: 'grid', gap: '0.75rem', minWidth: 0 }}>
               <a
                 href={PROFILE.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass-card card-dev"
                 style={{
-                  padding: '0.95rem 1.15rem',
+                  padding: '0.95rem 1.05rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
+                  gap: '0.75rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                  <Github size={20} color="var(--accent-dev)" />
-                  <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
+                  <Github size={20} color="var(--accent-dev)" style={{ flexShrink: 0 }} />
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>GitHub Profile</div>
-                    <div className="font-mono" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
+                    <div className="font-mono break-anywhere" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
                       github.com/shafinpk2020-alt
                     </div>
                   </div>
                 </div>
-                <ExternalLink size={16} color="var(--text-muted)" />
+                <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
               </a>
 
               <a
@@ -119,44 +118,46 @@ export default function ResumeAndProfiles() {
                 rel="noopener noreferrer"
                 className="glass-card card-sec"
                 style={{
-                  padding: '0.95rem 1.15rem',
+                  padding: '0.95rem 1.05rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
+                  gap: '0.75rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                  <Linkedin size={20} color="var(--accent-sec)" />
-                  <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
+                  <Linkedin size={20} color="var(--accent-sec)" style={{ flexShrink: 0 }} />
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>LinkedIn Profile</div>
-                    <div className="font-mono" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
+                    <div className="font-mono break-anywhere" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
                       linkedin.com/in/mohammed-shafin-pk-206096371
                     </div>
                   </div>
                 </div>
-                <ExternalLink size={16} color="var(--text-muted)" />
+                <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
               </a>
 
               <a
                 href={`mailto:${PROFILE.contact.email}`}
                 className="glass-card card-hybrid"
                 style={{
-                  padding: '0.95rem 1.15rem',
+                  padding: '0.95rem 1.05rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
+                  gap: '0.75rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                  <Mail size={20} color="var(--accent-highlight)" />
-                  <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
+                  <Mail size={20} color="var(--accent-highlight)" style={{ flexShrink: 0 }} />
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Email Contact</div>
-                    <div className="font-mono" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
+                    <div className="font-mono break-anywhere" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
                       {PROFILE.contact.email}
                     </div>
                   </div>
                 </div>
-                <ExternalLink size={16} color="var(--text-muted)" />
+                <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
               </a>
             </div>
           </div>
@@ -251,13 +252,13 @@ export default function ResumeAndProfiles() {
                 <iframe
                   src={PROFILE.resumeFile}
                   title="Mohammed Shafin PK Uploaded Resume PDF"
-                  style={{ width: '100%', height: '65vh', border: 'none', display: 'block' }}
+                  className="resume-iframe"
                 />
               </div>
             ) : (
               <div
                 style={{
-                  padding: '1.35rem',
+                  padding: '1.15rem',
                   borderRadius: '0.85rem',
                   background: 'var(--bg-inset)',
                   border: '1px solid var(--border-subtle)',
@@ -271,7 +272,7 @@ export default function ResumeAndProfiles() {
                   <div style={{ color: 'var(--accent-dev)', fontWeight: 600, marginBottom: '0.3rem' }}>
                     {PROFILE.role}
                   </div>
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
+                  <div className="break-anywhere" style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
                     {PROFILE.contact.location} • {PROFILE.contact.phone} • {PROFILE.contact.email}
                   </div>
                 </div>

@@ -16,22 +16,13 @@ export default function HybridShowcase() {
           </p>
         </div>
 
-        <div
-          className="glass-card"
-          style={{
-            padding: '2rem 1.5rem',
-            position: 'relative',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="glass-card fusion-outer-card">
           <div className="fusion-split-layout">
             {/* LEFT: Web Development */}
             <div
-              className="glass-card card-dev"
+              className="glass-card card-dev fusion-domain-card"
               style={{
-                padding: '1.5rem',
                 borderLeft: '3px solid var(--accent-dev)',
-                background: 'var(--bg-inset)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.1rem' }}>
@@ -44,11 +35,12 @@ export default function HybridShowcase() {
                     placeItems: 'center',
                     background: 'var(--accent-dev-soft)',
                     color: 'var(--accent-dev)',
+                    flexShrink: 0,
                   }}
                 >
                   <Code2 size={20} />
                 </span>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-dev)' }}>
                     DEVELOP DOMAIN
                   </span>
@@ -57,28 +49,11 @@ export default function HybridShowcase() {
               </div>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.65rem' }}>
                 {HYBRID_SHOWCASE.leftItems.map((item) => (
-                  <li
-                    key={item}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '0.65rem 0.85rem',
-                      borderRadius: '0.6rem',
-                      background: 'var(--bg-card)',
-                      border: '1px solid var(--border-subtle)',
-                      fontSize: '0.92rem',
-                      fontWeight: 500,
-                    }}
-                  >
+                  <li key={item} className="fusion-list-item">
                     <span>{item}</span>
                     <span
-                      style={{
-                        width: 8,
-                        height: 8,
-                        borderRadius: 99,
-                        background: 'var(--accent-dev)',
-                      }}
+                      className="fusion-list-dot"
+                      style={{ background: 'var(--accent-dev)' }}
                       aria-hidden="true"
                     />
                   </li>
@@ -139,11 +114,9 @@ export default function HybridShowcase() {
 
             {/* RIGHT: Cybersecurity */}
             <div
-              className="glass-card card-sec"
+              className="glass-card card-sec fusion-domain-card"
               style={{
-                padding: '1.5rem',
                 borderRight: '3px solid var(--accent-sec)',
-                background: 'var(--bg-inset)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.1rem' }}>
@@ -156,11 +129,12 @@ export default function HybridShowcase() {
                     placeItems: 'center',
                     background: 'var(--accent-sec-soft)',
                     color: 'var(--accent-sec)',
+                    flexShrink: 0,
                   }}
                 >
                   <ShieldCheck size={20} />
                 </span>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-sec)' }}>
                     SECURE DOMAIN
                   </span>
@@ -169,30 +143,13 @@ export default function HybridShowcase() {
               </div>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.65rem' }}>
                 {HYBRID_SHOWCASE.rightItems.map((item) => (
-                  <li
-                    key={item}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '0.65rem 0.85rem',
-                      borderRadius: '0.6rem',
-                      background: 'var(--bg-card)',
-                      border: '1px solid var(--border-subtle)',
-                      fontSize: '0.92rem',
-                      fontWeight: 500,
-                    }}
-                  >
+                  <li key={item} className="fusion-list-item">
                     <span
-                      style={{
-                        width: 8,
-                        height: 8,
-                        borderRadius: 99,
-                        background: 'var(--accent-sec)',
-                      }}
+                      className="fusion-list-dot"
+                      style={{ background: 'var(--accent-sec)' }}
                       aria-hidden="true"
                     />
-                    <span>{item}</span>
+                    <span style={{ textAlign: 'right' }}>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -200,51 +157,6 @@ export default function HybridShowcase() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        .fusion-split-layout {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
-          align-items: center;
-        }
-        .fusion-center-bridge {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding-block: 0.75rem;
-        }
-        .fusion-svg-desktop {
-          display: none;
-        }
-        .fusion-core-pill {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 0.45rem;
-          padding: 1rem 1.35rem;
-          border-radius: 1rem;
-          background: linear-gradient(135deg, var(--accent-dev-soft), var(--accent-highlight-soft), var(--accent-sec-soft));
-          border: 1px solid var(--accent-highlight-border);
-          box-shadow: 0 0 26px rgba(139, 92, 246, 0.22);
-        }
-        @media (min-width: 960px) {
-          .fusion-split-layout {
-            grid-template-columns: 1fr 220px 1fr;
-            gap: 0.5rem;
-          }
-          .fusion-svg-desktop {
-            display: block;
-          }
-          .fusion-core-pill {
-            position: absolute;
-            padding: 0.85rem 1rem;
-            max-width: 170px;
-          }
-        }
-      `}</style>
     </section>
   );
 }

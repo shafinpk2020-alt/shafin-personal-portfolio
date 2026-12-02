@@ -35,6 +35,10 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#080D18' : '#F4F7FB');
+    }
     try {
       localStorage.setItem('shafin-theme', theme);
     } catch {
@@ -67,13 +71,16 @@ export default function App() {
   };
 
   return (
-    <div id="top">
+    <div id="top" className="app-shell">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
         activeSection={activeSection}
       />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <HybridShowcase />

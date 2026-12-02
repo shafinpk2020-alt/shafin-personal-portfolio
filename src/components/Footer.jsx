@@ -15,15 +15,7 @@ export default function Footer() {
       }}
     >
       <div className="container">
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '2rem',
-            paddingBottom: '2rem',
-            borderBottom: '1px solid rgba(148, 163, 184, 0.12)',
-          }}
-        >
+        <div className="footer-grid">
           {/* Brand Column */}
           <div>
             <a
@@ -62,16 +54,7 @@ export default function Footer() {
             >
               NAVIGATION
             </div>
-            <ul
-              style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: 0,
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(100px, 1fr))',
-                gap: '0.45rem 1rem',
-              }}
-            >
+            <ul className="footer-nav-list">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -9,6 +9,7 @@ import {
   MapPin,
   Phone,
   Send,
+  X,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -19,11 +20,40 @@ const INITIAL_FORM = {
   message: '',
 };
 
+const GOOGLE_FORM_ACTION =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfE7omA9sRPOxPY7EuTUCj2MeCYlCoimTkiakMRP4eZaaSjbQ/formResponse';
+const GOOGLE_FORM_VIEW_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfE7omA9sRPOxPY7EuTUCj2MeCYlCoimTkiakMRP4eZaaSjbQ/viewform';
+
+const GOOGLE_FORM_FIELDS = {
+  fullName: 'entry.1077408053',
+  email: 'entry.1065962161',
+  subject: 'entry.1143227313',
+  message: 'entry.195995741',
+};
+
 export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState({ type: 'idle', message: '', referenceId: null });
+  const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [submitting, setSubmitting] = useState(false);
+  const [confirmationPopup, setConfirmationPopup] = useState(null);
+
+  useEffect(() => {
+    if (!confirmationPopup) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setConfirmationPopup(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [confirmationPopup]);
 
   const validate = () => {
     const next = {};
@@ -59,44 +89,40 @@ export default function Contact() {
       setStatus({
         type: 'error',
         message: 'Please fix the highlighted fields before submitting.',
-        referenceId: null,
       });
       return;
     }
 
     setSubmitting(true);
-    setStatus({ type: 'idle', message: '', referenceId: null });
+    setStatus({ type: 'idle', message: '' });
 
     try {
-      const res = await fetch('/api/contact', {
+      const submittedSnapshot = {
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+      };
+
+      const payload = new URLSearchParams();
+      payload.append(GOOGLE_FORM_FIELDS.fullName, submittedSnapshot.fullName);
+      payload.append(GOOGLE_FORM_FIELDS.email, submittedSnapshot.email);
+      payload.append(GOOGLE_FORM_FIELDS.subject, submittedSnapshot.subject);
+      payload.append(GOOGLE_FORM_FIELDS.message, form.message.trim());
+
+      // Google Forms does not return CORS headers, so no-cors submits the form payload directly from the browser.
+      await fetch(GOOGLE_FORM_ACTION, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: form.fullName.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim(),
-          message: form.message.trim(),
-        }),
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        },
+        body: payload.toString(),
       });
 
-      const data = await res.json().catch(() => null);
-
-      if (!res.ok || !data || data.success !== true) {
-        const errorText =
-          (data && data.error) ||
-          `Server returned status ${res.status}. Your message was not recorded.`;
-        setStatus({
-          type: 'server-error',
-          message: errorText,
-          referenceId: null,
-        });
-        return;
-      }
-
+      setConfirmationPopup(submittedSnapshot);
       setStatus({
         type: 'success',
-        message: 'Your message has been validated and recorded successfully.',
-        referenceId: data.referenceId,
+        message: 'Your message has been sent via Google Forms. Thank you for reaching out!',
       });
       setForm(INITIAL_FORM);
       setErrors({});
@@ -104,8 +130,7 @@ export default function Contact() {
       setStatus({
         type: 'server-error',
         message:
-          'Unable to reach the contact backend right now. No fake confirmation was recorded—please use Email Me directly below.',
-        referenceId: null,
+          'Unable to reach Google Forms right now. Please open the form directly or use Email Me below.',
       });
     } finally {
       setSubmitting(false);
@@ -148,14 +173,13 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="grid-2" style={{ gap: '2rem', alignItems: 'start' }}>
+        <div className="contact-grid">
           {/* Left: Direct Contact Details & Quick Actions */}
           <div
+            className="contact-panel"
             style={{
               background: 'rgba(18, 30, 48, 0.78)',
               border: '1px solid rgba(148, 163, 184, 0.18)',
-              borderRadius: '1rem',
-              padding: '1.75rem',
             }}
           >
             <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#F8FAFC', marginBottom: '0.35rem' }}>
@@ -166,28 +190,29 @@ export default function Contact() {
             </p>
 
             <div style={{ display: 'grid', gap: '0.95rem', marginBottom: '1.6rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <MapPin size={18} color="#38BDF8" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                <MapPin size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                 <span style={{ color: '#CBD5E1', fontSize: '0.94rem' }}>{PROFILE.contact.location}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <Mail size={18} color="#22D3A6" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                <Mail size={18} color="#22D3A6" style={{ flexShrink: 0 }} />
                 <a
                   href={`mailto:${PROFILE.contact.email}`}
+                  className="break-anywhere"
                   style={{ color: '#F8FAFC', fontSize: '0.94rem' }}
                 >
                   {PROFILE.contact.email}
                 </a>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <Phone size={18} color="#38BDF8" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                <Phone size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                 <a href={PROFILE.contact.phoneHref} style={{ color: '#F8FAFC', fontSize: '0.94rem' }}>
                   {PROFILE.contact.phone}
                 </a>
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
+            <div className="contact-actions-grid">
               <a
                 href={`mailto:${PROFILE.contact.email}`}
                 className="btn btn-primary btn-sm"
@@ -248,11 +273,10 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
+            className="contact-panel"
             style={{
               background: 'rgba(18, 30, 48, 0.78)',
               border: '1px solid rgba(148, 163, 184, 0.18)',
-              borderRadius: '1rem',
-              padding: '1.75rem',
               display: 'grid',
               gap: '1rem',
             }}
@@ -378,14 +402,7 @@ export default function Contact() {
                 }}
               >
                 <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: '0.1rem' }} />
-                <div>
-                  <div>{status.message}</div>
-                  {status.referenceId && (
-                    <div className="font-mono" style={{ fontSize: '0.76rem', marginTop: '0.25rem' }}>
-                      Reference ID: {status.referenceId}
-                    </div>
-                  )}
-                </div>
+                <div>{status.message}</div>
               </div>
             )}
 
@@ -409,19 +426,34 @@ export default function Contact() {
                   <span>{status.message}</span>
                 </div>
                 {status.type === 'server-error' && (
-                  <a
-                    href={mailtoFallback}
-                    className="btn btn-sm"
-                    style={{
-                      alignSelf: 'flex-start',
-                      background: 'rgba(56, 189, 248, 0.18)',
-                      color: '#38BDF8',
-                      borderColor: 'rgba(56, 189, 248, 0.35)',
-                    }}
-                  >
-                    <Mail size={14} />
-                    Open in Email App Instead
-                  </a>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+                    <a
+                      href={GOOGLE_FORM_VIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm"
+                      style={{
+                        background: 'rgba(34, 211, 166, 0.16)',
+                        color: '#22D3A6',
+                        borderColor: 'rgba(34, 211, 166, 0.35)',
+                      }}
+                    >
+                      <ExternalLink size={14} />
+                      Open Google Form
+                    </a>
+                    <a
+                      href={mailtoFallback}
+                      className="btn btn-sm"
+                      style={{
+                        background: 'rgba(56, 189, 248, 0.18)',
+                        color: '#38BDF8',
+                        borderColor: 'rgba(56, 189, 248, 0.35)',
+                      }}
+                    >
+                      <Mail size={14} />
+                      Open in Email App Instead
+                    </a>
+                  </div>
                 )}
               </div>
             )}
@@ -442,6 +474,93 @@ export default function Contact() {
           </form>
         </div>
       </div>
+
+      {confirmationPopup && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-confirmation-title"
+          onClick={() => setConfirmationPopup(null)}
+        >
+          <div
+            className="modal-panel"
+            style={{ maxWidth: '480px', position: 'relative', textAlign: 'center' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setConfirmationPopup(null)}
+              aria-label="Close confirmation popup"
+              style={{ position: 'absolute', top: '1.1rem', right: '1.1rem' }}
+            >
+              <X size={18} />
+            </button>
+
+            <div
+              style={{
+                width: '56px',
+                height: '56px',
+                borderRadius: '999px',
+                margin: '0 auto 1rem',
+                display: 'grid',
+                placeItems: 'center',
+                background: 'var(--accent-sec-soft)',
+                border: '1px solid var(--accent-sec-border)',
+                color: 'var(--accent-sec)',
+              }}
+            >
+              <CheckCircle2 size={28} />
+            </div>
+
+            <h3
+              id="contact-confirmation-title"
+              style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}
+            >
+              Message Submitted!
+            </h3>
+            <p
+              className="break-anywhere"
+              style={{
+                margin: '0 0 1.15rem',
+                color: 'var(--text-secondary)',
+                fontSize: '0.93rem',
+              }}
+            >
+              Thank you, <strong style={{ color: 'var(--text-main)' }}>{confirmationPopup.fullName}</strong>. Your inquiry has been sent successfully and I&apos;ll reply to{' '}
+              <strong style={{ color: 'var(--text-main)' }}>{confirmationPopup.email}</strong> soon.
+            </p>
+
+            <div
+              style={{
+                textAlign: 'left',
+                padding: '0.85rem 1rem',
+                borderRadius: '0.75rem',
+                background: 'var(--bg-inset)',
+                border: '1px solid var(--border-subtle)',
+                fontSize: '0.84rem',
+                color: 'var(--text-secondary)',
+                marginBottom: '1.35rem',
+              }}
+            >
+              <div>
+                <strong style={{ color: 'var(--text-main)' }}>Subject:</strong>{' '}
+                {confirmationPopup.subject}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+              onClick={() => setConfirmationPopup(null)}
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

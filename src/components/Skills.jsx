@@ -35,9 +35,8 @@ export default function Skills() {
     return (
       <div
         key={domain.id}
-        className={`glass-card ${isDev ? 'card-dev' : 'card-sec'}`}
+        className={`glass-card card-pad ${isDev ? 'card-dev' : 'card-sec'}`}
         style={{
-          padding: '1.65rem',
           borderTop: `3px solid ${accentColor}`,
         }}
       >
@@ -52,15 +51,16 @@ export default function Skills() {
               background: softBg,
               color: accentColor,
               border: `1px solid ${borderCol}`,
+              flexShrink: 0,
             }}
           >
             {isDev ? <Layers size={20} /> : <Shield size={20} />}
           </span>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span className="font-mono" style={{ fontSize: '0.74rem', color: accentColor, fontWeight: 600 }}>
               {domain.title}
             </span>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>{domain.shortTitle}</h3>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>{domain.shortTitle}</h3>
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export default function Skills() {
           {domain.subtitle}
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {domain.categories.map((cat) => {
             const Icon = CATEGORY_ICONS[cat.name] || Code2;
             const visibleItems = cat.items.filter(
@@ -77,15 +77,7 @@ export default function Skills() {
             if (visibleItems.length === 0) return null;
 
             return (
-              <div
-                key={cat.name}
-                style={{
-                  padding: '1rem',
-                  borderRadius: '0.8rem',
-                  background: 'var(--bg-inset)',
-                  border: '1px solid var(--border-subtle)',
-                }}
-              >
+              <div key={cat.name} className="skills-category-box">
                 <div
                   style={{
                     display: 'flex',
@@ -97,7 +89,7 @@ export default function Skills() {
                     color: 'var(--text-main)',
                   }}
                 >
-                  <Icon size={15} color={accentColor} />
+                  <Icon size={15} color={accentColor} style={{ flexShrink: 0 }} />
                   <span>{cat.name}</span>
                 </div>
 
@@ -107,16 +99,9 @@ export default function Skills() {
                     return (
                       <div
                         key={item.name}
+                        className="skill-pill"
                         style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.45rem',
-                          padding: '0.42rem 0.72rem',
-                          borderRadius: '0.55rem',
-                          background: 'var(--bg-card)',
                           border: `1px solid ${isProject ? borderCol : 'var(--border-subtle)'}`,
-                          fontSize: '0.85rem',
-                          fontWeight: 500,
                         }}
                       >
                         <span
@@ -125,6 +110,7 @@ export default function Skills() {
                             height: 7,
                             borderRadius: 99,
                             background: isProject ? accentColor : 'var(--text-muted)',
+                            flexShrink: 0,
                           }}
                           aria-hidden="true"
                         />
@@ -153,16 +139,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section section-alt">
       <div className="container">
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: '1.25rem',
-            marginBottom: '2.5rem',
-          }}
-        >
+        <div className="section-header-row">
           <div className="section-header" style={{ marginBottom: 0 }}>
             <span className="section-eyebrow">02 / TECHNICAL SKILLS</span>
             <h2 className="section-title">Two Connected Technical Domains</h2>
@@ -175,15 +152,7 @@ export default function Skills() {
           <div
             role="group"
             aria-label="Filter skills by experience origin"
-            style={{
-              display: 'inline-flex',
-              flexWrap: 'wrap',
-              gap: '0.4rem',
-              padding: '0.35rem',
-              borderRadius: '0.75rem',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-            }}
+            className="filter-bar"
           >
             {[
               { key: 'all', label: 'All Skills' },
@@ -196,16 +165,7 @@ export default function Skills() {
                   key={tab.key}
                   type="button"
                   onClick={() => setOriginFilter(tab.key)}
-                  style={{
-                    padding: '0.45rem 0.85rem',
-                    borderRadius: '0.52rem',
-                    border: 'none',
-                    fontSize: '0.82rem',
-                    fontWeight: 600,
-                    background: active ? 'var(--accent-dev-soft)' : 'transparent',
-                    color: active ? 'var(--accent-dev)' : 'var(--text-secondary)',
-                    transition: 'background-color 0.2s ease, color 0.2s ease',
-                  }}
+                  className={`filter-tab${active ? ' is-active-dev' : ''}`}
                 >
                   {tab.label}
                 </button>

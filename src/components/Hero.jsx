@@ -17,42 +17,14 @@ import { HERO_IDENTITY_CARDS, PROFILE } from '../data/portfolioData';
 export default function Hero() {
   return (
     <section id="home" className="hero-section cyber-grid-bg">
-      <div
-        className="hero-orb"
-        style={{
-          width: 420,
-          height: 420,
-          top: '-100px',
-          left: '-90px',
-          background: 'var(--accent-dev)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="hero-orb"
-        style={{
-          width: 380,
-          height: 380,
-          bottom: '-80px',
-          right: '-80px',
-          background: 'var(--accent-sec)',
-        }}
-        aria-hidden="true"
-      />
+      <div className="hero-orb hero-orb-dev" aria-hidden="true" />
+      <div className="hero-orb hero-orb-sec" aria-hidden="true" />
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div className="hero-grid">
           {/* Left Column: Identity, Headline & CTAs */}
           <div>
-            <div
-              style={{
-                display: 'inline-flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: '0.6rem',
-                marginBottom: '1.15rem',
-              }}
-            >
+            <div className="hero-badges-row">
               <span className="badge badge-sec" style={{ padding: '0.38rem 0.85rem' }}>
                 <span className="status-dot" aria-hidden="true" />
                 {PROFILE.availability}
@@ -76,59 +48,18 @@ export default function Hero() {
               {PROFILE.greeting}
             </p>
 
-            <h1
-              style={{
-                fontSize: 'clamp(2.15rem, 4.8vw, 3.55rem)',
-                fontWeight: 800,
-                letterSpacing: '-0.025em',
-                marginBottom: '0.6rem',
-              }}
-            >
-              {PROFILE.name}
-            </h1>
+            <h1 className="hero-title">{PROFILE.name}</h1>
 
-            <p
-              style={{
-                margin: '0 0 0.85rem',
-                fontSize: 'clamp(1.05rem, 2vw, 1.25rem)',
-                fontWeight: 600,
-                color: 'var(--accent-sec)',
-              }}
-            >
-              {PROFILE.role}
-            </p>
+            <p className="hero-role">{PROFILE.role}</p>
 
-            <h2
-              className="text-gradient-fusion"
-              style={{
-                fontSize: 'clamp(1.25rem, 2.3vw, 1.65rem)',
-                fontWeight: 700,
-                marginBottom: '1rem',
-              }}
-            >
+            <h2 className="text-gradient-fusion hero-headline">
               &ldquo;{PROFILE.headline}&rdquo;
             </h2>
 
-            <p
-              style={{
-                color: 'var(--text-secondary)',
-                fontSize: '1.02rem',
-                maxWidth: '610px',
-                margin: '0 0 1.65rem',
-              }}
-            >
-              {PROFILE.heroDescription}
-            </p>
+            <p className="hero-description">{PROFILE.heroDescription}</p>
 
             {/* Action Buttons */}
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '0.8rem',
-                marginBottom: '1.65rem',
-              }}
-            >
+            <div className="hero-actions">
               <a href="#projects" className="btn btn-primary">
                 Explore My Projects
                 <ArrowRight size={17} />
@@ -256,25 +187,16 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Sophisticated Developer Workstation + Security Network Illustration */}
-          <div className="glass-card" style={{ padding: '1.35rem', position: 'relative' }}>
+          <div className="glass-card hero-panel">
             {/* Top Window Bar */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                paddingBottom: '0.9rem',
-                marginBottom: '1rem',
-                borderBottom: '1px solid var(--border-subtle)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#38BDF8' }} />
-                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#22D3A6' }} />
-                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#8B5CF6' }} />
+            <div className="hero-panel-bar">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
+                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#38BDF8', flexShrink: 0 }} />
+                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#22D3A6', flexShrink: 0 }} />
+                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#8B5CF6', flexShrink: 0 }} />
                 <span
-                  className="font-mono"
-                  style={{ marginLeft: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                  className="font-mono break-anywhere"
+                  style={{ marginLeft: '0.35rem', fontSize: '0.74rem', color: 'var(--text-muted)' }}
                 >
                   shafin-workspace // fusion.arch
                 </span>
@@ -291,19 +213,12 @@ export default function Hero() {
                 background: 'var(--bg-inset)',
                 borderRadius: '0.85rem',
                 border: '1px solid var(--border-subtle)',
-                padding: '1.15rem',
+                padding: '1rem',
                 marginBottom: '1rem',
               }}
             >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: '0.75rem',
-                }}
-              >
-                <span className="font-mono" style={{ fontSize: '0.76rem', color: 'var(--accent-dev)' }}>
+              <div className="hero-stack-header">
+                <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-dev)' }}>
                   01 / APPLICATION STACK
                 </span>
                 <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -315,10 +230,11 @@ export default function Hero() {
                 className="font-mono"
                 style={{
                   margin: 0,
-                  fontSize: '0.78rem',
+                  fontSize: '0.76rem',
                   lineHeight: 1.65,
                   color: 'var(--text-secondary)',
                   overflowX: 'auto',
+                  maxWidth: '100%',
                 }}
               >
                 <code>
@@ -339,18 +255,11 @@ export default function Hero() {
                 background: 'var(--bg-inset)',
                 borderRadius: '0.85rem',
                 border: '1px solid var(--border-subtle)',
-                padding: '1rem 1.15rem',
+                padding: '1rem',
               }}
             >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: '0.7rem',
-                }}
-              >
-                <span className="font-mono" style={{ fontSize: '0.76rem', color: 'var(--accent-sec)' }}>
+              <div className="hero-stack-header">
+                <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-sec)' }}>
                   02 / SECURITY &amp; MONITORING LAYER
                 </span>
                 <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -518,14 +427,7 @@ export default function Hero() {
             </div>
 
             {/* Bottom Summary Pills */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: '0.75rem',
-                marginTop: '1rem',
-              }}
-            >
+            <div className="hero-pills-grid">
               <div
                 style={{
                   padding: '0.7rem 0.85rem',

@@ -18,7 +18,7 @@ export default function ExperienceAndEducation() {
       {/* Internship Experience & Education */}
       <section id="experience" className="section">
         <div className="container">
-          <div className="grid-2" style={{ gap: '2.5rem', alignItems: 'start' }}>
+          <div className="exp-edu-grid">
             {/* Vertical Timeline: Internship Experience */}
             <div>
               <div className="section-header" style={{ marginBottom: '2rem' }}>
@@ -30,7 +30,7 @@ export default function ExperienceAndEducation() {
                 {INTERNSHIP_EXPERIENCE.map((exp) => (
                   <div key={exp.id} className="timeline-item">
                     <span className="timeline-node sec" aria-hidden="true" />
-                    <div className="glass-card card-sec" style={{ padding: '1.5rem' }}>
+                    <div className="glass-card card-pad card-sec">
                       <div
                         style={{
                           display: 'flex',
@@ -79,8 +79,9 @@ export default function ExperienceAndEducation() {
                           paddingTop: '0.75rem',
                           borderTop: '1px solid var(--border-subtle)',
                           display: 'flex',
+                          flexWrap: 'wrap',
                           alignItems: 'center',
-                          gap: '0.5rem',
+                          gap: '0.35rem 0.5rem',
                           fontSize: '0.84rem',
                           color: 'var(--text-main)',
                         }}
@@ -107,10 +108,7 @@ export default function ExperienceAndEducation() {
                 {EDUCATION_TIMELINE.map((edu) => (
                   <div key={edu.id} className="timeline-item">
                     <span className={`timeline-node ${edu.current ? 'sec' : ''}`} aria-hidden="true" />
-                    <div
-                      className={`glass-card ${edu.current ? 'card-dev' : ''}`}
-                      style={{ padding: '1.35rem 1.5rem' }}
-                    >
+                    <div className={`glass-card card-pad ${edu.current ? 'card-dev' : ''}`}>
                       <div
                         style={{
                           display: 'flex',

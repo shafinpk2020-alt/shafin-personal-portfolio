@@ -12,16 +12,7 @@ export default function Certifications() {
   return (
     <section id="certifications" className="section section-alt">
       <div className="container">
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: '1.25rem',
-            marginBottom: '2.5rem',
-          }}
-        >
+        <div className="section-header-row">
           <div className="section-header" style={{ marginBottom: 0 }}>
             <span className="section-eyebrow">04 / CERTIFICATIONS &amp; PROFESSIONAL LEARNING</span>
             <h2 className="section-title">Verified Credentials &amp; Coursework</h2>
@@ -33,15 +24,7 @@ export default function Certifications() {
           <div
             role="group"
             aria-label="Filter certifications"
-            style={{
-              display: 'inline-flex',
-              flexWrap: 'wrap',
-              gap: '0.4rem',
-              padding: '0.35rem',
-              borderRadius: '0.75rem',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-            }}
+            className="filter-bar"
           >
             {[
               { key: 'all', label: 'All (7)' },
@@ -55,15 +38,7 @@ export default function Certifications() {
                   key={tab.key}
                   type="button"
                   onClick={() => setDomainFilter(tab.key)}
-                  style={{
-                    padding: '0.45rem 0.85rem',
-                    borderRadius: '0.52rem',
-                    border: 'none',
-                    fontSize: '0.82rem',
-                    fontWeight: 600,
-                    background: active ? 'var(--accent-sec-soft)' : 'transparent',
-                    color: active ? 'var(--accent-sec)' : 'var(--text-secondary)',
-                  }}
+                  className={`filter-tab${active ? ' is-active-sec' : ''}`}
                 >
                   {tab.label}
                 </button>
@@ -94,24 +69,15 @@ export default function Certifications() {
             return (
               <article
                 key={cert.id}
-                className={`glass-card ${cardClass}`}
+                className={`glass-card card-pad ${cardClass}`}
                 style={{
-                  padding: '1.4rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                 }}
               >
                 <div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.5rem',
-                      marginBottom: '1rem',
-                    }}
-                  >
+                  <div className="cert-card-header">
                     <span
                       style={{
                         width: 40,
@@ -121,13 +87,14 @@ export default function Certifications() {
                         placeItems: 'center',
                         background: soft,
                         color: accent,
+                        flexShrink: 0,
                       }}
                     >
                       <Icon size={20} />
                     </span>
                     <span className={`badge ${badgeClass}`} style={{ fontSize: '0.73rem' }}>
                       <Award size={12} />
-                      {cert.issuer}
+                      <span>{cert.issuer}</span>
                     </span>
                   </div>
 

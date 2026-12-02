@@ -22,9 +22,9 @@ export default function About() {
           <h2 className="section-title">{ABOUT_CONTENT.subheading}</h2>
         </div>
 
-        <div className="grid-2" style={{ alignItems: 'start', gap: '2rem' }}>
+        <div className="about-layout">
           {/* Left: Narrative */}
-          <div className="glass-card" style={{ padding: '1.75rem' }}>
+          <div className="glass-card card-pad">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {ABOUT_CONTENT.paragraphs.map((text, idx) => (
                 <p
@@ -45,15 +45,7 @@ export default function About() {
 
           {/* Right: Structured Profile Matrix */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.9rem' }}>
-            <div
-              className="glass-card"
-              style={{
-                padding: '1.5rem',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: '1rem',
-              }}
-            >
+            <div className="glass-card about-matrix">
               {infoItems.map((item) => {
                 const Icon = item.icon;
                 const color =
@@ -96,7 +88,7 @@ export default function About() {
                     >
                       <Icon size={17} />
                     </span>
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       <div
                         className="font-mono"
                         style={{
@@ -109,7 +101,10 @@ export default function About() {
                       >
                         {item.label}
                       </div>
-                      <div style={{ fontSize: '0.93rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                      <div
+                        className="break-anywhere"
+                        style={{ fontSize: '0.93rem', fontWeight: 600, color: 'var(--text-main)' }}
+                      >
                         {item.value}
                       </div>
                     </div>

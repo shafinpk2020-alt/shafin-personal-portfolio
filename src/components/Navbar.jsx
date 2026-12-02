@@ -7,10 +7,17 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 1080) setMobileOpen(false);
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -68,7 +75,8 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
             href={PROFILE.resumeFile}
             download={PROFILE.resumeFileName}
             className="btn btn-primary btn-sm"
-            style={{ display: 'inline-flex' }}
+            aria-label="Download Resume"
+            title="Download Resume"
           >
             <Download size={15} />
             <span className="hide-xs">Resume</span>
@@ -79,6 +87,7 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
             className="icon-btn mobile-menu-btn"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -87,7 +96,11 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
       </div>
 
       {mobileOpen && (
-        <div className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
+        <nav
+          id="mobile-navigation-drawer"
+          className="mobile-drawer"
+          aria-label="Mobile Navigation"
+        >
           {NAV_LINKS.map((item) => {
             const id = item.href.replace('#', '');
             const isActive = activeSection === id;
@@ -96,10 +109,10 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
                 key={item.href}
                 href={item.href}
                 onClick={handleLinkClick}
-                className={`nav-link${isActive ? ' active' : ''}`}
-                style={{ fontSize: '1.05rem', padding: '0.75rem 1rem' }}
+                className={`mobile-drawer-link${isActive ? ' active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
               >
-                {item.label}
+                <span>{item.label}</span>
               </a>
             );
           })}
@@ -123,7 +136,7 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
               Download Resume
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
