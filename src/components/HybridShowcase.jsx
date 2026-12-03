@@ -1,29 +1,40 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Code2, Cpu, ShieldCheck } from 'lucide-react';
 import { HYBRID_SHOWCASE } from '../data/portfolioData';
 
 export default function HybridShowcase() {
   return (
-    <section className="section cyber-grid-bg" aria-labelledby="hybrid-heading">
+    <section className="section section-alt cyber-grid-bg" aria-labelledby="hybrid-heading">
       <div className="container">
-        <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3rem' }}>
-          <span className="section-eyebrow">CYBER-TECH FUSION ARCHITECTURE</span>
+        <motion.div
+          style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3rem' }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+        >
+          <span className="section-eyebrow">OBSIDIAN CYBER ARCHITECTURE</span>
           <h2 id="hybrid-heading" className="section-title">
             {HYBRID_SHOWCASE.heading}
           </h2>
           <p className="section-subtitle">
             Combining modern application engineering with security-conscious design and foundational monitoring.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="glass-card fusion-outer-card">
+        <motion.div
+          className="glass-card fusion-outer-card"
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+        >
           <div className="fusion-split-layout">
             {/* LEFT: Web Development */}
             <div
               className="glass-card card-dev fusion-domain-card"
-              style={{
-                borderLeft: '3px solid var(--accent-dev)',
-              }}
+              style={{ borderLeft: '3px solid var(--accent-emerald)' }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.1rem' }}>
                 <span
@@ -33,15 +44,15 @@ export default function HybridShowcase() {
                     borderRadius: '0.6rem',
                     display: 'grid',
                     placeItems: 'center',
-                    background: 'var(--accent-dev-soft)',
-                    color: 'var(--accent-dev)',
+                    background: 'var(--accent-emerald-soft)',
+                    color: 'var(--accent-emerald)',
                     flexShrink: 0,
                   }}
                 >
                   <Code2 size={20} />
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-dev)' }}>
+                  <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-emerald)' }}>
                     DEVELOP DOMAIN
                   </span>
                   <h3 style={{ fontSize: '1.12rem', fontWeight: 700 }}>{HYBRID_SHOWCASE.leftTitle}</h3>
@@ -53,7 +64,7 @@ export default function HybridShowcase() {
                     <span>{item}</span>
                     <span
                       className="fusion-list-dot"
-                      style={{ background: 'var(--accent-dev)' }}
+                      style={{ background: 'var(--accent-emerald)' }}
                       aria-hidden="true"
                     />
                   </li>
@@ -61,7 +72,7 @@ export default function HybridShowcase() {
               </ul>
             </div>
 
-            {/* CENTER: Animated SVG Connectors + Core Badge */}
+            {/* CENTER: Animated Emerald SVG Connectors + Core Badge */}
             <div className="fusion-center-bridge">
               <svg
                 className="fusion-svg-desktop"
@@ -71,32 +82,30 @@ export default function HybridShowcase() {
               >
                 <defs>
                   <linearGradient id="fusionGradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#38BDF8" />
-                    <stop offset="100%" stopColor="#8B5CF6" />
+                    <stop offset="0%" stopColor="#00C978" />
+                    <stop offset="100%" stopColor="#00FF88" />
                   </linearGradient>
                   <linearGradient id="fusionGradRight" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#8B5CF6" />
-                    <stop offset="100%" stopColor="#22D3A6" />
+                    <stop offset="0%" stopColor="#00FF88" />
+                    <stop offset="100%" stopColor="#A3FF12" />
                   </linearGradient>
                 </defs>
 
-                {/* Left incoming paths */}
                 <path d="M0 40 C55 40, 60 110, 110 110" fill="none" stroke="url(#fusionGradLeft)" strokeWidth="2" className="flow-line" />
                 <path d="M0 90 C50 90, 65 110, 110 110" fill="none" stroke="url(#fusionGradLeft)" strokeWidth="2" className="flow-line" />
                 <path d="M0 140 C50 140, 65 110, 110 110" fill="none" stroke="url(#fusionGradLeft)" strokeWidth="2" className="flow-line" />
                 <path d="M0 185 C55 185, 60 110, 110 110" fill="none" stroke="url(#fusionGradLeft)" strokeWidth="2" className="flow-line" />
 
-                {/* Right outgoing paths */}
                 <path d="M110 110 C160 110, 165 40, 220 40" fill="none" stroke="url(#fusionGradRight)" strokeWidth="2" className="flow-line" />
                 <path d="M110 110 C155 110, 170 90, 220 90" fill="none" stroke="url(#fusionGradRight)" strokeWidth="2" className="flow-line" />
                 <path d="M110 110 C155 110, 170 140, 220 140" fill="none" stroke="url(#fusionGradRight)" strokeWidth="2" className="flow-line" />
                 <path d="M110 110 C160 110, 165 185, 220 185" fill="none" stroke="url(#fusionGradRight)" strokeWidth="2" className="flow-line" />
 
-                <circle cx="110" cy="110" r="34" fill="var(--bg-card)" stroke="var(--accent-highlight)" strokeWidth="2" />
+                <circle cx="110" cy="110" r="34" fill="var(--bg-card-solid)" stroke="var(--accent-neon)" strokeWidth="2" />
               </svg>
 
               <div className="fusion-core-pill">
-                <Cpu size={20} color="var(--accent-highlight)" />
+                <Cpu size={20} color="var(--accent-neon)" />
                 <div
                   className="font-mono"
                   style={{
@@ -115,9 +124,7 @@ export default function HybridShowcase() {
             {/* RIGHT: Cybersecurity */}
             <div
               className="glass-card card-sec fusion-domain-card"
-              style={{
-                borderRight: '3px solid var(--accent-sec)',
-              }}
+              style={{ borderRight: '3px solid var(--accent-neon)' }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.1rem' }}>
                 <span
@@ -127,15 +134,15 @@ export default function HybridShowcase() {
                     borderRadius: '0.6rem',
                     display: 'grid',
                     placeItems: 'center',
-                    background: 'var(--accent-sec-soft)',
-                    color: 'var(--accent-sec)',
+                    background: 'var(--accent-neon-soft)',
+                    color: 'var(--accent-neon)',
                     flexShrink: 0,
                   }}
                 >
                   <ShieldCheck size={20} />
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-sec)' }}>
+                  <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-neon)' }}>
                     SECURE DOMAIN
                   </span>
                   <h3 style={{ fontSize: '1.12rem', fontWeight: 700 }}>{HYBRID_SHOWCASE.rightTitle}</h3>
@@ -146,7 +153,7 @@ export default function HybridShowcase() {
                   <li key={item} className="fusion-list-item">
                     <span
                       className="fusion-list-dot"
-                      style={{ background: 'var(--accent-sec)' }}
+                      style={{ background: 'var(--accent-neon)' }}
                       aria-hidden="true"
                     />
                     <span style={{ textAlign: 'right' }}>{item}</span>
@@ -155,7 +162,7 @@ export default function HybridShowcase() {
               </ul>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

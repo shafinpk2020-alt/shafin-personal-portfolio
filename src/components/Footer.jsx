@@ -8,9 +8,11 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: '#060A14',
-        color: '#94A3B8',
-        borderTop: '1px solid rgba(148, 163, 184, 0.14)',
+        position: 'relative',
+        zIndex: 2,
+        background: 'var(--bg-secondary)',
+        color: 'var(--text-secondary)',
+        borderTop: '1px solid var(--border-subtle)',
         paddingBlock: '3rem 2rem',
       }}
     >
@@ -21,22 +23,22 @@ export default function Footer() {
             <a
               href="#home"
               className="brand-logo"
-              style={{ color: '#F8FAFC', marginBottom: '0.65rem' }}
+              style={{ color: 'var(--text-main)', marginBottom: '0.65rem' }}
             >
               <span className="brand-mark" aria-hidden="true">
-                <ShieldCheck size={18} color="#22D3A6" />
+                <ShieldCheck size={18} color="var(--accent-neon)" />
               </span>
               <span>
-                SHAFIN<span style={{ color: '#38BDF8' }}>.PK</span>
+                SHAFIN<span style={{ color: 'var(--accent-neon)' }}>.PK</span>
               </span>
             </a>
-            <div style={{ fontWeight: 700, color: '#F8FAFC', fontSize: '0.96rem', marginBottom: '0.25rem' }}>
+            <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.96rem', marginBottom: '0.25rem' }}>
               {PROFILE.name}
             </div>
-            <div style={{ color: '#22D3A6', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.55rem' }}>
+            <div style={{ color: 'var(--accent-neon)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.55rem' }}>
               {PROFILE.footerIdentity}
             </div>
-            <p style={{ margin: 0, fontSize: '0.86rem', color: '#94A3B8' }}>
+            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
               &ldquo;{PROFILE.footerTagline}&rdquo;
             </p>
           </div>
@@ -47,7 +49,7 @@ export default function Footer() {
               className="font-mono"
               style={{
                 fontSize: '0.75rem',
-                color: '#38BDF8',
+                color: 'var(--accent-emerald)',
                 marginBottom: '0.8rem',
                 letterSpacing: '0.08em',
               }}
@@ -59,7 +61,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    style={{ fontSize: '0.88rem', color: '#CBD5E1' }}
+                    style={{ fontSize: '0.88rem', color: 'var(--text-main)' }}
                   >
                     {link.label}
                   </a>
@@ -74,7 +76,7 @@ export default function Footer() {
               className="font-mono"
               style={{
                 fontSize: '0.75rem',
-                color: '#22D3A6',
+                color: 'var(--accent-neon)',
                 marginBottom: '0.8rem',
                 letterSpacing: '0.08em',
               }}
@@ -88,13 +90,13 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="badge"
                 style={{
-                  background: '#101827',
-                  color: '#F8FAFC',
-                  borderColor: 'rgba(148, 163, 184, 0.2)',
+                  background: 'var(--bg-card)',
+                  color: 'var(--text-main)',
+                  borderColor: 'var(--border-strong)',
                   padding: '0.45rem 0.85rem',
                 }}
               >
-                <Github size={15} />
+                <Github size={15} color="var(--accent-neon)" />
                 GitHub
               </a>
               <a
@@ -103,26 +105,26 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="badge"
                 style={{
-                  background: '#101827',
-                  color: '#F8FAFC',
-                  borderColor: 'rgba(148, 163, 184, 0.2)',
+                  background: 'var(--bg-card)',
+                  color: 'var(--text-main)',
+                  borderColor: 'var(--border-strong)',
                   padding: '0.45rem 0.85rem',
                 }}
               >
-                <Linkedin size={15} />
+                <Linkedin size={15} color="var(--accent-emerald)" />
                 LinkedIn
               </a>
               <a
                 href={`mailto:${PROFILE.contact.email}`}
                 className="badge"
                 style={{
-                  background: '#101827',
-                  color: '#F8FAFC',
-                  borderColor: 'rgba(148, 163, 184, 0.2)',
+                  background: 'var(--bg-card)',
+                  color: 'var(--text-main)',
+                  borderColor: 'var(--border-strong)',
                   padding: '0.45rem 0.85rem',
                 }}
               >
-                <Mail size={15} />
+                <Mail size={15} color="var(--accent-lime)" />
                 Email
               </a>
             </div>
@@ -138,10 +140,10 @@ export default function Footer() {
             alignItems: 'center',
             gap: '0.75rem',
             fontSize: '0.82rem',
-            color: '#64748B',
+            color: 'var(--text-muted)',
           }}
         >
-          <span>© {year} {PROFILE.displayName}. Built with React, Node.js &amp; Express.</span>
+          <span>© {year} {PROFILE.displayName}. Built with React, Three.js, Node.js &amp; Express.</span>
           <span className="font-mono" style={{ fontSize: '0.76rem' }}>
             {PROFILE.fusionBanner}
           </span>

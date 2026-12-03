@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
   Download,
   ExternalLink,
   Eye,
+  FileCheck2,
+  FileClock,
   FileText,
   Github,
   Linkedin,
@@ -15,163 +18,350 @@ import {
   EDUCATION_TIMELINE,
   PROFILE,
   PROJECTS,
+  RESUME_LIBRARY,
   SKILL_DOMAINS,
   STRENGTHS,
 } from '../data/portfolioData';
+import TiltCard from './TiltCard';
 
 export default function ResumeAndProfiles() {
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const [selectedCv, setSelectedCv] = useState(null);
   const [previewMode, setPreviewMode] = useState('pdf'); // 'pdf' | 'summary'
 
+  const primaryAvailableCv =
+    RESUME_LIBRARY.find((cv) => cv.available && cv.fileUrl) || {
+      title: 'General Professional CV',
+      fileUrl: PROFILE.resumeFile,
+      fileName: PROFILE.resumeFileName,
+    };
+
   useEffect(() => {
-    if (!previewOpen) return undefined;
+    if (!selectedCv) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setPreviewOpen(false);
+      if (e.key === 'Escape') setSelectedCv(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [previewOpen]);
+  }, [selectedCv]);
 
   const allSkillCategories = [
     ...SKILL_DOMAINS.development.categories,
     ...SKILL_DOMAINS.cybersecurity.categories,
   ];
 
+  const openPreviewModal = (cv) => {
+    setSelectedCv(cv);
+    setPreviewMode('pdf');
+  };
+
   return (
     <section id="resume" className="section section-alt">
       <div className="container">
-        <div
-          className="glass-card resume-card"
-          style={{
-            background:
-              'linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%)',
-            borderColor: 'var(--accent-dev-border)',
-          }}
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="resume-split-grid">
-            <div>
-              <span className="section-eyebrow">09 / RESUME &amp; PROFILES</span>
-              <h2 className="section-title" style={{ marginBottom: '0.7rem' }}>
-                Professional Identity &amp; Credentials
-              </h2>
-              <p style={{ margin: '0 0 1.4rem', color: 'var(--text-secondary)' }}>
-                Download the latest Resume PDF, preview the uploaded document directly in the browser, or connect via GitHub, LinkedIn, and Email.
-              </p>
+          <span className="section-eyebrow">09 / RESUME &amp; CV LIBRARY</span>
+          <h2 className="section-title">My CV &amp; Professional Profiles</h2>
+          <p className="section-subtitle">
+            Browse, preview in-browser, or download my verified resume PDF documents, and connect directly across GitHub, LinkedIn, and Email.
+          </p>
+        </motion.div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-                <a
-                  href={PROFILE.resumeFile}
-                  download={PROFILE.resumeFileName}
-                  className="btn btn-primary"
-                >
-                  <Download size={17} />
-                  Download Resume PDF
-                </a>
-                <button
-                  type="button"
-                  className="btn btn-sec"
-                  onClick={() => {
-                    setPreviewMode('pdf');
-                    setPreviewOpen(true);
-                  }}
-                >
-                  <Eye size={17} />
-                  Resume Preview
-                </button>
+        {/* Multiple CV / Resume PDF Cards Grid */}
+        <div className="grid-3" style={{ marginBottom: '2rem' }}>
+          {RESUME_LIBRARY.map((cv, idx) => {
+            const isSec = cv.accent === 'sec';
+            const isHybrid = cv.accent === 'hybrid';
+            const accentColor = isSec
+              ? 'var(--accent-neon)'
+              : isHybrid
+              ? 'var(--accent-lime)'
+              : 'var(--accent-emerald)';
+            const softBg = isSec
+              ? 'var(--accent-neon-soft)'
+              : isHybrid
+              ? 'var(--accent-lime-soft)'
+              : 'var(--accent-emerald-soft)';
+            const borderCol = isSec
+              ? 'var(--accent-neon-border)'
+              : isHybrid
+              ? 'var(--accent-lime-border)'
+              : 'var(--accent-emerald-border)';
+            const cardClass = isSec ? 'card-sec' : isHybrid ? 'card-hybrid' : 'card-dev';
+
+            return (
+              <motion.div
+                key={cv.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+              >
+                <TiltCard maxTilt={5}>
+                  <article
+                    className={`glass-card card-pad ${cardClass}`}
+                    style={{
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      borderTop: `3px solid ${accentColor}`,
+                      opacity: cv.available ? 1 : 0.86,
+                    }}
+                  >
+                    <div>
+                      {/* PDF Document Thumbnail Header */}
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          justifyContent: 'space-between',
+                          gap: '0.75rem',
+                          marginBottom: '1.05rem',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: 54,
+                            height: 62,
+                            borderRadius: '0.75rem',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.18rem',
+                            background: softBg,
+                            border: `1px solid ${borderCol}`,
+                            boxShadow: cv.available ? '0 0 22px rgba(0, 255, 136, 0.14)' : 'none',
+                            color: accentColor,
+                            flexShrink: 0,
+                          }}
+                        >
+                          {cv.available ? <FileCheck2 size={22} /> : <FileClock size={22} />}
+                          <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700 }}>
+                            PDF
+                          </span>
+                        </div>
+
+                        <span
+                          className={`badge ${
+                            cv.available
+                              ? 'badge-sec'
+                              : isHybrid
+                              ? 'badge-hybrid'
+                              : 'badge-silver'
+                          } font-mono`}
+                          style={{ fontSize: '0.7rem' }}
+                        >
+                          {cv.badge}
+                        </span>
+                      </div>
+
+                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+                        {cv.title}
+                      </h3>
+
+                      <p
+                        style={{
+                          margin: '0 0 1.15rem',
+                          fontSize: '0.88rem',
+                          color: 'var(--text-secondary)',
+                          lineHeight: 1.6,
+                        }}
+                      >
+                        {cv.description}
+                      </p>
+                    </div>
+
+                    <div>
+                      <div
+                        className="font-mono"
+                        style={{
+                          fontSize: '0.72rem',
+                          color: cv.available ? accentColor : 'var(--text-muted)',
+                          paddingTop: '0.8rem',
+                          marginBottom: '0.9rem',
+                          borderTop: '1px solid var(--border-subtle)',
+                        }}
+                      >
+                        {cv.meta}
+                      </div>
+
+                      {cv.available && cv.fileUrl ? (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                          <button
+                            type="button"
+                            className="btn btn-sec btn-sm"
+                            style={{ flex: '1 1 120px' }}
+                            onClick={() => openPreviewModal(cv)}
+                          >
+                            <Eye size={15} />
+                            Preview PDF
+                          </button>
+                          <a
+                            href={cv.fileUrl}
+                            download={cv.fileName}
+                            className="btn btn-primary btn-sm"
+                            style={{ flex: '1 1 120px' }}
+                          >
+                            <Download size={15} />
+                            Download PDF
+                          </a>
+                        </div>
+                      ) : (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                          <button
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            style={{ width: '100%' }}
+                            onClick={() => openPreviewModal(primaryAvailableCv)}
+                          >
+                            <Eye size={15} />
+                            Preview General CV Instead
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                </TiltCard>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Preserved Professional Profiles Row: GitHub, LinkedIn, Email */}
+        <div className="grid-3">
+          <a
+            href={PROFILE.contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-card card-dev"
+            style={{
+              padding: '1rem 1.15rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0 }}>
+              <span
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: '0.65rem',
+                  display: 'grid',
+                  placeItems: 'center',
+                  background: 'var(--accent-emerald-soft)',
+                  border: '1px solid var(--accent-emerald-border)',
+                  flexShrink: 0,
+                }}
+              >
+                <Github size={19} color="var(--accent-emerald)" />
+              </span>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>GitHub Profile</div>
+                <div className="font-mono break-anywhere" style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+                  github.com/shafinpk2020-alt
+                </div>
               </div>
             </div>
+            <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+          </a>
 
-            <div style={{ display: 'grid', gap: '0.75rem', minWidth: 0 }}>
-              <a
-                href={PROFILE.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-card card-dev"
+          <a
+            href={PROFILE.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-card card-sec"
+            style={{
+              padding: '1rem 1.15rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0 }}>
+              <span
                 style={{
-                  padding: '0.95rem 1.05rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
+                  width: 38,
+                  height: 38,
+                  borderRadius: '0.65rem',
+                  display: 'grid',
+                  placeItems: 'center',
+                  background: 'var(--accent-neon-soft)',
+                  border: '1px solid var(--accent-neon-border)',
+                  flexShrink: 0,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
-                  <Github size={20} color="var(--accent-dev)" style={{ flexShrink: 0 }} />
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>GitHub Profile</div>
-                    <div className="font-mono break-anywhere" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
-                      github.com/shafinpk2020-alt
-                    </div>
-                  </div>
+                <Linkedin size={19} color="var(--accent-neon)" />
+              </span>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>LinkedIn Profile</div>
+                <div className="font-mono break-anywhere" style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+                  linkedin.com/in/mohammed-shafin-pk-206096371
                 </div>
-                <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
-              </a>
-
-              <a
-                href={PROFILE.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-card card-sec"
-                style={{
-                  padding: '0.95rem 1.05rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
-                  <Linkedin size={20} color="var(--accent-sec)" style={{ flexShrink: 0 }} />
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>LinkedIn Profile</div>
-                    <div className="font-mono break-anywhere" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
-                      linkedin.com/in/mohammed-shafin-pk-206096371
-                    </div>
-                  </div>
-                </div>
-                <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
-              </a>
-
-              <a
-                href={`mailto:${PROFILE.contact.email}`}
-                className="glass-card card-hybrid"
-                style={{
-                  padding: '0.95rem 1.05rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
-                  <Mail size={20} color="var(--accent-highlight)" style={{ flexShrink: 0 }} />
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Email Contact</div>
-                    <div className="font-mono break-anywhere" style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
-                      {PROFILE.contact.email}
-                    </div>
-                  </div>
-                </div>
-                <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
-              </a>
+              </div>
             </div>
-          </div>
+            <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+          </a>
+
+          <a
+            href={`mailto:${PROFILE.contact.email}`}
+            className="glass-card card-hybrid"
+            style={{
+              padding: '1rem 1.15rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0 }}>
+              <span
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: '0.65rem',
+                  display: 'grid',
+                  placeItems: 'center',
+                  background: 'var(--accent-lime-soft)',
+                  border: '1px solid var(--accent-lime-border)',
+                  flexShrink: 0,
+                }}
+              >
+                <Mail size={19} color="var(--accent-lime)" />
+              </span>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Email Contact</div>
+                <div className="font-mono break-anywhere" style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+                  {PROFILE.contact.email}
+                </div>
+              </div>
+            </div>
+            <ExternalLink size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+          </a>
         </div>
       </div>
 
       {/* Interactive Resume Preview Modal */}
-      {previewOpen && (
+      {selectedCv && (
         <div
           className="modal-backdrop"
           role="dialog"
           aria-modal="true"
           aria-labelledby="resume-preview-title"
-          onClick={() => setPreviewOpen(false)}
+          onClick={() => setSelectedCv(null)}
         >
           <div
             className="modal-panel"
@@ -191,9 +381,9 @@ export default function ResumeAndProfiles() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <FileText size={20} color="var(--accent-dev)" />
+                <FileText size={20} color="var(--accent-neon)" />
                 <h3 id="resume-preview-title" style={{ fontSize: '1.15rem', fontWeight: 700 }}>
-                  Resume Preview — {PROFILE.displayName}
+                  {selectedCv.title} — {PROFILE.displayName}
                 </h3>
               </div>
 
@@ -213,7 +403,7 @@ export default function ResumeAndProfiles() {
                   Structured Text
                 </button>
                 <a
-                  href={PROFILE.resumeFile}
+                  href={selectedCv.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline btn-sm"
@@ -222,8 +412,8 @@ export default function ResumeAndProfiles() {
                   Open Tab
                 </a>
                 <a
-                  href={PROFILE.resumeFile}
-                  download={PROFILE.resumeFileName}
+                  href={selectedCv.fileUrl}
+                  download={selectedCv.fileName}
                   className="btn btn-primary btn-sm"
                 >
                   <Download size={15} />
@@ -232,7 +422,7 @@ export default function ResumeAndProfiles() {
                 <button
                   type="button"
                   className="icon-btn"
-                  onClick={() => setPreviewOpen(false)}
+                  onClick={() => setSelectedCv(null)}
                   aria-label="Close resume preview"
                 >
                   <X size={18} />
@@ -246,12 +436,12 @@ export default function ResumeAndProfiles() {
                   borderRadius: '0.75rem',
                   overflow: 'hidden',
                   border: '1px solid var(--border-subtle)',
-                  background: '#1E293B',
+                  background: 'var(--bg-inset)',
                 }}
               >
                 <iframe
-                  src={PROFILE.resumeFile}
-                  title="Mohammed Shafin PK Uploaded Resume PDF"
+                  src={selectedCv.fileUrl}
+                  title={`${selectedCv.title} PDF Preview`}
                   className="resume-iframe"
                 />
               </div>
@@ -269,7 +459,7 @@ export default function ResumeAndProfiles() {
               >
                 <div>
                   <h4 style={{ fontSize: '1.15rem', marginBottom: '0.2rem' }}>{PROFILE.name}</h4>
-                  <div style={{ color: 'var(--accent-dev)', fontWeight: 600, marginBottom: '0.3rem' }}>
+                  <div style={{ color: 'var(--accent-neon)', fontWeight: 600, marginBottom: '0.3rem' }}>
                     {PROFILE.role}
                   </div>
                   <div className="break-anywhere" style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
@@ -278,7 +468,7 @@ export default function ResumeAndProfiles() {
                 </div>
 
                 <div>
-                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-highlight)', fontSize: '0.78rem' }}>
+                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-lime)', fontSize: '0.78rem' }}>
                     PROFESSIONAL SUMMARY
                   </h5>
                   <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
@@ -287,7 +477,7 @@ export default function ResumeAndProfiles() {
                 </div>
 
                 <div>
-                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-sec)', fontSize: '0.78rem' }}>
+                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-neon)', fontSize: '0.78rem' }}>
                     EDUCATION
                   </h5>
                   {EDUCATION_TIMELINE.map((e) => (
@@ -298,7 +488,7 @@ export default function ResumeAndProfiles() {
                 </div>
 
                 <div>
-                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-dev)', fontSize: '0.78rem' }}>
+                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-emerald)', fontSize: '0.78rem' }}>
                     TECHNICAL SKILLS
                   </h5>
                   {allSkillCategories.map((cat) => (
@@ -310,7 +500,7 @@ export default function ResumeAndProfiles() {
                 </div>
 
                 <div>
-                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-dev)', fontSize: '0.78rem' }}>
+                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-emerald)', fontSize: '0.78rem' }}>
                     PROJECTS
                   </h5>
                   {PROJECTS.map((p) => (
@@ -321,7 +511,7 @@ export default function ResumeAndProfiles() {
                 </div>
 
                 <div>
-                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-sec)', fontSize: '0.78rem' }}>
+                  <h5 className="font-mono" style={{ margin: '0 0 0.4rem', color: 'var(--accent-neon)', fontSize: '0.78rem' }}>
                     CERTIFICATIONS
                   </h5>
                   <ul style={{ margin: 0, paddingLeft: '1.15rem', color: 'var(--text-secondary)' }}>
@@ -335,7 +525,7 @@ export default function ResumeAndProfiles() {
                 </div>
 
                 <div>
-                  <h5 className="font-mono" style={{ margin: '0 0 0.35rem', color: 'var(--accent-highlight)', fontSize: '0.78rem' }}>
+                  <h5 className="font-mono" style={{ margin: '0 0 0.35rem', color: 'var(--accent-lime)', fontSize: '0.78rem' }}>
                     PROFESSIONAL STRENGTHS
                   </h5>
                   <div style={{ color: 'var(--text-secondary)' }}>

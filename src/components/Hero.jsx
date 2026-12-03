@@ -1,67 +1,88 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import {
+  Activity,
   ArrowRight,
   Code2,
   Download,
   Github,
-  Laptop,
   Linkedin,
   Lock,
   Mail,
   Send,
-  Shield,
-  Sparkles,
+  ShieldCheck,
+  Terminal,
 } from 'lucide-react';
 import { HERO_IDENTITY_CARDS, PROFILE } from '../data/portfolioData';
 
+const CyberSecurityScene3D = lazy(() => import('./CyberSecurityScene3D'));
+
 export default function Hero() {
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-stagger', {
+        y: 22,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+    }, heroRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="home" className="hero-section cyber-grid-bg">
+    <section ref={heroRef} id="home" className="hero-section cyber-grid-bg">
       <div className="hero-orb hero-orb-dev" aria-hidden="true" />
       <div className="hero-orb hero-orb-sec" aria-hidden="true" />
 
-      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div className="hero-grid">
-          {/* Left Column: Identity, Headline & CTAs */}
+          {/* Left Column: Primary Identity, Title, CTAs & Socials */}
           <div>
-            <div className="hero-badges-row">
+            <div className="hero-badges-row hero-stagger">
               <span className="badge badge-sec" style={{ padding: '0.38rem 0.85rem' }}>
                 <span className="status-dot" aria-hidden="true" />
                 {PROFILE.availability}
               </span>
-              <span className="badge badge-hybrid font-mono">
-                <Sparkles size={13} />
+              <span className="badge badge-silver font-mono">
+                <ShieldCheck size={13} color="var(--accent-neon)" />
                 {PROFILE.fusionBanner}
               </span>
             </div>
 
             <p
-              className="font-mono"
+              className="font-mono hero-stagger"
               style={{
-                margin: '0 0 0.45rem',
-                fontSize: '0.88rem',
-                fontWeight: 600,
+                margin: '0 0 0.4rem',
+                fontSize: '0.8rem',
                 letterSpacing: '0.14em',
-                color: 'var(--accent-dev)',
+                color: 'var(--accent-neon)',
               }}
             >
-              {PROFILE.greeting}
+              {PROFILE.greeting} SECURE_WORKSPACE
             </p>
 
-            <h1 className="hero-title">{PROFILE.name}</h1>
+            <h1 className="hero-title hero-stagger">
+              {PROFILE.heroHeading}
+            </h1>
 
-            <p className="hero-role">{PROFILE.role}</p>
+            <p className="hero-role text-gradient-fusion hero-stagger">
+              {PROFILE.professionalTitle}
+            </p>
 
-            <h2 className="text-gradient-fusion hero-headline">
-              &ldquo;{PROFILE.headline}&rdquo;
-            </h2>
+            <p className="hero-description hero-stagger">
+              {PROFILE.heroDescription}
+            </p>
 
-            <p className="hero-description">{PROFILE.heroDescription}</p>
-
-            {/* Action Buttons */}
-            <div className="hero-actions">
+            {/* Primary Call-To-Actions */}
+            <div className="hero-actions hero-stagger">
               <a href="#projects" className="btn btn-primary">
-                Explore My Projects
+                View My Projects
                 <ArrowRight size={17} />
               </a>
               <a
@@ -70,7 +91,7 @@ export default function Hero() {
                 className="btn btn-sec"
               >
                 <Download size={17} />
-                Download Resume
+                Download CV
               </a>
               <a href="#contact" className="btn btn-outline">
                 <Send size={16} />
@@ -79,21 +100,24 @@ export default function Hero() {
             </div>
 
             {/* Social Links */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+            <div
+              className="hero-stagger"
+              style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.7rem' }}
+            >
               <span
                 className="font-mono"
-                style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginRight: '0.25rem' }}
+                style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginRight: '0.2rem' }}
               >
-                CONNECT //
+                NODES //
               </span>
               <a
                 href={PROFILE.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="badge"
-                style={{ padding: '0.4rem 0.85rem', fontSize: '0.84rem' }}
+                style={{ padding: '0.42rem 0.88rem', fontSize: '0.84rem' }}
               >
-                <Github size={15} />
+                <Github size={15} color="var(--accent-neon)" />
                 GitHub
               </a>
               <a
@@ -101,32 +125,32 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="badge"
-                style={{ padding: '0.4rem 0.85rem', fontSize: '0.84rem' }}
+                style={{ padding: '0.42rem 0.88rem', fontSize: '0.84rem' }}
               >
-                <Linkedin size={15} />
+                <Linkedin size={15} color="var(--accent-emerald)" />
                 LinkedIn
               </a>
               <a
                 href={`mailto:${PROFILE.contact.email}`}
                 className="badge"
-                style={{ padding: '0.4rem 0.85rem', fontSize: '0.84rem' }}
+                style={{ padding: '0.42rem 0.88rem', fontSize: '0.84rem' }}
               >
-                <Mail size={15} />
+                <Mail size={15} color="var(--accent-lime)" />
                 Email
               </a>
             </div>
 
-            {/* Two Visually Connected Identity Cards */}
-            <div className="hero-identity-grid">
+            {/* Dual-Domain Identity Cards */}
+            <div className="hero-identity-grid hero-stagger">
               {HERO_IDENTITY_CARDS.map((card) => {
-                const isDev = card.accent === 'dev';
+                const isSec = card.accent === 'sec';
                 return (
                   <div
                     key={card.id}
-                    className={`glass-card ${isDev ? 'card-dev' : 'card-sec'}`}
+                    className={`glass-card ${isSec ? 'card-sec' : 'card-dev'}`}
                     style={{
-                      padding: '1.15rem 1.25rem',
-                      borderTop: `2px solid ${isDev ? 'var(--accent-dev)' : 'var(--accent-sec)'}`,
+                      padding: '1.05rem 1.15rem',
+                      borderTop: `2px solid ${isSec ? 'var(--accent-neon)' : 'var(--accent-emerald)'}`,
                     }}
                   >
                     <div
@@ -134,47 +158,45 @@ export default function Hero() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        marginBottom: '0.6rem',
+                        marginBottom: '0.5rem',
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <span
                           style={{
-                            width: 34,
-                            height: 34,
-                            borderRadius: '0.55rem',
+                            width: 30,
+                            height: 30,
+                            borderRadius: '0.5rem',
                             display: 'grid',
                             placeItems: 'center',
-                            background: isDev ? 'var(--accent-dev-soft)' : 'var(--accent-sec-soft)',
-                            color: isDev ? 'var(--accent-dev)' : 'var(--accent-sec)',
+                            background: isSec ? 'var(--accent-neon-soft)' : 'var(--accent-emerald-soft)',
+                            color: isSec ? 'var(--accent-neon)' : 'var(--accent-emerald)',
                           }}
                         >
-                          {isDev ? <Code2 size={18} /> : <Shield size={18} />}
+                          {isSec ? <ShieldCheck size={16} /> : <Code2 size={16} />}
                         </span>
-                        <h3 style={{ fontSize: '0.88rem', fontWeight: 700, letterSpacing: '0.03em' }}>
+                        <h2 style={{ fontSize: '0.84rem', fontWeight: 700, letterSpacing: '0.03em' }}>
                           {card.title}
-                        </h3>
+                        </h2>
                       </div>
-                      <span style={{ color: 'var(--text-muted)' }}>
-                        {isDev ? <Laptop size={16} /> : <Lock size={16} />}
-                      </span>
+                      <Lock size={14} color="var(--text-muted)" />
                     </div>
                     <p
                       style={{
-                        margin: '0 0 0.75rem',
-                        fontSize: '0.86rem',
+                        margin: '0 0 0.7rem',
+                        fontSize: '0.83rem',
                         color: 'var(--text-secondary)',
-                        lineHeight: 1.55,
+                        lineHeight: 1.5,
                       }}
                     >
                       {card.description}
                     </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
                       {card.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`badge ${isDev ? 'badge-dev' : 'badge-sec'}`}
-                          style={{ fontSize: '0.72rem' }}
+                          className={`badge ${isSec ? 'badge-sec' : 'badge-dev'}`}
+                          style={{ fontSize: '0.7rem' }}
                         >
                           {tag}
                         </span>
@@ -186,273 +208,132 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Sophisticated Developer Workstation + Security Network Illustration */}
-          <div className="glass-card hero-panel">
-            {/* Top Window Bar */}
-            <div className="hero-panel-bar">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
-                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#38BDF8', flexShrink: 0 }} />
-                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#22D3A6', flexShrink: 0 }} />
-                <span style={{ width: 10, height: 10, borderRadius: 99, background: '#8B5CF6', flexShrink: 0 }} />
-                <span
-                  className="font-mono break-anywhere"
-                  style={{ marginLeft: '0.35rem', fontSize: '0.74rem', color: 'var(--text-muted)' }}
-                >
-                  shafin-workspace // fusion.arch
-                </span>
-              </div>
-              <span className="badge badge-sec font-mono" style={{ fontSize: '0.7rem' }}>
-                <Shield size={12} />
-                SEC-CONSCIOUS
-              </span>
-            </div>
-
-            {/* Dual Workstation + Network Graphic */}
-            <div
-              style={{
-                background: 'var(--bg-inset)',
-                borderRadius: '0.85rem',
-                border: '1px solid var(--border-subtle)',
-                padding: '1rem',
-                marginBottom: '1rem',
-              }}
-            >
-              <div className="hero-stack-header">
-                <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-dev)' }}>
-                  01 / APPLICATION STACK
-                </span>
-                <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  Node.js • Express.js • SQLite • Python
-                </span>
-              </div>
-
-              <pre
-                className="font-mono"
-                style={{
-                  margin: 0,
-                  fontSize: '0.76rem',
-                  lineHeight: 1.65,
-                  color: 'var(--text-secondary)',
-                  overflowX: 'auto',
-                  maxWidth: '100%',
-                }}
+          {/* Right Column: Interactive 3D Obsidian Cyber Shield + Holographic Panels */}
+          <div className="hero-stagger">
+            <div className="hero-3d-stage">
+              <Suspense
+                fallback={
+                  <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center' }}>
+                    <ShieldCheck size={52} color="#00FF88" />
+                  </div>
+                }
               >
-                <code>
-                  <span style={{ color: 'var(--accent-highlight)' }}>const</span>{' '}
-                  <span style={{ color: 'var(--text-main)' }}>portfolio</span> = {'{\n'}
-                  {'  '}builder: <span style={{ color: 'var(--accent-dev)' }}>&quot;Mohammed Shafin PK&quot;</span>,{'\n'}
-                  {'  '}focus: [<span style={{ color: 'var(--accent-dev)' }}>&quot;Full Stack Web&quot;</span>,{' '}
-                  <span style={{ color: 'var(--accent-sec)' }}>&quot;Blue Team&quot;</span>],{'\n'}
-                  {'  '}approach: <span style={{ color: 'var(--accent-sec)' }}>&quot;Develop &amp; Protect&quot;</span>{'\n'}
-                  {'}'};
-                </code>
-              </pre>
-            </div>
+                <CyberSecurityScene3D />
+              </Suspense>
 
-            {/* Security Network Visual Diagram */}
-            <div
-              style={{
-                background: 'var(--bg-inset)',
-                borderRadius: '0.85rem',
-                border: '1px solid var(--border-subtle)',
-                padding: '1rem',
-              }}
-            >
-              <div className="hero-stack-header">
-                <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-sec)' }}>
-                  02 / SECURITY &amp; MONITORING LAYER
-                </span>
-                <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  Login Logs • SOC • Events
-                </span>
-              </div>
-
-              <svg
-                viewBox="0 0 380 135"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-                role="img"
-                aria-label="Abstract architecture connecting web application layers with cybersecurity monitoring"
-              >
-                {/* Connecting flow lines */}
-                <path
-                  d="M68 68 C115 68, 125 34, 172 34"
-                  fill="none"
-                  stroke="var(--accent-dev)"
-                  strokeWidth="1.8"
-                  className="flow-line"
-                />
-                <path
-                  d="M68 68 C115 68, 125 102, 172 102"
-                  fill="none"
-                  stroke="var(--accent-sec)"
-                  strokeWidth="1.8"
-                  className="flow-line"
-                />
-                <path
-                  d="M208 34 C255 34, 265 68, 312 68"
-                  fill="none"
-                  stroke="var(--accent-highlight)"
-                  strokeWidth="1.8"
-                  className="flow-line"
-                />
-                <path
-                  d="M208 102 C255 102, 265 68, 312 68"
-                  fill="none"
-                  stroke="var(--accent-sec)"
-                  strokeWidth="1.8"
-                  className="flow-line"
-                />
-
-                {/* Left Node: UI/API */}
-                <rect
-                  x="10"
-                  y="44"
-                  width="64"
-                  height="48"
-                  rx="10"
-                  fill="var(--bg-card)"
-                  stroke="var(--accent-dev)"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="42"
-                  y="65"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="10"
-                  fontWeight="700"
-                >
-                  WEB UI
-                </text>
-                <text
-                  x="42"
-                  y="80"
-                  textAnchor="middle"
-                  fill="var(--accent-dev)"
-                  fontSize="8.5"
-                >
-                  &amp; API
-                </text>
-
-                {/* Top Mid Node: Database */}
-                <rect
-                  x="148"
-                  y="12"
-                  width="84"
-                  height="42"
-                  rx="10"
-                  fill="var(--bg-card)"
-                  stroke="var(--accent-highlight)"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="190"
-                  y="31"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="9.5"
-                  fontWeight="700"
-                >
-                  SQLite / MySQL
-                </text>
-                <text
-                  x="190"
-                  y="44"
-                  textAnchor="middle"
-                  fill="var(--text-secondary)"
-                  fontSize="8"
-                >
-                  Data Layer
-                </text>
-
-                {/* Bottom Mid Node: Monitoring */}
-                <rect
-                  x="148"
-                  y="81"
-                  width="84"
-                  height="42"
-                  rx="10"
-                  fill="var(--bg-card)"
-                  stroke="var(--accent-sec)"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="190"
-                  y="100"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="9.5"
-                  fontWeight="700"
-                >
-                  Login Logs
-                </text>
-                <text
-                  x="190"
-                  y="113"
-                  textAnchor="middle"
-                  fill="var(--accent-sec)"
-                  fontSize="8"
-                >
-                  BlueWatch
-                </text>
-
-                {/* Right Node: Shield */}
-                <rect
-                  x="304"
-                  y="42"
-                  width="66"
-                  height="52"
-                  rx="12"
-                  fill="var(--bg-card)"
-                  stroke="var(--accent-sec)"
-                  strokeWidth="1.8"
-                />
-                <path
-                  d="M337 51 L349 56 V65 C349 73 344 79 337 82 C330 79 325 73 325 65 V56 L337 51 Z"
-                  fill="var(--accent-sec-soft)"
-                  stroke="var(--accent-sec)"
-                  strokeWidth="1.6"
-                />
-                <text
-                  x="337"
-                  y="90"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="8"
-                  fontWeight="700"
-                >
-                  SECURE
-                </text>
-              </svg>
-            </div>
-
-            {/* Bottom Summary Pills */}
-            <div className="hero-pills-grid">
+              {/* Floating Holographic Code Panel */}
               <div
-                style={{
-                  padding: '0.7rem 0.85rem',
-                  borderRadius: '0.65rem',
-                  background: 'var(--bg-inset)',
-                  border: '1px solid var(--border-subtle)',
-                }}
+                className="hero-floating-window float-slow hide-mobile-float"
+                style={{ top: '1rem', left: '1rem', maxWidth: '225px' }}
+                aria-hidden="true"
               >
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  ACADEMIC TRACK
+                <div
+                  className="font-mono"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.67rem',
+                    color: 'var(--accent-neon)',
+                    marginBottom: '0.3rem',
+                  }}
+                >
+                  <Terminal size={12} />
+                  <span>sec_guard.js</span>
                 </div>
-                <div style={{ fontSize: '0.86rem', fontWeight: 600 }}>BCA • Grad April 2027</div>
+                <pre
+                  className="font-mono"
+                  style={{
+                    margin: 0,
+                    fontSize: '0.68rem',
+                    lineHeight: 1.45,
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <code>
+                    {`shield: "ACTIVE"\nmode:   "DEVELOP_SECURE"`}
+                  </code>
+                </pre>
               </div>
+
+              {/* Top Right Holographic Security Telemetry */}
               <div
+                className="hero-floating-window float-slow-delayed hide-mobile-float"
                 style={{
-                  padding: '0.7rem 0.85rem',
-                  borderRadius: '0.65rem',
-                  background: 'var(--bg-inset)',
-                  border: '1px solid var(--border-subtle)',
+                  top: '1rem',
+                  right: '1rem',
+                  borderColor: 'rgba(200, 214, 206, 0.28)',
+                  maxWidth: '185px',
+                }}
+                aria-hidden="true"
+              >
+                <div
+                  className="font-mono"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.66rem',
+                    color: 'var(--accent-silver)',
+                  }}
+                >
+                  <Activity size={12} color="#00FF88" />
+                  <span>SOC_TELEMETRY</span>
+                </div>
+                <div className="font-mono" style={{ fontSize: '0.66rem', color: 'var(--accent-lime)', marginTop: '0.2rem' }}>
+                  LOG_MONITOR // OK
+                </div>
+              </div>
+
+              {/* Bottom Right Floating Stack Window */}
+              <div
+                className="hero-floating-window float-slow-delayed hide-mobile-float"
+                style={{
+                  bottom: '1rem',
+                  right: '1rem',
+                  borderColor: 'rgba(163, 255, 18, 0.34)',
+                  maxWidth: '235px',
+                }}
+                aria-hidden="true"
+              >
+                <div
+                  className="font-mono"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.65rem',
+                    fontSize: '0.67rem',
+                    color: 'var(--accent-lime)',
+                    marginBottom: '0.26rem',
+                  }}
+                >
+                  <span>bluewatch.soc</span>
+                  <span style={{ color: 'var(--accent-neon)' }}>VERIFIED</span>
+                </div>
+                <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-secondary)' }}>
+                  Node.js • Express • SQLite
+                </div>
+              </div>
+
+              {/* Bottom Left Interactive Hint */}
+              <div
+                className="font-mono hero-stage-pill"
+                style={{
+                  position: 'absolute',
+                  bottom: '1rem',
+                  left: '1rem',
+                  zIndex: 4,
+                  fontSize: '0.67rem',
+                  color: 'var(--accent-silver)',
+                  padding: '0.3rem 0.68rem',
+                  borderRadius: '999px',
+                  background: 'rgba(3, 7, 5, 0.78)',
+                  border: '1px solid rgba(0, 255, 136, 0.25)',
+                  pointerEvents: 'none',
                 }}
               >
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  LOCATION
-                </div>
-                <div style={{ fontSize: '0.86rem', fontWeight: 600 }}>Kerala, India</div>
+                3D SHIELD // CURSOR + SCROLL
               </div>
             </div>
           </div>

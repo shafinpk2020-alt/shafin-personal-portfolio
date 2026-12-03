@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shafin-personal-portfolio-1l2m.vercel.app/sitemap.xml

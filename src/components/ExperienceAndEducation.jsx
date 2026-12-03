@@ -1,22 +1,43 @@
-import React from 'react';
-import {
-  Briefcase,
-  Clock,
-  GraduationCap,
-  Lightbulb,
-  Sparkles,
-} from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion } from 'framer-motion';
+import { Briefcase, Clock, GraduationCap, Lightbulb, Sparkles } from 'lucide-react';
 import {
   EDUCATION_TIMELINE,
   INTERNSHIP_EXPERIENCE,
   STRENGTHS,
 } from '../data/portfolioData';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function ExperienceAndEducation() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.from('.timeline-anim-item', {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.14,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
       {/* Internship Experience & Education */}
-      <section id="experience" className="section">
+      <section ref={sectionRef} id="experience" className="section">
         <div className="container">
           <div className="exp-edu-grid">
             {/* Vertical Timeline: Internship Experience */}
@@ -28,7 +49,7 @@ export default function ExperienceAndEducation() {
 
               <div className="timeline">
                 {INTERNSHIP_EXPERIENCE.map((exp) => (
-                  <div key={exp.id} className="timeline-item">
+                  <div key={exp.id} className="timeline-item timeline-anim-item">
                     <span className="timeline-node sec" aria-hidden="true" />
                     <div className="glass-card card-pad card-sec">
                       <div
@@ -43,7 +64,7 @@ export default function ExperienceAndEducation() {
                       >
                         <span className="badge badge-sec">
                           <Briefcase size={13} />
-                          Internship Experience
+                          Internship Project
                         </span>
                         <span className="badge badge-hybrid font-mono">
                           <Clock size={12} />
@@ -59,10 +80,10 @@ export default function ExperienceAndEducation() {
                         style={{
                           margin: '0 0 0.75rem',
                           fontSize: '0.84rem',
-                          color: 'var(--accent-dev)',
+                          color: 'var(--accent-neon)',
                         }}
                       >
-                        Project: {exp.project}
+                        {exp.project}
                       </p>
                       <p
                         style={{
@@ -106,7 +127,7 @@ export default function ExperienceAndEducation() {
 
               <div className="timeline">
                 {EDUCATION_TIMELINE.map((edu) => (
-                  <div key={edu.id} className="timeline-item">
+                  <div key={edu.id} className="timeline-item timeline-anim-item">
                     <span className={`timeline-node ${edu.current ? 'sec' : ''}`} aria-hidden="true" />
                     <div className={`glass-card card-pad ${edu.current ? 'card-dev' : ''}`}>
                       <div
@@ -144,20 +165,30 @@ export default function ExperienceAndEducation() {
       {/* Professional Strengths */}
       <section className="section section-alt">
         <div className="container">
-          <div className="section-header">
-            <span className="section-eyebrow">07 / PROFESSIONAL STRENGTHS</span>
+          <motion.div
+            className="section-header"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="section-eyebrow">PROFESSIONAL STRENGTHS</span>
             <h2 className="section-title">Core Engineering &amp; Teamwork Traits</h2>
             <p className="section-subtitle">
               Habits and mindset guiding how I learn new stacks, debug software, and collaborate with teams.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid-4">
             {STRENGTHS.map((item, idx) => (
-              <div
+              <motion.div
                 key={item.name}
                 className={`glass-card ${idx % 2 === 0 ? 'card-dev' : 'card-sec'}`}
                 style={{ padding: '1.25rem' }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
               >
                 <div
                   style={{
@@ -168,16 +199,16 @@ export default function ExperienceAndEducation() {
                   }}
                 >
                   {idx % 2 === 0 ? (
-                    <Lightbulb size={18} color="var(--accent-dev)" />
+                    <Lightbulb size={18} color="var(--accent-emerald)" />
                   ) : (
-                    <Sparkles size={18} color="var(--accent-sec)" />
+                    <Sparkles size={18} color="var(--accent-neon)" />
                   )}
                   <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>{item.name}</h3>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
                   {item.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
