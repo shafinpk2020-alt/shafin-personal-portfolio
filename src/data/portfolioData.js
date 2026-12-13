@@ -1,18 +1,18 @@
 export const PROFILE = {
   brandLogo: 'SHAFIN.PK',
-  fusionBanner: 'OBSIDIAN CYBER // 3D DIGITAL UNIVERSE',
+  fusionBanner: '3D DIGITAL UNIVERSE // FULL STACK & CYBERSECURITY',
   greeting: 'SYSTEM_ONLINE //',
   heroHeading: 'MOHAMMED SHAFIN PK',
   name: 'MOHAMMED SHAFIN PK',
   displayName: 'Mohammed Shafin PK',
-  professionalTitle: 'Cybersecurity Enthusiast | Full Stack Developer',
-  role: 'Cybersecurity Enthusiast | Full Stack Developer | BCA Student (Grad: April 2027)',
-  headline: 'Building Secure Digital Experiences & Modern Web Applications.',
+  professionalTitle: 'Full Stack Developer | Cybersecurity Enthusiast',
+  role: 'Full Stack Developer | Cybersecurity Enthusiast | BCA Student (Grad: April 2027)',
+  headline: 'Building Digital Experiences. Securing Digital Futures.',
   heroDescription:
-    'Building secure digital experiences and modern web applications through technology, creativity, and security-focused development.',
+    'Building Digital Experiences. Securing Digital Futures. Engineering scalable web applications and defensive cybersecurity telemetry.',
   availability: 'Seeking Entry-Level & Internship Opportunities',
-  footerIdentity: 'Cybersecurity Enthusiast | Full Stack Developer',
-  footerTagline: 'Software Development • Cybersecurity • IT Support',
+  footerIdentity: 'Full Stack Developer | Cybersecurity Enthusiast',
+  footerTagline: 'Building Digital Experiences. Securing Digital Futures.',
   educationSummary: {
     name: 'Mohammed Shafin PK',
     education: 'Bachelor of Computer Applications (BCA) – Currently Pursuing',
@@ -37,9 +37,6 @@ export const PROFILE = {
 
 /**
  * Reusable Multiple CV / Resume Library
- * To add a new CV PDF:
- * 1. Place the .pdf file inside `public/` (e.g. `public/Mohammed_Shafin_PK_Cybersecurity_CV.pdf`).
- * 2. Set `available: true`, `fileUrl: '/Your_File.pdf'`, and `fileName: 'Your_File.pdf'`.
  */
 export const RESUME_LIBRARY = [
   {
@@ -81,7 +78,7 @@ export const RESUME_LIBRARY = [
 ];
 
 export const PORTFOLIO_STATS = [
-  { id: 'projects', value: '04', label: 'Verified Projects', detail: 'Full Stack, SOC & AI/ML' },
+  { id: 'projects', value: '05', label: 'Featured Builds', detail: 'Full Stack, SOC, 3D & AI/ML' },
   { id: 'certs', value: '07', label: 'Certifications', detail: 'Google, Meta, CWL, Saylor' },
   { id: 'hours', value: '120h', label: 'Internship Work', detail: 'AI Yoga Pose Detection' },
   { id: 'sgpa', value: '7.57', label: 'Current BCA SGPA', detail: 'Actual: 7.5665 (Apr 2027)' },
@@ -91,7 +88,7 @@ export const ABOUT_CONTENT = {
   eyebrow: 'ABOUT ME',
   heading: 'Turning Ideas Into Secure Solutions',
   highlights: [
-    'BCA Student',
+    'BCA – MES Kalladi College',
     'Full Stack Development',
     'Cybersecurity',
     'Web Application Development',
@@ -99,20 +96,12 @@ export const ABOUT_CONTENT = {
   ],
   paragraphs: [
     'I am a Bachelor of Computer Applications (BCA) student at MES Kalladi College Mannarkkad (Autonomous) (expected graduation April 2027) seeking entry-level and internship opportunities in software development, cybersecurity, and IT support.',
-    'I build practical web applications using Node.js, Express.js, SQLite, React, HTML5, CSS3, and JavaScript—including the College Placement Management Portal and BlueWatch, a mini SOC login-monitoring system—alongside experience in Python, PHP, and MySQL.',
-    'Certified in Google Cybersecurity, Certified Blue Team Fundamentals (BTF), Information Security, and Meta Web Development, I combine software engineering with defensive security awareness.',
+    'My development journey spans building practical full stack web applications with Node.js, Express.js, SQLite, React, HTML5, CSS3, and JavaScript—including the College Placement Management Portal and BlueWatch, a mini SOC login-monitoring system—alongside Python, PHP, and MySQL.',
+    'Certified in Google Cybersecurity, Certified Blue Team Fundamentals (BTF), Information Security, and Meta Web Development, I pair modern web engineering with defensive cybersecurity awareness.',
   ],
 };
 
 export const HERO_IDENTITY_CARDS = [
-  {
-    id: 'cybersecurity',
-    title: 'CYBERSECURITY & BLUE TEAM',
-    accent: 'sec',
-    description:
-      'Applying information security fundamentals, Blue Team defense, login log analysis, and foundational SOC event monitoring.',
-    tags: ['Blue Team Fundamentals', 'SOC Monitoring', 'Login Log Analysis'],
-  },
   {
     id: 'fullstack',
     title: 'FULL STACK DEVELOPMENT',
@@ -121,45 +110,18 @@ export const HERO_IDENTITY_CARDS = [
       'Building multi-module web applications with Node.js, Express.js, React, SQLite, HTML5, CSS3, JavaScript, Python, PHP, and MySQL.',
     tags: ['Node.js & Express.js', 'React & JavaScript', 'SQLite & MySQL'],
   },
+  {
+    id: 'cybersecurity',
+    title: 'CYBERSECURITY & BLUE TEAM',
+    accent: 'sec',
+    description:
+      'Applying information security fundamentals, Blue Team defense, login log analysis, and foundational SOC event monitoring.',
+    tags: ['Blue Team Fundamentals', 'SOC / SIEM Monitoring', 'Network Security'],
+  },
 ];
 
 export const TECH_UNIVERSE_MODELS = [
-  {
-    id: 'python',
-    name: 'Python',
-    cluster: 'programming',
-    clusterLabel: 'Programming',
-    status: 'Applied in Projects',
-    accent: '#3776AB',
-    secondaryAccent: '#FFD43B',
-    summary:
-      'Used in AI-Based Yoga Pose Detection (~120h internship) and automated Web Scraping workflows, backed by Udemy Python Mastery certification.',
-    usedIn: ['AI-Based Yoga Pose Detection', 'Python Web Scraping Project'],
-  },
-  {
-    id: 'javascript',
-    name: 'JavaScript',
-    cluster: 'programming',
-    clusterLabel: 'Programming',
-    status: 'Applied in Projects',
-    accent: '#F7DF1E',
-    secondaryAccent: '#00FF88',
-    summary:
-      'Core language powering interactive frontend interfaces and Node.js/Express.js server backends across full stack and security monitoring apps.',
-    usedIn: ['BlueWatch Mini-SOC', 'College Placement Portal', 'Portfolio 3D UI'],
-  },
-  {
-    id: 'react',
-    name: 'React',
-    cluster: 'frontend',
-    clusterLabel: 'Frontend',
-    status: 'Applied in Projects',
-    accent: '#00FF88',
-    secondaryAccent: '#61DAFB',
-    summary:
-      'Component-driven UI library powering this interactive 3D portfolio, with Meta Front-End & Full-Stack Developer coursework.',
-    usedIn: ['3D Portfolio Interface', 'Meta Front-End Certificate'],
-  },
+  // Frontend
   {
     id: 'html5',
     name: 'HTML5',
@@ -167,7 +129,7 @@ export const TECH_UNIVERSE_MODELS = [
     clusterLabel: 'Frontend',
     status: 'Applied in Projects',
     accent: '#E34F26',
-    secondaryAccent: '#00FF88',
+    secondaryAccent: '#22D3EE',
     summary:
       'Semantic markup foundation used for structured web portals, accessible navigation, and monitoring dashboards.',
     usedIn: ['College Placement Portal', 'BlueWatch Mini-SOC'],
@@ -178,20 +140,58 @@ export const TECH_UNIVERSE_MODELS = [
     cluster: 'frontend',
     clusterLabel: 'Frontend',
     status: 'Applied in Projects',
-    accent: '#264DE4',
-    secondaryAccent: '#00FF88',
+    accent: '#38BDF8',
+    secondaryAccent: '#10B981',
     summary:
       'Modern responsive layout engineering with Grid, Flexbox, glassmorphism, and 3D CSS perspective transforms.',
-    usedIn: ['College Placement Portal', 'BlueWatch Mini-SOC', 'Obsidian Cyber UI'],
+    usedIn: ['College Placement Portal', 'BlueWatch Mini-SOC', '3D Portfolio'],
   },
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    cluster: 'frontend',
+    clusterLabel: 'Frontend',
+    status: 'Applied in Projects',
+    accent: '#F7DF1E',
+    secondaryAccent: '#22D3EE',
+    summary:
+      'Core language powering interactive frontend interfaces and Node.js/Express.js server backends across full stack apps.',
+    usedIn: ['BlueWatch Mini-SOC', 'College Placement Portal', '3D Portfolio'],
+  },
+  {
+    id: 'react',
+    name: 'React',
+    cluster: 'frontend',
+    clusterLabel: 'Frontend',
+    status: 'Applied in Projects',
+    accent: '#22D3EE',
+    secondaryAccent: '#61DAFB',
+    summary:
+      'Component-driven UI library powering this interactive 3D portfolio, backed by Meta Front-End & Full-Stack coursework.',
+    usedIn: ['Personal Portfolio 3D', 'Meta Front-End Certificate'],
+  },
+  {
+    id: 'bootstrap',
+    name: 'Bootstrap',
+    cluster: 'frontend',
+    clusterLabel: 'Frontend',
+    status: 'Core Stack',
+    accent: '#7952B3',
+    secondaryAccent: '#38BDF8',
+    summary:
+      'Responsive UI grid and component utility framework used for rapid multi-device portal prototyping.',
+    usedIn: ['Frontend Coursework', 'Responsive UI Prototypes'],
+  },
+
+  // Backend
   {
     id: 'nodejs',
     name: 'Node.js',
     cluster: 'backend',
     clusterLabel: 'Backend',
     status: 'Applied in Projects',
-    accent: '#5FA04E',
-    secondaryAccent: '#00FF88',
+    accent: '#10B981',
+    secondaryAccent: '#22D3EE',
     summary:
       'JavaScript server runtime used to build backend services, SQLite database APIs, and security event logging pipelines.',
     usedIn: ['BlueWatch Mini-SOC', 'College Placement Portal', 'Portfolio API'],
@@ -202,8 +202,8 @@ export const TECH_UNIVERSE_MODELS = [
     cluster: 'backend',
     clusterLabel: 'Backend',
     status: 'Applied in Projects',
-    accent: '#C4D1C8',
-    secondaryAccent: '#00FF88',
+    accent: '#CBD5E1',
+    secondaryAccent: '#22D3EE',
     summary:
       'Lightweight web framework handling routing, input validation, rate limiting, and API endpoints across full stack projects.',
     usedIn: ['BlueWatch Mini-SOC', 'College Placement Portal', 'Portfolio API'],
@@ -215,70 +215,196 @@ export const TECH_UNIVERSE_MODELS = [
     clusterLabel: 'Backend',
     status: 'Foundational & Coursework',
     accent: '#777BB4',
-    secondaryAccent: '#00C978',
+    secondaryAccent: '#10B981',
     summary:
-      'Server-side web scripting language studied alongside XAMPP and MySQL for traditional LAMP/WAMP web applications.',
+      'Server-side web scripting language studied alongside XAMPP and MySQL for LAMP/WAMP web applications.',
     usedIn: ['Academic Web Stack', 'XAMPP / MySQL'],
   },
   {
-    id: 'sqlite',
-    name: 'SQLite',
-    cluster: 'databases',
-    clusterLabel: 'Databases',
+    id: 'python',
+    name: 'Python',
+    cluster: 'backend',
+    clusterLabel: 'Backend & AI',
     status: 'Applied in Projects',
-    accent: '#00FF88',
-    secondaryAccent: '#C4D1C8',
+    accent: '#38BDF8',
+    secondaryAccent: '#FFD43B',
     summary:
-      'Embedded relational SQL database storing placement portal records, login telemetry logs in BlueWatch, and local contact inquiries.',
-    usedIn: ['BlueWatch Mini-SOC', 'College Placement Portal'],
+      'Used in AI-Based Yoga Pose Detection (~120h internship) and automated Web Scraping workflows, backed by Udemy Python Mastery.',
+    usedIn: ['AI Yoga Pose Detection', 'Python Web Scraping Project'],
   },
+
+  // Database
   {
     id: 'mysql',
     name: 'MySQL',
     cluster: 'databases',
-    clusterLabel: 'Databases',
+    clusterLabel: 'Database',
     status: 'Foundational & Coursework',
-    accent: '#00C978',
+    accent: '#10B981',
     secondaryAccent: '#F29111',
     summary:
       'Relational database management system practiced with phpMyAdmin and XAMPP for structured query design.',
     usedIn: ['Database Coursework', 'phpMyAdmin'],
   },
   {
-    id: 'github',
-    name: 'Git & GitHub',
-    cluster: 'tools',
-    clusterLabel: 'Dev Tools',
+    id: 'sqlite',
+    name: 'SQLite',
+    cluster: 'databases',
+    clusterLabel: 'Database',
     status: 'Applied in Projects',
-    accent: '#F5FFF8',
-    secondaryAccent: '#00FF88',
+    accent: '#22D3EE',
+    secondaryAccent: '#CBD5E1',
     summary:
-      'Version control and repository collaboration workflow used for tracking commits, branching, and live Vercel deployments.',
-    usedIn: ['All Portfolio & Academic Repos'],
+      'Embedded relational SQL database storing placement portal records, login telemetry logs in BlueWatch, and local contact inquiries.',
+    usedIn: ['BlueWatch Mini-SOC', 'College Placement Portal'],
   },
+
+  // Cybersecurity
   {
-    id: 'bluewatch',
-    name: 'SOC Monitoring',
+    id: 'kali-linux',
+    name: 'Kali Linux',
     cluster: 'cybersecurity',
     clusterLabel: 'Cybersecurity',
-    status: 'Applied in Projects',
-    accent: '#00FF88',
-    secondaryAccent: '#A3FF12',
+    status: 'Lab Exploration',
+    accent: '#22D3EE',
+    secondaryAccent: '#3B82F6',
     summary:
-      'Defensive security event tracking, login log analysis, and Blue Team fundamentals demonstrated in BlueWatch and CWL BTF.',
-    usedIn: ['BlueWatch Mini-SOC', 'Certified Blue Team Fundamentals'],
+      'Security-focused Debian distribution explored in labs for defensive assessment workflows and network analysis.',
+    usedIn: ['Cybersecurity Lab Exploration'],
+  },
+  {
+    id: 'wireshark',
+    name: 'Wireshark',
+    cluster: 'cybersecurity',
+    clusterLabel: 'Cybersecurity',
+    status: 'Lab Exploration',
+    accent: '#38BDF8',
+    secondaryAccent: '#22D3EE',
+    summary:
+      'Packet capture analyzer studied in labs to inspect TCP/IP traffic, HTTP requests, and network protocol behavior.',
+    usedIn: ['Packet Analysis Labs'],
+  },
+  {
+    id: 'nmap',
+    name: 'Nmap',
+    cluster: 'cybersecurity',
+    clusterLabel: 'Cybersecurity',
+    status: 'Lab Exploration',
+    accent: '#22D3EE',
+    secondaryAccent: '#10B981',
+    summary:
+      'Network scanner explored during cybersecurity coursework to study port states, service enumeration, and host visibility.',
+    usedIn: ['Network Security Labs'],
+  },
+  {
+    id: 'burp-suite',
+    name: 'Burp Suite',
+    cluster: 'cybersecurity',
+    clusterLabel: 'Cybersecurity',
+    status: 'Lab Exploration',
+    accent: '#FB923C',
+    secondaryAccent: '#22D3EE',
+    summary:
+      'HTTP intercepting proxy explored to understand request/response inspection and web application security controls.',
+    usedIn: ['Web Security Labs'],
   },
   {
     id: 'linux',
     name: 'Linux',
     cluster: 'cybersecurity',
-    clusterLabel: 'Cybersecurity',
-    status: 'Lab / Learning Exploration',
-    accent: '#A3FF12',
-    secondaryAccent: '#C4D1C8',
+    clusterLabel: 'Cybersecurity & OS',
+    status: 'Lab Exploration',
+    accent: '#34D399',
+    secondaryAccent: '#CBD5E1',
     summary:
-      'Command-line environment and security distributions explored in coursework labs for permissions, log inspection, and tooling.',
+      'Command-line environment explored in coursework labs for file permissions, process checks, and log inspection.',
     usedIn: ['Security Coursework Labs'],
+  },
+  {
+    id: 'siem',
+    name: 'SIEM',
+    cluster: 'cybersecurity',
+    clusterLabel: 'Cybersecurity',
+    status: 'Applied in Projects',
+    accent: '#22D3EE',
+    secondaryAccent: '#10B981',
+    summary:
+      'Security Information & Event Management concepts applied via BlueWatch Mini-SOC login log ingestion and alert monitoring.',
+    usedIn: ['BlueWatch Mini-SOC', 'Certified Blue Team Fundamentals'],
+  },
+  {
+    id: 'network-security',
+    name: 'Network Security',
+    cluster: 'cybersecurity',
+    clusterLabel: 'Cybersecurity',
+    status: 'Coursework & Labs',
+    accent: '#3B82F6',
+    secondaryAccent: '#22D3EE',
+    summary:
+      'Defensive traffic concepts, port/protocol visibility, and threat analysis covered in Google Cybersecurity and CS406.',
+    usedIn: ['Google Cybersecurity', 'CS406 Information Security'],
+  },
+
+  // Tools
+  {
+    id: 'git',
+    name: 'Git',
+    cluster: 'tools',
+    clusterLabel: 'Tools',
+    status: 'Applied in Projects',
+    accent: '#F05032',
+    secondaryAccent: '#22D3EE',
+    summary:
+      'Distributed version control used across all projects for clean commit history, branching, and collaboration.',
+    usedIn: ['All Portfolio & Academic Repos'],
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    cluster: 'tools',
+    clusterLabel: 'Tools',
+    status: 'Applied in Projects',
+    accent: '#F8FAFC',
+    secondaryAccent: '#22D3EE',
+    summary:
+      'Remote repository hosting, issue tracking, and Vercel CI/CD integration for live web deployments.',
+    usedIn: ['Personal Portfolio Website', 'Code Repositories'],
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code',
+    cluster: 'tools',
+    clusterLabel: 'Tools',
+    status: 'Applied in Projects',
+    accent: '#007ACC',
+    secondaryAccent: '#38BDF8',
+    summary:
+      'Primary IDE for full stack JavaScript, React, Three.js, Node.js, and Python debugging workflows.',
+    usedIn: ['Daily Engineering Environment'],
+  },
+  {
+    id: 'postman',
+    name: 'Postman',
+    cluster: 'tools',
+    clusterLabel: 'Tools',
+    status: 'Development Tool',
+    accent: '#FF6C37',
+    secondaryAccent: '#22D3EE',
+    summary:
+      'API client used to test REST routes, JSON payloads, validation responses, and backend endpoint health.',
+    usedIn: ['Node.js & Express API Testing'],
+  },
+  {
+    id: 'virtualbox',
+    name: 'VirtualBox',
+    cluster: 'tools',
+    clusterLabel: 'Tools',
+    status: 'Lab Environment',
+    accent: '#38BDF8',
+    secondaryAccent: '#CBD5E1',
+    summary:
+      'Desktop hypervisor used to run isolated Linux and Kali Linux virtual machines for safe cybersecurity practice.',
+    usedIn: ['Isolated Security Lab VMs'],
   },
 ];
 
@@ -305,11 +431,11 @@ export const CYBER_RADAR_CATEGORIES = [
     angleDeg: 150,
     radius: 0.68,
     status: 'Lab / Learning Exploration',
-    focus: 'Conceptual security assessment workflows explored in Kali Linux and Metasploit learning labs.',
+    focus: 'Conceptual security assessment workflows explored in Kali Linux, VirtualBox, and Metasploit learning labs.',
   },
   {
     id: 'security-monitoring',
-    label: 'Security Monitoring',
+    label: 'SIEM & SOC Monitoring',
     angleDeg: 210,
     radius: 0.88,
     status: 'Applied in Projects',
@@ -414,13 +540,13 @@ export const FULLSTACK_ARCHITECTURE = [
     layer: 'Frontend',
     title: 'Client Interface Layer',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap'],
-    description: 'Accessible, responsive browser UIs and interactive monitoring views built for clarity and speed.',
+    description: 'Accessible, responsive browser UIs and interactive 3D monitoring views built for clarity and speed.',
   },
   {
     step: '02',
     layer: 'Backend',
     title: 'Application & API Server',
-    tech: ['Node.js', 'Express.js', 'PHP'],
+    tech: ['Node.js', 'Express.js', 'PHP', 'Python'],
     description: 'Structured REST routes, request validation, rate limiting, and server-side workflow logic.',
   },
   {
@@ -439,79 +565,265 @@ export const FULLSTACK_ARCHITECTURE = [
   },
 ];
 
+/**
+ * Organized into the requested skill environments while preserving all existing verified skills.
+ */
 export const SKILL_CATEGORIES = [
   {
     id: 'frontend',
-    name: 'Frontend',
+    name: 'Frontend Development',
     accent: 'sec',
-    description: 'Responsive interfaces and interactive client-side architecture.',
+    description: 'Responsive interfaces, semantic markup, and interactive 3D client-side architecture.',
     items: [
-      { name: 'HTML5', origin: 'project', summary: 'Semantic structure for web portals and dashboards.' },
-      { name: 'CSS3', origin: 'project', summary: 'Responsive Grid/Flexbox layouts and 3D glassmorphism.' },
-      { name: 'JavaScript', origin: 'project', summary: 'Client interactivity, DOM state, and validation.' },
-      { name: 'React', origin: 'project', summary: 'Component-based 3D portfolio architecture.' },
-      { name: 'Bootstrap', origin: 'known', summary: 'Responsive grid & UI utility framework.' },
+      {
+        name: 'HTML5',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 5,
+        summary: 'Semantic structure for multi-module web portals and SOC monitoring views.',
+      },
+      {
+        name: 'CSS3',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Responsive Grid/Flexbox layouts, glassmorphism, and 3D CSS perspective transforms.',
+      },
+      {
+        name: 'JavaScript',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Client interactivity, Three.js 3D scenes, DOM state, and validation.',
+      },
+      {
+        name: 'React',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Component-driven UI architecture powering this interactive 3D portfolio.',
+      },
+      {
+        name: 'Bootstrap',
+        origin: 'known',
+        levelLabel: 'Core Stack',
+        levelScore: 3,
+        summary: 'Responsive layout grid and rapid UI component styling.',
+      },
     ],
   },
   {
     id: 'backend',
-    name: 'Backend',
+    name: 'Backend Development',
     accent: 'dev',
-    description: 'Server-side APIs, modular routing, and backend workflow logic.',
+    description: 'Server-side APIs, modular routing, Python automation, and workflow logic.',
     items: [
-      { name: 'Node.js', origin: 'project', summary: 'Server runtime for Placement Portal & BlueWatch.' },
-      { name: 'Express.js', origin: 'project', summary: 'REST APIs, security headers, and validation middleware.' },
-      { name: 'PHP', origin: 'known', summary: 'Server-side scripting studied with XAMPP/MySQL.' },
-    ],
-  },
-  {
-    id: 'programming',
-    name: 'Programming',
-    accent: 'hybrid',
-    description: 'Core languages applied across web apps, automation, and AI coursework.',
-    items: [
-      { name: 'Python', origin: 'project', summary: 'AI/ML Yoga Pose internship & web scraping scripts.' },
-      { name: 'JavaScript', origin: 'project', summary: 'Full stack language across client and Node.js server.' },
-      { name: 'PHP', origin: 'known', summary: 'Dynamic backend web fundamentals.' },
+      {
+        name: 'Node.js',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Server runtime powering College Placement Portal, BlueWatch, and API services.',
+      },
+      {
+        name: 'Express.js',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'REST endpoints, input validation, rate limiting, and security headers.',
+      },
+      {
+        name: 'PHP',
+        origin: 'known',
+        levelLabel: 'Coursework',
+        levelScore: 3,
+        summary: 'Server-side dynamic scripting studied alongside XAMPP and MySQL.',
+      },
+      {
+        name: 'Python',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'AI/ML Yoga Pose internship (~120h) and automated web scraping workflows.',
+      },
     ],
   },
   {
     id: 'databases',
-    name: 'Databases',
+    name: 'Database Management',
     accent: 'dev',
-    description: 'Relational data modeling and centralized storage management.',
+    description: 'Relational schema design, audit logging, and centralized SQL data persistence.',
     items: [
-      { name: 'SQLite', origin: 'project', summary: 'Embedded SQL store in BlueWatch, Placement Portal & API.' },
-      { name: 'MySQL', origin: 'known', summary: 'Relational database design with phpMyAdmin.' },
+      {
+        name: 'MySQL',
+        origin: 'known',
+        levelLabel: 'Coursework',
+        levelScore: 3,
+        summary: 'Relational database design and SQL querying via phpMyAdmin.',
+      },
+      {
+        name: 'SQLite',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Embedded SQL store in BlueWatch Mini-SOC, Placement Portal, and portfolio backend.',
+      },
     ],
   },
   {
     id: 'cybersecurity',
-    name: 'Cybersecurity',
+    name: 'Cybersecurity & Defense',
     accent: 'sec',
-    description: 'Verified defensive concepts and monitoring skills from profile & coursework.',
+    description: 'Security tooling, SIEM/SOC monitoring, network analysis, and Blue Team fundamentals.',
     items: [
-      { name: 'Blue Team Fundamentals', origin: 'known', summary: 'Certified by Cyberwarfare Labs (BTF).' },
-      { name: 'Information Security Fundamentals', origin: 'known', summary: 'CS406 Saylor University & Google Cybersecurity.' },
-      { name: 'Security Monitoring Concepts', origin: 'project', summary: 'Applied in BlueWatch Mini-SOC dashboard.' },
-      { name: 'Login Log Analysis Fundamentals', origin: 'project', summary: 'Tracking & reviewing auth events in SQLite.' },
-      { name: 'Basic SOC Operations', origin: 'project', summary: 'Foundational event triage and alert workflow.' },
-      { name: 'Security Event Monitoring Concepts', origin: 'project', summary: 'Structured logging for web applications.' },
+      {
+        name: 'Kali Linux',
+        origin: 'known',
+        levelLabel: 'Lab Exploration',
+        levelScore: 3,
+        summary: 'Security-focused Debian distribution explored during cybersecurity labs.',
+      },
+      {
+        name: 'Wireshark',
+        origin: 'known',
+        levelLabel: 'Lab Exploration',
+        levelScore: 3,
+        summary: 'Packet capture analysis studied in labs for TCP/IP and HTTP traffic inspection.',
+      },
+      {
+        name: 'Nmap',
+        origin: 'known',
+        levelLabel: 'Lab Exploration',
+        levelScore: 3,
+        summary: 'Network scanning studied for port states, service enumeration, and host visibility.',
+      },
+      {
+        name: 'Burp Suite',
+        origin: 'known',
+        levelLabel: 'Lab Exploration',
+        levelScore: 3,
+        summary: 'HTTP intercepting proxy explored for request/response inspection and AppSec study.',
+      },
+      {
+        name: 'Linux',
+        origin: 'known',
+        levelLabel: 'Lab Exploration',
+        levelScore: 3,
+        summary: 'File permissions, process inspection, system logs, and shell operations.',
+      },
+      {
+        name: 'SIEM',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Security event logging, alert triage, and login telemetry in BlueWatch Mini-SOC.',
+      },
+      {
+        name: 'Network Security',
+        origin: 'known',
+        levelLabel: 'Certified',
+        levelScore: 4,
+        summary: 'TCP/IP defense, threat analysis, and risk principles from Google Cybersecurity & CS406.',
+      },
+      {
+        name: 'OWASP ZAP',
+        origin: 'known',
+        levelLabel: 'Lab Exploration',
+        levelScore: 3,
+        summary: 'Automated web security scanner explored to understand OWASP Top 10 checks.',
+      },
+      {
+        name: 'Metasploit',
+        origin: 'known',
+        levelLabel: 'Lab Exploration',
+        levelScore: 2,
+        summary: 'Security testing framework explored conceptually in controlled lab environments.',
+      },
+      {
+        name: 'Blue Team Fundamentals',
+        origin: 'known',
+        levelLabel: 'Certified (BTF)',
+        levelScore: 4,
+        summary: 'Certified by Cyberwarfare Labs (BTF) in defensive operations and triage.',
+      },
+      {
+        name: 'Login Log Analysis Fundamentals',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Tracking & reviewing authentication events and anomalies in SQLite.',
+      },
     ],
   },
   {
-    id: 'other',
-    name: 'Other',
+    id: 'tools',
+    name: 'Tools & Platforms',
     accent: 'hybrid',
-    description: 'Development tooling, workflow utilities, and AI/scraping exposure.',
+    description: 'Source control, IDEs, API testing, virtualization, and local server environments.',
     items: [
-      { name: 'Git', origin: 'project', summary: 'Local commit history and branching workflows.' },
-      { name: 'GitHub', origin: 'project', summary: 'Remote repository hosting and Vercel CI integration.' },
-      { name: 'Visual Studio Code', origin: 'project', summary: 'Primary code editor and debugging environment.' },
-      { name: 'XAMPP', origin: 'known', summary: 'Local Apache/MySQL/PHP development stack.' },
-      { name: 'phpMyAdmin', origin: 'known', summary: 'Web administration interface for MySQL.' },
-      { name: 'Web Scraping', origin: 'project', summary: 'Automated webpage data extraction in Python.' },
-      { name: 'AI & ML Fundamentals', origin: 'project', summary: 'Explored in ~120h Yoga Pose Detection internship.' },
+      {
+        name: 'Git',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Commit history management, branching, and versioned project workflows.',
+      },
+      {
+        name: 'GitHub',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 4,
+        summary: 'Remote repository hosting, collaboration, and Vercel deployment integration.',
+      },
+      {
+        name: 'VS Code',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 5,
+        summary: 'Primary IDE for full stack JavaScript, React, Python, and debugging.',
+      },
+      {
+        name: 'Postman',
+        origin: 'known',
+        levelLabel: 'Dev Workflow',
+        levelScore: 3,
+        summary: 'REST API testing, request validation, and endpoint debugging.',
+      },
+      {
+        name: 'VirtualBox',
+        origin: 'known',
+        levelLabel: 'Lab Environment',
+        levelScore: 3,
+        summary: 'Isolated Linux and Kali Linux virtual machines for safe cybersecurity labs.',
+      },
+      {
+        name: 'XAMPP',
+        origin: 'known',
+        levelLabel: 'Coursework',
+        levelScore: 3,
+        summary: 'Local Apache, MySQL, and PHP development stack for academic web builds.',
+      },
+      {
+        name: 'phpMyAdmin',
+        origin: 'known',
+        levelLabel: 'Coursework',
+        levelScore: 3,
+        summary: 'Web administration interface for MySQL schema and query inspection.',
+      },
+      {
+        name: 'Web Scraping',
+        origin: 'project',
+        levelLabel: 'Project Applied',
+        levelScore: 3,
+        summary: 'Automated webpage data collection and structured extraction in Python.',
+      },
+      {
+        name: 'AI & ML Fundamentals',
+        origin: 'project',
+        levelLabel: 'Internship (~120h)',
+        levelScore: 3,
+        summary: 'Computer vision and ML workflow exposure in Yoga Pose Detection internship.',
+      },
     ],
   },
 ];
@@ -529,37 +841,8 @@ export const SKILL_DOMAINS = {
 
 export const PROJECTS = [
   {
-    id: 'bluewatch-soc',
-    code: 'PROJECT 01',
-    title: 'BlueWatch – Mini SOC Monitoring System',
-    category: 'Cybersecurity Project',
-    domain: 'sec',
-    status: 'Security Monitoring',
-    description:
-      'Developed a beginner-friendly Security Operations Center (SOC) monitoring project to track website login activity and security-related events.',
-    objective:
-      'Track website login activity and security-related events through a web-based monitoring interface backed by Node.js, Express.js, and SQLite.',
-    modules: [
-      'Login Event Tracking',
-      'Security Log Management',
-      'Suspicious Login Monitoring',
-      'Web Monitoring Interface',
-    ],
-    features: [
-      'Implemented login event tracking, security log management, and suspicious login activity monitoring stored in SQLite.',
-      'Built the backend server using Node.js and Express.js with a clean web monitoring dashboard using HTML, CSS, and JavaScript.',
-      'Gained hands-on exposure to defensive cybersecurity concepts, database management, and security event monitoring.',
-    ],
-    techStack: ['Node.js', 'Express.js', 'SQLite', 'HTML', 'CSS', 'JavaScript'],
-    visualType: 'soc-bluewatch',
-    githubUrl: null,
-    liveUrl: null,
-    scopeNote:
-      'Beginner-friendly Security Operations Center (SOC) monitoring project with SQLite log storage.',
-  },
-  {
     id: 'placement-portal',
-    code: 'PROJECT 02',
+    code: 'PROJECT 01',
     title: 'College Placement Management Portal',
     category: 'Final-Year Academic Project',
     domain: 'dev',
@@ -579,17 +862,73 @@ export const PROJECTS = [
       'Designed the portal around five modules: Student, Recruiter, Placement Management, Application Management, and User Management.',
       'Implemented student and recruiter profile records, placement drive listings, and application tracking workflows.',
       'Integrated SQLite for centralized relational storage with a Node.js and Express.js backend.',
-      'Applied practical problem-solving and web development skills to simplify campus placement workflows.',
     ],
-    techStack: ['Node.js', 'Express.js', 'SQLite', 'HTML', 'CSS', 'JavaScript'],
+    techStack: ['Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3', 'JavaScript'],
     visualType: 'saas-placement',
     githubUrl: null,
     liveUrl: null,
   },
   {
-    id: 'yoga-pose-ai',
+    id: 'bluewatch-soc',
+    code: 'PROJECT 02',
+    title: 'BlueWatch – Mini SOC Monitoring System',
+    category: 'Cybersecurity Project',
+    domain: 'sec',
+    status: 'Security Monitoring',
+    description:
+      'Developed a beginner-friendly Security Operations Center (SOC) monitoring project to track website login activity and security-related events.',
+    objective:
+      'Track website login activity and security-related events through a web-based monitoring interface backed by Node.js, Express.js, and SQLite.',
+    modules: [
+      'Login Event Tracking',
+      'Security Log Management',
+      'Suspicious Login Monitoring',
+      'Web Monitoring Interface',
+    ],
+    features: [
+      'Implemented login event tracking, security log management, and suspicious login activity monitoring stored in SQLite.',
+      'Built the backend server using Node.js and Express.js with a clean web monitoring dashboard using HTML, CSS, and JavaScript.',
+      'Gained hands-on exposure to defensive cybersecurity concepts, database management, and security event monitoring.',
+    ],
+    techStack: ['Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3', 'JavaScript'],
+    visualType: 'soc-bluewatch',
+    githubUrl: null,
+    liveUrl: null,
+    scopeNote:
+      'Beginner-friendly Security Operations Center (SOC) monitoring project with SQLite log storage.',
+  },
+  {
+    id: 'personal-portfolio-3d',
     code: 'PROJECT 03',
-    title: 'AI-Based Yoga Pose Detection',
+    title: 'Personal Portfolio Website',
+    category: '3D Full Stack Showcase',
+    domain: 'sec',
+    status: 'Live Production',
+    screenshot: '/previews/portfolio.jpg',
+    description:
+      'Interactive 3D developer and cybersecurity portfolio built with React, Three.js, GSAP, Framer Motion, and an Express/SQLite contact backend.',
+    objective:
+      'Present verified full stack engineering, cybersecurity telemetry labs, and interactive 3D models inside an accessible, high-performance web experience.',
+    modules: [
+      '3D Hero Workspace',
+      '3D Technology Sphere',
+      'Cybersecurity Command Radar',
+      'Express & SQLite Contact API',
+    ],
+    features: [
+      'Real-time Three.js 3D scenes including an interactive laptop workspace, rotating network globe, cybersecurity radar, and 3D technology sphere.',
+      'Smooth GSAP ScrollTrigger choreography, Framer Motion transitions, and 3D hardware mockups & flip cards.',
+      'Backed by Express.js/SQLite locally and Vercel Serverless APIs with in-browser PDF resume preview.',
+    ],
+    techStack: ['React', 'Three.js', 'JavaScript', 'Node.js', 'Express.js', 'SQLite'],
+    visualType: 'portfolio-3d',
+    githubUrl: 'https://github.com/shafinpk2020-alt/shafin-personal-portfolio',
+    liveUrl: 'https://shafin-personal-portfolio-1l2m.vercel.app/',
+  },
+  {
+    id: 'yoga-pose-ai',
+    code: 'PROJECT 04',
+    title: 'AI Yoga Pose Detection System',
     category: 'Internship Project',
     domain: 'hybrid',
     status: 'Approx. 120 Hours',
@@ -615,7 +954,7 @@ export const PROJECTS = [
   },
   {
     id: 'python-web-scraping',
-    code: 'PROJECT 04',
+    code: 'PROJECT 05',
     title: 'Python Web Scraping Project',
     category: 'Python Programming',
     domain: 'dev',
@@ -640,21 +979,21 @@ export const PROJECTS = [
 ];
 
 export const HYBRID_SHOWCASE = {
-  heading: 'WHERE DEVELOPMENT MEETS SECURITY',
-  centerBadge: 'BUILD SMART. BUILD SECURE.',
+  heading: 'Where development meets security',
+  centerBadge: 'Build smart. Build secure.',
   leftTitle: 'Full Stack Development',
   leftItems: [
     'Frontend (HTML5, CSS3, React, JS, Bootstrap)',
     'Backend (Node.js, Express.js, PHP)',
     'Databases (SQLite, MySQL)',
-    'Python & Web Scraping',
+    'Python, Git & API Testing',
   ],
   rightTitle: 'Cybersecurity Knowledge',
   rightItems: [
     'Information Security Fundamentals',
-    'Blue Team Fundamentals',
-    'Login Log Analysis & Basic SOC Ops',
-    'Security Event Monitoring Concepts',
+    'Blue Team Fundamentals (BTF)',
+    'SIEM, Login Log Analysis & SOC Ops',
+    'Network Security, Nmap & Wireshark Labs',
   ],
 };
 
@@ -666,6 +1005,24 @@ export const CERTIFICATIONS = [
     date: null,
     details: 'Completed cybersecurity professional certificate covering information security fundamentals, threat analysis, and defensive concepts.',
     domain: 'sec',
+    certificateUrl: null,
+  },
+  {
+    id: 'meta-frontend',
+    title: 'Meta Front-End Developer Certificate',
+    issuer: 'Meta',
+    date: null,
+    details: 'Front-end web development training focused on modern user interfaces, responsive layout, and client-side web technologies.',
+    domain: 'dev',
+    certificateUrl: null,
+  },
+  {
+    id: 'meta-fullstack',
+    title: 'Meta Full-Stack Developer Certificate',
+    issuer: 'Meta',
+    date: null,
+    details: 'Full-stack web development training spanning front-end, back-end application architecture, and database concepts.',
+    domain: 'dev',
     certificateUrl: null,
   },
   {
@@ -705,30 +1062,12 @@ export const CERTIFICATIONS = [
     domain: 'dev',
     certificateUrl: null,
   },
-  {
-    id: 'meta-frontend',
-    title: 'Meta Front-End Developer Certificate',
-    issuer: 'Meta',
-    date: null,
-    details: 'Front-end web development training focused on modern user interfaces, responsive layout, and client-side web technologies.',
-    domain: 'dev',
-    certificateUrl: null,
-  },
-  {
-    id: 'meta-fullstack',
-    title: 'Meta Full-Stack Developer Certificate',
-    issuer: 'Meta',
-    date: null,
-    details: 'Full-stack web development training spanning front-end, back-end application architecture, and database concepts.',
-    domain: 'dev',
-    certificateUrl: null,
-  },
 ];
 
 export const INTERNSHIP_EXPERIENCE = [
   {
     id: 'aiml-internship',
-    title: 'AI-Based Yoga Pose Detection',
+    title: 'AI Yoga Pose Detection System',
     project: 'AI-Based Yoga Pose Detection (Internship Project)',
     technology: 'Python, Artificial Intelligence, Machine Learning',
     duration: 'Approx. 120 hours',
@@ -737,20 +1076,81 @@ export const INTERNSHIP_EXPERIENCE = [
   },
 ];
 
+export const TECHNICAL_EXPERIENCE = [
+  {
+    id: 'tech-exp-bluewatch',
+    role: 'Security Monitoring Builder',
+    project: 'BlueWatch – Mini SOC Monitoring System',
+    focus: 'Defensive Security & Backend Logging',
+    stack: ['Node.js', 'Express.js', 'SQLite', 'JavaScript'],
+    summary:
+      'Designed and built login event tracking, SQLite audit log persistence, and suspicious login monitoring views to practice foundational SOC operations.',
+  },
+  {
+    id: 'tech-exp-placement',
+    role: 'Full Stack Academic Developer',
+    project: 'College Placement Management Portal',
+    focus: '5-Module Web Application Architecture',
+    stack: ['Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3'],
+    summary:
+      'Engineered an end-to-end campus placement portal uniting Student, Recruiter, Placement, Application, and User Management workflows.',
+  },
+  {
+    id: 'tech-exp-python',
+    role: 'Python Automation Learner',
+    project: 'Python Web Scraping & AI Workflows',
+    focus: 'Data Extraction & Computer Vision',
+    stack: ['Python', 'AI / ML'],
+    summary:
+      'Built automated webpage data extraction scripts in Python alongside ~120 hours of computer vision experimentation.',
+  },
+];
+
+export const ACHIEVEMENTS = [
+  {
+    id: 'ach-sgpa',
+    metric: '7.5665',
+    title: 'BCA Academic Standing',
+    detail: 'Current SGPA at MES Kalladi College Mannarkkad (Autonomous), graduating April 2027.',
+    accent: 'dev',
+  },
+  {
+    id: 'ach-plus-two',
+    metric: '89.9%',
+    title: 'Higher Secondary Distinction',
+    detail: 'Completed Higher Secondary Education (Plus Two) with 89.9% aggregate score.',
+    accent: 'sec',
+  },
+  {
+    id: 'ach-certs',
+    metric: '07',
+    title: 'Verified Credentials',
+    detail: 'Completed credentials from Google, Meta, Cyberwarfare Labs, Saylor University, Vanderbilt, and Udemy.',
+    accent: 'hybrid',
+  },
+  {
+    id: 'ach-internship',
+    metric: '~120 hrs',
+    title: 'Hands-On AI/ML Internship',
+    detail: 'Executed ~120 hours of Python computer vision & machine learning project work.',
+    accent: 'dev',
+  },
+];
+
 export const SERVICES = [
   {
     id: 'web-dev',
-    title: 'FRONTEND & WEB INTERFACES',
+    title: 'Frontend & web interfaces',
     accent: 'dev',
     items: [
       'HTML5, CSS3, React & Bootstrap interfaces',
-      'Interactive JavaScript web applications',
+      'Interactive JavaScript & 3D web applications',
       'Web-based monitoring and portal UIs',
     ],
   },
   {
     id: 'full-stack',
-    title: 'FULL STACK WEB APPLICATIONS',
+    title: 'Full stack web applications',
     accent: 'dev',
     items: [
       'Backend development with Node.js & Express.js',
@@ -760,7 +1160,7 @@ export const SERVICES = [
   },
   {
     id: 'python-dev',
-    title: 'PYTHON & AI FUNDAMENTALS',
+    title: 'Python & AI fundamentals',
     accent: 'hybrid',
     items: [
       'Python programming & scripting',
@@ -770,21 +1170,21 @@ export const SERVICES = [
   },
   {
     id: 'cyber-fundamentals',
-    title: 'CYBERSECURITY & MONITORING CONCEPTS',
+    title: 'Cybersecurity & monitoring concepts',
     accent: 'sec',
     items: [
       'Information Security & Blue Team Fundamentals',
-      'Login activity & security log monitoring concepts',
-      'Basic SOC operations & security event monitoring',
+      'Login activity & SIEM/SOC log monitoring concepts',
+      'Network security labs (Nmap, Wireshark, Burp Suite)',
     ],
   },
   {
     id: 'database-solutions',
-    title: 'DATABASE MANAGEMENT & IT SUPPORT',
+    title: 'Database management & IT support',
     accent: 'dev',
     items: [
       'SQLite and MySQL database integration',
-      'Development workflow with Git, GitHub, XAMPP & phpMyAdmin',
+      'Development workflow with Git, GitHub, VS Code, Postman & VirtualBox',
       'Practical IT problem-solving and support',
     ],
   },
@@ -832,10 +1232,10 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: '3D Stack', href: '#tech-universe' },
-  { label: 'Security Lab', href: '#cyber-lab' },
-  { label: 'Full Stack', href: '#fullstack' },
+  { label: 'Cyber Lab', href: '#cyber-lab' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Certs', href: '#certifications' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Github, Linkedin, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react';
+import { Download, Github, Linkedin, Menu, Moon, Pause, Play, ShieldCheck, Sun, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolioData';
 
-export default function Navbar({ theme, onToggleTheme, activeSection }) {
+export default function Navbar({ theme, onToggleTheme, motionMode, onToggleMotion, activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
       <div className="container nav-inner">
         <a href="#home" className="brand-logo" aria-label="SHAFIN.PK Home">
           <span className="brand-mark" aria-hidden="true">
-            <ShieldCheck size={18} color="var(--accent-neon)" />
+            <ShieldCheck size={18} color="#fff" />
           </span>
           <span>
             SHAFIN<span style={{ color: 'var(--accent-neon)' }}>.PK</span>
@@ -85,6 +85,17 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
 
           <button
             type="button"
+            className={`icon-btn${motionMode === 'reduced' ? ' motion-off' : ''}`}
+            onClick={onToggleMotion}
+            aria-pressed={motionMode === 'full'}
+            aria-label={motionMode === 'full' ? 'Pause animations' : 'Play animations'}
+            title={motionMode === 'full' ? 'Pause animations' : 'Play animations'}
+          >
+            {motionMode === 'full' ? <Pause size={17} /> : <Play size={17} />}
+          </button>
+
+          <button
+            type="button"
             className="icon-btn"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -97,11 +108,11 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
             href={PROFILE.resumeFile}
             download={PROFILE.resumeFileName}
             className="btn btn-primary btn-sm"
-            aria-label="Download CV"
-            title="Download CV"
+            aria-label="Download Resume"
+            title="Download Resume"
           >
             <Download size={15} />
-            <span className="hide-xs">CV</span>
+            <span className="hide-xs">Resume</span>
           </a>
 
           <button
@@ -179,7 +190,7 @@ export default function Navbar({ theme, onToggleTheme, activeSection }) {
               onClick={handleLinkClick}
             >
               <Download size={16} />
-              Download CV
+              Download Resume
             </a>
           </div>
         </nav>
