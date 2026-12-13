@@ -1,38 +1,33 @@
 import React, { useRef } from 'react';
+import { isReduced } from '../lib/motion';
 
+const canTilt = () =>
+  !isReduced() && !window.matchMedia('(pointer: coarse)').matches;
+
+/** Tilts toward the pointer and carries a light that follows it across the face. */
 export default function TiltCard({ children, className = '', style = {}, maxTilt = 5 }) {
   const innerRef = useRef(null);
 
-  const handleMouseMove = (e) => {
+  const handleMove = (e) => {
     const el = innerRef.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-
-    const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    const rotateX = (-y * maxTilt * 2).toFixed(2);
-    const rotateY = (x * maxTilt * 2).toFixed(2);
-    el.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(4px)`;
+    if (!el || !canTilt()) return;
+    const rect = el.parentElement.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    el.style.transform = `rotateX(${((0.5 - y) * maxTilt * 2).toFixed(2)}deg) rotateY(${((x - 0.5) * maxTilt * 2).toFixed(2)}deg) translateZ(6px)`;
+    el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
   };
 
-  const handleMouseLeave = () => {
-    const el = innerRef.current;
-    if (!el) return;
-    el.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+  const handleLeave = () => {
+    if (innerRef.current) innerRef.current.style.transform = '';
   };
 
   return (
-    <div className="tilt-card-wrap" style={{ height: '100%' }}>
-      <div
-        ref={innerRef}
-        className={`tilt-card-inner ${className}`}
-        style={{ height: '100%', ...style }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
+    <div className="tilt-card-wrap" onMouseMove={handleMove} onMouseLeave={handleLeave}>
+      <div ref={innerRef} className={`tilt-card-inner ${className}`} style={style}>
         {children}
+        <span className="tilt-glare" aria-hidden="true" />
       </div>
     </div>
   );
