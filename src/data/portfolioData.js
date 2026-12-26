@@ -19,7 +19,7 @@ export const PROFILE = {
     college: 'MES Kalladi College Mannarkkad (Autonomous)',
     location: 'Perinthalmanna, Kerala, India',
     expectedGraduation: 'April 2027',
-    currentSGPA: '7.5665',
+    currentSGPA: '7.742',
   },
   contact: {
     name: 'Mohammed Shafin PK',
@@ -81,7 +81,7 @@ export const PORTFOLIO_STATS = [
   { id: 'projects', value: '05', label: 'Featured Builds', detail: 'Full Stack, SOC, 3D & AI/ML' },
   { id: 'certs', value: '07', label: 'Certifications', detail: 'Google, Meta, CWL, Saylor' },
   { id: 'hours', value: '120h', label: 'Internship Work', detail: 'AI Yoga Pose Detection' },
-  { id: 'sgpa', value: '7.57', label: 'Current BCA SGPA', detail: 'Actual: 7.5665 (Apr 2027)' },
+  { id: 'sgpa', value: '7.74', label: 'Current BCA SGPA', detail: 'Actual: 7.742 (Apr 2027)' },
 ];
 
 export const ABOUT_CONTENT = {
@@ -1109,7 +1109,7 @@ export const TECHNICAL_EXPERIENCE = [
 export const ACHIEVEMENTS = [
   {
     id: 'ach-sgpa',
-    metric: '7.5665',
+    metric: '7.742',
     title: 'BCA Academic Standing',
     detail: 'Current SGPA at MES Kalladi College Mannarkkad (Autonomous), graduating April 2027.',
     accent: 'dev',
@@ -1196,7 +1196,7 @@ export const EDUCATION_TIMELINE = [
     degree: 'Bachelor of Computer Applications (BCA) – Currently Pursuing',
     institution: 'MES Kalladi College Mannarkkad (Autonomous)',
     period: 'Expected Graduation: April 2027',
-    score: 'Current SGPA: 7.5665',
+    score: 'Current SGPA: 7.742',
     current: true,
   },
   {
