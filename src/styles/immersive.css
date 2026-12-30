@@ -1156,7 +1156,13 @@
 
 /* ---------- Services ---------- */
 .service-card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
+}
+.service-card .project-links {
+  margin-top: auto;
+  padding-top: 1.3rem;
 }
 .service-card h3 {
   margin: 1.3rem 0 1rem;

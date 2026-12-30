@@ -14,6 +14,8 @@ import {
   Server,
   ShieldCheck,
   Terminal,
+  Webhook,
+  Workflow,
 } from 'lucide-react';
 import { BRAND_ICONS } from '../data/brandIcons';
 
@@ -52,10 +54,29 @@ const BRAND_KEYS = {
   meta: 'meta',
   linkedin: 'linkedin',
   whatsapp: 'whatsapp',
+  typescript: 'typescript',
+  'next.js': 'nextjs',
+  'tailwind css': 'tailwind',
+  vite: 'vite',
+  'socket.io': 'socketio',
+  jwt: 'jwt',
+  postgresql: 'postgresql',
+  mongodb: 'mongodb',
+  npm: 'npm',
+  'chrome devtools': 'chrome',
+  'claude code': 'claude',
+  docker: 'docker',
+  'github actions': 'githubactions',
+  vercel: 'vercel',
+  netlify: 'netlify',
+  render: 'render',
 };
 
 // Near-white marks follow the text colour so they stay visible in the light theme.
-const adaptive = new Set(['github', 'git & github', 'express', 'expressjs', 'express.js', 'three.js', 'owasp zap']);
+const adaptive = new Set([
+  'github', 'git & github', 'express', 'expressjs', 'express.js', 'three.js', 'owasp zap',
+  'next.js', 'socket.io', 'jwt', 'vercel', 'render',
+]);
 
 /**
  * Brand marks are official vectors (src/data/brandIcons.js); concepts without a
@@ -79,6 +100,16 @@ export default function TechIcon({ name, size = 18, className = '' }) {
 
   if (key === 'linux terminal') {
     return <Terminal size={size} color="#22D3EE" className={className} aria-hidden="true" />;
+  }
+
+  if (key === 'rest apis') {
+    return <Webhook size={size} color="#38BDF8" className={className} aria-hidden="true" />;
+  }
+  if (key === 'ci/cd') {
+    return <Workflow size={size} color="#10B981" className={className} aria-hidden="true" />;
+  }
+  if (key === 'helmet' || key === 'bcrypt') {
+    return <ShieldCheck size={size} color="#22D3EE" className={className} aria-hidden="true" />;
   }
 
   // Nmap
