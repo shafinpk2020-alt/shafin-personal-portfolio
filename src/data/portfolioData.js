@@ -1137,56 +1137,228 @@ export const ACHIEVEMENTS = [
   },
 ];
 
+/** How each technology in the Services details is classified. */
+export const SERVICE_TECH_LEVELS = [
+  { id: 'used', label: 'Currently used' },
+  { id: 'familiar', label: 'Familiar with' },
+  { id: 'exploring', label: 'Exploring' },
+];
+
+export const SERVICE_TECH_CATEGORIES = [
+  { id: 'frontend', label: 'Frontend' },
+  { id: 'backend', label: 'Backend' },
+  { id: 'database', label: 'Database' },
+  { id: 'security', label: 'Security' },
+  { id: 'tools', label: 'Tools' },
+  { id: 'deployment', label: 'Deployment' },
+];
+
+/**
+ * One entry per technology, so a level is set once and reads the same in every service.
+ * Used = in a project; familiar = coursework and labs; exploring = still learning.
+ */
+export const SERVICE_TECH = {
+  HTML5: { category: 'frontend', level: 'used' },
+  CSS3: { category: 'frontend', level: 'used' },
+  JavaScript: { category: 'frontend', level: 'used' },
+  React: { category: 'frontend', level: 'used' },
+  Vite: { category: 'frontend', level: 'used' },
+  'Three.js': { category: 'frontend', level: 'used' },
+  Bootstrap: { category: 'frontend', level: 'familiar' },
+  TypeScript: { category: 'frontend', level: 'exploring' },
+  'Next.js': { category: 'frontend', level: 'exploring' },
+  'Tailwind CSS': { category: 'frontend', level: 'exploring' },
+
+  'Node.js': { category: 'backend', level: 'used' },
+  'Express.js': { category: 'backend', level: 'used' },
+  Python: { category: 'backend', level: 'used' },
+  'REST APIs': { category: 'backend', level: 'used' },
+  JWT: { category: 'backend', level: 'used' },
+  'Socket.IO': { category: 'backend', level: 'used' },
+  PHP: { category: 'backend', level: 'familiar' },
+
+  SQL: { category: 'database', level: 'used' },
+  SQLite: { category: 'database', level: 'used' },
+  MySQL: { category: 'database', level: 'familiar' },
+  PostgreSQL: { category: 'database', level: 'exploring' },
+  MongoDB: { category: 'database', level: 'exploring' },
+
+  SIEM: { category: 'security', level: 'used' },
+  'Login Log Analysis': { category: 'security', level: 'used' },
+  Helmet: { category: 'security', level: 'used' },
+  bcrypt: { category: 'security', level: 'used' },
+  'Blue Team Fundamentals': { category: 'security', level: 'familiar' },
+  'Network Security': { category: 'security', level: 'familiar' },
+  'Kali Linux': { category: 'security', level: 'familiar' },
+  Nmap: { category: 'security', level: 'familiar' },
+  Wireshark: { category: 'security', level: 'familiar' },
+  'Burp Suite': { category: 'security', level: 'familiar' },
+  'OWASP ZAP': { category: 'security', level: 'familiar' },
+  Metasploit: { category: 'security', level: 'exploring' },
+
+  'VS Code': { category: 'tools', level: 'used' },
+  Git: { category: 'tools', level: 'used' },
+  GitHub: { category: 'tools', level: 'used' },
+  npm: { category: 'tools', level: 'used' },
+  'Chrome DevTools': { category: 'tools', level: 'used' },
+  'Claude Code': { category: 'tools', level: 'used' },
+  Postman: { category: 'tools', level: 'familiar' },
+  VirtualBox: { category: 'tools', level: 'familiar' },
+  XAMPP: { category: 'tools', level: 'familiar' },
+  phpMyAdmin: { category: 'tools', level: 'familiar' },
+
+  Vercel: { category: 'deployment', level: 'used' },
+  Linux: { category: 'deployment', level: 'familiar' },
+  'CI/CD': { category: 'deployment', level: 'familiar' },
+  Docker: { category: 'deployment', level: 'exploring' },
+  'GitHub Actions': { category: 'deployment', level: 'exploring' },
+  Netlify: { category: 'deployment', level: 'exploring' },
+  Render: { category: 'deployment', level: 'exploring' },
+};
+
+/** `items` shows on the card; the rest shows in the service details. `tech` names are SERVICE_TECH keys. */
 export const SERVICES = [
   {
-    id: 'web-dev',
-    title: 'Frontend & web interfaces',
-    accent: 'dev',
+    id: 'security-assessment',
+    title: 'Cybersecurity & Security Assessment',
     items: [
-      'HTML5, CSS3, React & Bootstrap interfaces',
-      'Interactive JavaScript & 3D web applications',
-      'Web-based monitoring and portal UIs',
+      'Entry-level security reviews of small websites and networks',
+      'Port, service and traffic checks with Nmap & Wireshark',
+      'Clear findings with practical fixes',
     ],
+    description:
+      'A structured, entry-level look at how exposed a small website, server or network is. I work from Google Cybersecurity, CS406 and Blue Team Fundamentals training plus lab practice, and only on systems you own or have permission to test.',
+    capabilities: [
+      'Identify open ports, running services and unnecessary exposure with Nmap.',
+      'Inspect TCP/IP and HTTP traffic in Wireshark to spot unencrypted or unexpected activity.',
+      'Review basic configuration such as security headers, access controls and file permissions.',
+      'Rank findings by risk and explain each fix in plain language.',
+    ],
+    appliedIn: ['Isolated VirtualBox security labs', 'Google Cybersecurity coursework', 'CS406 Information Security'],
+    tech: ['Kali Linux', 'Nmap', 'Wireshark', 'Burp Suite', 'OWASP ZAP', 'Metasploit', 'Network Security', 'Blue Team Fundamentals', 'Python', 'VirtualBox'],
   },
   {
     id: 'full-stack',
-    title: 'Full stack web applications',
-    accent: 'dev',
+    title: 'Full-Stack Web Development',
     items: [
-      'Backend development with Node.js & Express.js',
-      'Additional knowledge in PHP',
-      'Multi-module portal and workflow systems',
+      'React and JavaScript front ends',
+      'Node.js & Express.js back ends with SQL storage',
+      'Multi-module portals, from planning to deployment',
+    ],
+    description:
+      'Complete web applications built end to end: the interface people use, the server behind it, the database that stores the records, and the deployment that puts it online.',
+    capabilities: [
+      'Build responsive, accessible interfaces with HTML5, CSS3, JavaScript and React.',
+      'Develop Node.js and Express.js servers with validation, sign-in and role-based access.',
+      'Design relational data models and connect them to working application modules.',
+      'Add live updates where a workflow needs them, using Socket.IO.',
+      'Manage code with Git and GitHub, and deploy to Vercel.',
+    ],
+    appliedIn: ['College Placement Management Portal', 'BlueWatch Mini-SOC', 'Personal Portfolio Website'],
+    tech: [
+      'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Bootstrap', 'Tailwind CSS', 'Vite',
+      'Node.js', 'Express.js', 'Python', 'PHP', 'REST APIs', 'JWT', 'Socket.IO',
+      'SQLite', 'MySQL', 'PostgreSQL', 'MongoDB', 'SQL',
+      'VS Code', 'Git', 'GitHub', 'Postman', 'npm', 'Chrome DevTools', 'Claude Code',
+      'Docker', 'Linux', 'GitHub Actions', 'CI/CD', 'Vercel', 'Netlify', 'Render',
     ],
   },
   {
-    id: 'python-dev',
-    title: 'Python & AI fundamentals',
-    accent: 'hybrid',
+    id: 'soc-monitoring',
+    title: 'SOC & Security Monitoring',
     items: [
-      'Python programming & scripting',
-      'Automated webpage data collection (Web Scraping)',
-      'AI & Machine Learning fundamentals exposure',
+      'Login event tracking and log storage',
+      'Suspicious login review and alert triage',
+      'Beginner-friendly SOC monitoring views',
     ],
+    description:
+      'Login and security event monitoring for small web applications, based on BlueWatch, the mini SOC I built to collect login activity, store it and highlight what deserves a closer look.',
+    capabilities: [
+      'Record login events and security logs in a searchable SQL store.',
+      'Group repeated failed logins into incidents with a Python analyzer.',
+      'Present events and alerts in a clear web monitoring dashboard.',
+      'Apply Blue Team triage basics: review, prioritise and document.',
+    ],
+    appliedIn: ['BlueWatch Mini-SOC', 'Certified Blue Team Fundamentals (BTF)'],
+    tech: ['SIEM', 'Login Log Analysis', 'Blue Team Fundamentals', 'Network Security', 'Wireshark', 'HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'Python', 'SQLite', 'SQL'],
   },
   {
-    id: 'cyber-fundamentals',
-    title: 'Cybersecurity & monitoring concepts',
-    accent: 'sec',
+    id: 'dashboard-ui',
+    title: 'Dashboard & UI Development',
     items: [
-      'Information Security & Blue Team Fundamentals',
-      'Login activity & SIEM/SOC log monitoring concepts',
-      'Network security labs (Nmap, Wireshark, Burp Suite)',
+      'Responsive dashboards and admin panels',
+      'Reusable React components',
+      'Light and dark themes, plus interactive 3D views',
     ],
+    description:
+      'Clear, responsive interfaces for data-heavy screens such as monitoring dashboards, admin panels and portals, designed to work well on phones and desktops.',
+    capabilities: [
+      'Turn requirements into organised layouts with filters, tables, cards and status views.',
+      'Build reusable components with consistent spacing, colours and themes.',
+      'Support keyboard use, readable contrast and reduced-motion preferences.',
+      'Create interactive 3D scenes with Three.js when they add value.',
+    ],
+    appliedIn: ['BlueWatch Mini-SOC dashboard', 'College Placement Management Portal', 'Personal Portfolio Website'],
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Vite', 'Three.js', 'Bootstrap', 'Tailwind CSS', 'TypeScript', 'Next.js', 'VS Code', 'Chrome DevTools'],
   },
   {
-    id: 'database-solutions',
-    title: 'Database management & IT support',
-    accent: 'dev',
+    id: 'web-app-security',
+    title: 'Web Application Security',
     items: [
-      'SQLite and MySQL database integration',
-      'Development workflow with Git, GitHub, VS Code, Postman & VirtualBox',
-      'Practical IT problem-solving and support',
+      'Input validation, rate limiting & security headers',
+      'Safer sign-in, sessions and access control',
+      'OWASP Top 10 awareness checks',
     ],
+    description:
+      'Practical protection built into web applications, covering common weaknesses from the OWASP Top 10. Best suited to hardening small Node.js and Express.js applications during development.',
+    capabilities: [
+      'Validate input on the server and use parameterised SQL queries.',
+      'Add rate limiting and HTTP security headers with Express.js and Helmet.',
+      'Protect accounts with bcrypt password hashing, signed JWTs and role checks.',
+      'Inspect requests and responses with Burp Suite and OWASP ZAP in a test environment.',
+    ],
+    appliedIn: ['College Placement Management Portal', 'Portfolio contact API', 'Web security labs'],
+    tech: ['Helmet', 'bcrypt', 'JWT', 'Burp Suite', 'OWASP ZAP', 'Node.js', 'Express.js', 'SQL', 'Chrome DevTools', 'Postman'],
+  },
+  {
+    id: 'api-integration',
+    title: 'API Development & Integration',
+    items: [
+      'REST APIs with Node.js & Express.js',
+      'Token sign-in and role-based access',
+      'Connecting front ends, databases & outside services',
+    ],
+    description:
+      'Well-organised REST APIs that connect interfaces, databases and outside services, with predictable responses and helpful errors.',
+    capabilities: [
+      'Design REST routes with clear JSON requests, responses and status codes.',
+      'Secure endpoints with JWT, role checks, validation and rate limiting.',
+      'Push real-time updates to the browser with Socket.IO.',
+      'Test endpoints, error cases and payloads with Postman.',
+      'Collect and structure webpage data with Python when no API is available and the site allows it.',
+    ],
+    appliedIn: ['College Placement Management Portal', 'Portfolio contact API', 'Python Web Scraping Project'],
+    tech: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'Socket.IO', 'Python', 'PHP', 'JavaScript', 'SQLite', 'Postman', 'Git', 'GitHub', 'Vercel', 'Render'],
+  },
+  {
+    id: 'database-design',
+    title: 'Database Design & Management',
+    items: [
+      'Relational schema design in SQLite & MySQL',
+      'SQL queries for records, search and reports',
+      'Audit logs and organised data storage',
+    ],
+    description:
+      'Structured databases that keep application records accurate and easy to query, from the first table design to everyday queries and maintenance.',
+    capabilities: [
+      'Plan tables, keys and relationships around real workflows.',
+      'Write SQL for listing, searching, filtering and reporting.',
+      'Connect databases to Node.js applications with parameterised queries.',
+      'Store audit logs and event history for later review.',
+      'Manage MySQL databases with phpMyAdmin and XAMPP.',
+    ],
+    appliedIn: ['College Placement Management Portal', 'BlueWatch Mini-SOC', 'Database coursework'],
+    tech: ['SQL', 'SQLite', 'MySQL', 'PostgreSQL', 'MongoDB', 'phpMyAdmin', 'XAMPP', 'Node.js', 'Python', 'PHP'],
   },
 ];
 
