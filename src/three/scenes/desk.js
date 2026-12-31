@@ -9,24 +9,24 @@ export default async function desk(ctx) {
   await fontsReady();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  scene.add(new THREE.HemisphereLight('#c9defc', '#071634', 0.7));
+  scene.add(new THREE.HemisphereLight('#d8ede5', '#122029', 0.7));
   scene.add(keyLight('#fff6e6', 2.7, [-3.5, 6.5, 4.5], 4.5, ctx.isMobile ? 512 : 1024));
-  const rim = new THREE.PointLight(C.blue, 30, 12);
+  const rim = new THREE.PointLight(C.emerald, 30, 12);
   rim.position.set(2.6, 2.6, -2.2);
   scene.add(rim);
 
   const root = new THREE.Group();
   scene.add(root);
 
-  const top = new THREE.Mesh(slabGeo(6.4, 2.9, 0.14, 0.22, 0.03, 8), metal('#27406e', 0.46, { metalness: 0.55 }));
+  const top = new THREE.Mesh(slabGeo(6.4, 2.9, 0.14, 0.22, 0.03, 8), metal('#1c4f3e', 0.46, { metalness: 0.55 }));
   top.rotation.x = -Math.PI / 2;
   top.position.y = -0.07;
   root.add(top);
-  const mat = new THREE.Mesh(slabGeo(3.5, 1.5, 0.02, 0.1, 0.006, 5), matte('#081633', 0.85));
+  const mat = new THREE.Mesh(slabGeo(3.5, 1.5, 0.02, 0.1, 0.006, 5), matte('#132028', 0.85));
   mat.rotation.x = -Math.PI / 2;
   mat.position.set(-0.1, 0.01, 0.5);
   root.add(mat);
-  const strip = new THREE.Mesh(new THREE.BoxGeometry(6, 0.02, 0.02), glow(C.blue, 2.4));
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(6, 0.02, 0.02), glow(C.emerald, 2.4));
   strip.position.set(0, -0.15, 1.42);
   root.add(strip);
 
@@ -49,16 +49,16 @@ export default async function desk(ctx) {
   monitor.position.z = -0.65;
   work.add(monitor);
   const kb = new THREE.Group();
-  const kbBase = new THREE.Mesh(slabGeo(1.5, 0.52, 0.05, 0.06, 0.012), metal('#8296b8', 0.35));
+  const kbBase = new THREE.Mesh(slabGeo(1.5, 0.52, 0.05, 0.06, 0.012), metal('#8da5ad', 0.35));
   kbBase.rotation.x = -Math.PI / 2;
   kb.add(kbBase);
-  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(0.085, 0.03, 0.085, 1, 0.012), matte('#dbe6f7', 0.5), 60);
+  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(0.085, 0.03, 0.085, 1, 0.012), matte('#e3efeb', 0.5), 60);
   const m4 = new THREE.Matrix4();
   for (let i = 0; i < 60; i += 1) keys.setMatrixAt(i, m4.makeTranslation(-0.66 + (i % 15) * 0.0945, 0.036, -0.145 + Math.floor(i / 15) * 0.097));
   kb.add(keys);
   kb.position.set(-0.1, 0.05, 0.48);
   work.add(kb);
-  const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), metal('#8296b8', 0.3));
+  const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), metal('#8da5ad', 0.3));
   mouse.scale.set(0.72, 0.42, 1.1);
   mouse.position.set(0.98, 0.045, 0.5);
   work.add(mouse);
@@ -67,7 +67,7 @@ export default async function desk(ctx) {
   // Education: mortarboard on a stack of books
   const school = new THREE.Group();
   school.position.set(-2.25, 0, 0.1);
-  [['#2f7bff', 1.15, 0.8, 0.06], ['#22c58b', 1.05, 0.74, -0.14], ['#e8f1ff', 0.98, 0.7, 0.1]].forEach(([col, w, d, r], i) => {
+  [['#16c48a', 1.15, 0.8, 0.06], ['#22c58b', 1.05, 0.74, -0.14], ['#eff8f5', 0.98, 0.7, 0.1]].forEach(([col, w, d, r], i) => {
     const b = new THREE.Group();
     b.add(new THREE.Mesh(new RoundedBoxGeometry(w, 0.16, d, 2, 0.02), matte(col, 0.55)));
     const pages = new THREE.Mesh(new THREE.BoxGeometry(w - 0.03, 0.11, d - 0.02), matte('#f4ecdc', 0.9));
@@ -78,7 +78,7 @@ export default async function desk(ctx) {
     school.add(b);
   });
   const cap = new THREE.Group();
-  const felt = matte('#0c1d45', 0.75);
+  const felt = matte('#1a2c37', 0.75);
   const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.3, 0.2, 32, 1), felt);
   crown.position.y = 0.1;
   const board = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.035, 0.92, 2, 0.012), felt);
@@ -102,7 +102,7 @@ export default async function desk(ctx) {
   // Cybersecurity: shield on a plinth
   const sec = new THREE.Group();
   sec.position.set(2.15, 0, -0.35);
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.12, 48), metal('#2a3d60', 0.32));
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.12, 48), metal('#1e4538', 0.32));
   plinth.position.y = 0.06;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.012, 8, 64), glow(C.cyan, 2));
   ring.rotation.x = Math.PI / 2;
@@ -122,10 +122,10 @@ export default async function desk(ctx) {
   const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.385, 0.032, 12, 64), brass);
   bezel.position.z = 0.06;
   const { tex: dial } = canvasTex(256, 256, (g) => {
-    g.fillStyle = '#0b1f49';
+    g.fillStyle = '#1a2e3a';
     g.fillRect(0, 0, 256, 256);
     g.translate(128, 128);
-    g.strokeStyle = '#dbe9fb';
+    g.strokeStyle = '#e4f2ed';
     for (let a = 0; a < 24; a += 1) {
       g.save();
       g.rotate((a * Math.PI) / 12);
@@ -146,7 +146,7 @@ export default async function desk(ctx) {
   const face = new THREE.Mesh(new THREE.CircleGeometry(0.36, 48), new THREE.MeshStandardMaterial({ map: dial, roughness: 0.4 }));
   face.position.z = 0.066;
   const needle = new THREE.Group();
-  [[C.red, 1], ['#f1f6ff', -1]].forEach(([c, s]) => {
+  [[C.red, 1], ['#f5fbf9', -1]].forEach(([c, s]) => {
     const n = new THREE.Mesh(new THREE.ExtrudeGeometry(roundedPoly([[-0.045, 0], [0, 0.27 * s], [0.045, 0]]), { depth: 0.015, bevelEnabled: false }), matte(c, 0.35));
     needle.add(n);
   });
@@ -164,7 +164,7 @@ export default async function desk(ctx) {
   laptop.rotation.y = 0.45;
   root.add(laptop);
   const mug = new THREE.Group();
-  const ceramic = matte('#e9f1ff', 0.35);
+  const ceramic = matte('#eff9f5', 0.35);
   const cup = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.13, 0], [0.145, 0.03], [0.15, 0.3], [0.135, 0.3], [0.13, 0.05], [0, 0.05]].map(([x, y]) => new THREE.Vector2(x, y)), 36), ceramic);
   const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.134, 32), matte('#2a150b', 0.25));
   coffee.rotation.x = -Math.PI / 2;

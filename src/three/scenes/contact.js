@@ -5,14 +5,14 @@ import { brandMesh } from '../logos';
 /** Envelope whose flap opens and letter rises as it is hovered. */
 function buildEnvelope() {
   const g = new THREE.Group();
-  const paper = metal('#dbe9fb', 0.35, { metalness: 0.35 });
+  const paper = metal('#e4f2ed', 0.35, { metalness: 0.35 });
   const body = new THREE.Mesh(slabGeo(1.2, 0.82, 0.08, 0.06, 0.016), paper);
   g.add(body);
   const letter = new THREE.Mesh(slabGeo(1.04, 0.7, 0.02, 0.03, 0.004), matte('#ffffff', 0.7));
   letter.position.z = -0.052;
   const lines = new THREE.Group();
   [0.2, 0.08, -0.04].forEach((y, i) => {
-    const l = new THREE.Mesh(slabGeo(i === 2 ? 0.45 : 0.75, 0.045, 0.01, 0.01, 0.002), matte(C.blue, 0.5));
+    const l = new THREE.Mesh(slabGeo(i === 2 ? 0.45 : 0.75, 0.045, 0.01, 0.01, 0.002), matte(C.emerald, 0.5));
     l.position.set(i === 2 ? -0.15 : 0, y + 0.02, 0.014);
     lines.add(l);
   });
@@ -26,7 +26,7 @@ function buildEnvelope() {
   tri.closePath();
   const flap = new THREE.Group();
   flap.position.set(0, 0.395, 0.045);
-  flap.add(new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.02, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 2 }), metal('#8db9ff', 0.28)));
+  flap.add(new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.02, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 2 }), metal('#aedecc', 0.28)));
   g.add(flap);
   const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.04, 28), glow(C.cyan, 1.5));
   seal.rotation.x = Math.PI / 2;
@@ -42,21 +42,21 @@ function buildEnvelope() {
 export default async function contact(ctx) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  scene.add(new THREE.HemisphereLight('#cfe2ff', '#06122c', 0.75));
+  scene.add(new THREE.HemisphereLight('#ddf1ea', '#101c22', 0.75));
   scene.add(keyLight('#ffffff', 2.3, [-2, 7, 6], 6, ctx.isMobile ? 512 : 1024));
-  const lamp = new THREE.PointLight('#9fe0ff', 18, 8);
+  const lamp = new THREE.PointLight('#bbe3d4', 18, 8);
   scene.add(lamp);
 
   const build = {
     email: () => buildEnvelope(),
     linkedin: () => brandMesh('linkedin', { size: 1.02 }),
-    github: () => brandMesh('github', { size: 1.08, color: '#e6eefb' }),
+    github: () => brandMesh('github', { size: 1.08, color: '#ecf5f2' }),
     whatsapp: () => brandMesh('whatsapp', { size: 1.1 }),
   };
-  const tints = { email: C.cyan, linkedin: C.blue, github: '#cfe2ff', whatsapp: '#25d366' };
+  const tints = { email: C.cyan, linkedin: '#3b9ded', github: '#ddf1ea', whatsapp: '#25d366' };
   const nodes = ctx.props.channels.map((ch, i) => {
     const g = new THREE.Group();
-    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 0.24, 64), metal('#2a4272', 0.34));
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 0.24, 64), metal('#1e5241', 0.34));
     plinth.position.y = 0.12;
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.018, 8, 72), glow(tints[ch.id], 1.8));
     ring.rotation.x = Math.PI / 2;
@@ -80,7 +80,7 @@ export default async function contact(ctx) {
   const spots = narrow0 ? [[-1.05, -2.1], [1.05, -2.1], [-1.05, 1.1], [1.05, 1.1]] : [[-3, 0.1], [-1, 0.45], [1, 0.45], [3, 0.1]];
   nodes.forEach((n, i) => n.position.set(spots[i][0], 0, spots[i][1]));
   const links = makeLinks(spots);
-  links.forEach((l) => scene.add(tube(l, C.blue, 0.012, 0.45)));
+  links.forEach((l) => scene.add(tube(l, C.emerald, 0.012, 0.45)));
   const packets = flow(links, { perCurve: 3, size: 0.035, colors: nodes.map((n) => tints[n.userData.pick]) });
   scene.add(packets);
 

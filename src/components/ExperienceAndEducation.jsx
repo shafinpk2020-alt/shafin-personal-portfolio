@@ -1,6 +1,4 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef } from 'react';
 import {
   ACHIEVEMENTS,
   EDUCATION_TIMELINE,
@@ -8,38 +6,25 @@ import {
   STRENGTHS,
   TECHNICAL_EXPERIENCE,
 } from '../data/portfolioData';
-import { isReduced } from '../lib/motion';
+import { gsap, revealOnce, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
 import TiltCard from './TiltCard';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function ExperienceAndEducation() {
   const ref = useRef(null);
 
-  useEffect(() => {
-    if (isReduced()) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('.rail').forEach((rail) => {
-        gsap.fromTo(
-          rail.querySelector('.rail-fill'),
-          { scaleY: 0 },
-          { scaleY: 1, ease: 'none', scrollTrigger: { trigger: rail, start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } }
-        );
-      });
-      gsap.utils.toArray('.rail-item').forEach((item) => {
-        gsap.from(item.querySelector('.glass-card'), {
-          rotateX: -32,
-          y: 60,
-          opacity: 0,
-          transformOrigin: '50% 100%',
-          ease: 'none',
-          scrollTrigger: { trigger: item, start: 'top 98%', end: 'top 70%', scrub: 0.5 },
-        });
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
+  useGsap(ref, () => {
+    gsap.utils.toArray('.rail').forEach((rail) => {
+      gsap.fromTo(
+        rail.querySelector('.rail-fill'),
+        { scaleY: 0 },
+        { scaleY: 1, ease: 'none', scrollTrigger: { trigger: rail, start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } }
+      );
+    });
+    revealOnce('.rail-item', { from: { x: -28, y: 24 }, stagger: 0.1 });
+    revealOnce('.milestones > *', { from: { y: 28 } });
+    revealOnce('.strength-grid > *', { from: { y: 28 }, stagger: 0.06 });
+  });
 
   return (
     <div ref={ref}>

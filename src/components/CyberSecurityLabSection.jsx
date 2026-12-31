@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { CYBER_RADAR_CATEGORIES, SECURITY_ECOSYSTEM } from '../data/portfolioData';
+import { revealOnce, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
 import InteractiveTerminal from './InteractiveTerminal';
 import Scene from './Scene';
@@ -15,6 +16,9 @@ export default function CyberSecurityLabSection() {
   const [selectedId, setSelectedId] = useState('security-monitoring');
   const [toolFilter, setToolFilter] = useState('all');
 
+  const ref = useRef(null);
+  useGsap(ref, () => revealOnce('.grid-4 > .tilt-card-wrap', { from: { y: 36 }, stagger: 0.06 }));
+
   const category = CYBER_RADAR_CATEGORIES.find((c) => c.id === selectedId);
   const tools = SECURITY_ECOSYSTEM.filter((t) => toolFilter === 'all' || t.status === STATUS[toolFilter]);
   const sceneProps = useMemo(
@@ -23,7 +27,7 @@ export default function CyberSecurityLabSection() {
   );
 
   return (
-    <section id="cyber-lab" className="section">
+    <section ref={ref} id="cyber-lab" className="section">
       <div className="container">
         <Heading3D lead="An operations room for the security side of my work. Each beacon on the radar is an area I've studied or applied.">
           Inside the security lab

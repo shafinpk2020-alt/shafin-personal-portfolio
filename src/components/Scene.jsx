@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useMotionMode } from '../lib/motion';
 
 const hasWebGL2 = typeof window !== 'undefined' && 'WebGL2RenderingContext' in window;
 
@@ -9,7 +10,12 @@ const hasWebGL2 = typeof window !== 'undefined' && 'WebGL2RenderingContext' in w
  * until needed. If WebGL is missing or the context is lost, `fallback` shows
  * instead; every scene also has regular HTML controls beside it.
  */
-export default function Scene({ load, props, className = '', label, fallback = null, eventTarget, eager = false, onReady, onFail }) {
+export default function Scene(props) {
+  // Scenes read the motion preference when they are built, so a change rebuilds them.
+  return <SceneHost key={useMotionMode()} {...props} />;
+}
+
+function SceneHost({ load, props, className = '', label, fallback = null, eventTarget, eager = false, onReady, onFail }) {
   const hostRef = useRef(null);
   const viewRef = useRef(null);
   const propsRef = useRef(props);

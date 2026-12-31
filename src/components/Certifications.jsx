@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { BrainCircuit, ChevronLeft, ChevronRight, Code2, ExternalLink, RotateCw, ShieldCheck } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
+import { revealOnce, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
 import Scene from './Scene';
 import SceneFallback from './SceneFallback';
@@ -15,10 +16,15 @@ const FILTERS = [
   { key: 'hybrid', label: 'AI & Privacy' },
 ];
 
+const DOMAIN_ICON = { sec: ShieldCheck, dev: Code2, hybrid: BrainCircuit };
+
 export default function Certifications() {
   const [filter, setFilter] = useState('all');
   const [activeId, setActiveId] = useState(CERTIFICATIONS[0].id);
   const [flipped, setFlipped] = useState(false);
+
+  const ref = useRef(null);
+  useGsap(ref, () => revealOnce('.cert-list > li', { from: { y: 28 }, stagger: 0.05 }));
 
   const shown = useMemo(() => CERTIFICATIONS.filter((c) => filter === 'all' || c.domain === filter), [filter]);
   const cert = CERTIFICATIONS.find((c) => c.id === activeId);
@@ -48,7 +54,7 @@ export default function Certifications() {
   };
 
   return (
-    <section id="certifications" className="section">
+    <section ref={ref} id="certifications" className="section">
       <div className="container section-header-row">
         <Heading3D lead="Browse the set, then flip a card to read what the course covered.">Certifications</Heading3D>
         <Tabs items={FILTERS} value={filter} onChange={pickFilter} label="Filter certifications" />
@@ -82,19 +88,33 @@ export default function Certifications() {
             </p>
             <p>{cert.details}</p>
           </div>
+          {/* Appears for any certificate that has a `certificateUrl` in portfolioData.js. */}
+          {cert.certificateUrl && (
+            <a href={cert.certificateUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline cert-link">
+              <ExternalLink size={16} />
+              View certificate
+            </a>
+          )}
         </div>
       </div>
 
       <div className="container">
         <ul className="cert-list">
-          {shown.map((c) => (
-            <li key={c.id}>
-              <button type="button" aria-pressed={c.id === activeId} onClick={() => select(c.id)}>
-                <strong>{c.title}</strong>
-                <span>{c.issuer}</span>
-              </button>
-            </li>
-          ))}
+          {shown.map((c) => {
+            const Icon = DOMAIN_ICON[c.domain];
+            return (
+              <li key={c.id}>
+                <button type="button" aria-pressed={c.id === activeId} onClick={() => select(c.id)}>
+                  <Icon size={20} aria-hidden="true" />
+                  <strong>{c.title}</strong>
+                  <span>
+                    {c.issuer}
+                    {c.date && `, ${c.date}`}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

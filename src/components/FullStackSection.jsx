@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FULLSTACK_ARCHITECTURE } from '../data/portfolioData';
-import { isReduced } from '../lib/motion';
+import { isReduced, useMotionMode } from '../lib/motion';
 import Heading3D from './Heading3D';
 import Scene from './Scene';
 import SceneFallback from './SceneFallback';
@@ -12,6 +12,7 @@ export default function FullStackSection() {
   const [active, setActive] = useState(0);
   const stageRef = useRef(null);
   const touched = useRef(false);
+  const mode = useMotionMode();
 
   const pick = useCallback((i) => {
     touched.current = true;
@@ -34,7 +35,7 @@ export default function FullStackSection() {
       io.disconnect();
       clearInterval(timer);
     };
-  }, []);
+  }, [mode]);
 
   return (
     <section id="fullstack" className="section">

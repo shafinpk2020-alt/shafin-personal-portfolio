@@ -1,27 +1,20 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef } from 'react';
 import { Check, Code2, ShieldCheck } from 'lucide-react';
 import { HYBRID_SHOWCASE } from '../data/portfolioData';
-import { isReduced } from '../lib/motion';
+import { gsap, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
-
-gsap.registerPlugin(ScrollTrigger);
 
 /** Two glass slabs that swing together around the centre as the page scrolls. */
 export default function HybridShowcase() {
   const ref = useRef(null);
 
-  useEffect(() => {
-    if (isReduced() || window.innerWidth < 860) return undefined;
-    const ctx = gsap.context(() => {
-      const scrollTrigger = { trigger: ref.current, start: 'top 95%', end: 'center 55%', scrub: 0.6 };
-      gsap.fromTo('.slab-left', { rotateY: 68, x: -110 }, { rotateY: 13, x: 0, ease: 'none', scrollTrigger });
-      gsap.fromTo('.slab-right', { rotateY: -68, x: 110 }, { rotateY: -13, x: 0, ease: 'none', scrollTrigger: { ...scrollTrigger } });
-      gsap.fromTo('.slab-core', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { ...scrollTrigger } });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
+  useGsap(ref, () => {
+    if (window.innerWidth < 860) return;
+    const scrollTrigger = { trigger: ref.current, start: 'top 95%', end: 'center 62%', scrub: 0.6 };
+    gsap.fromTo('.slab-left', { rotateY: 52, x: -90 }, { rotateY: 13, x: 0, ease: 'none', scrollTrigger });
+    gsap.fromTo('.slab-right', { rotateY: -52, x: 90 }, { rotateY: -13, x: 0, ease: 'none', scrollTrigger: { ...scrollTrigger } });
+    gsap.fromTo('.slab-core', { scale: 0.7 }, { scale: 1, ease: 'none', scrollTrigger: { ...scrollTrigger } });
+  });
 
   const sides = [
     { side: 'left', icon: Code2, title: HYBRID_SHOWCASE.leftTitle, items: HYBRID_SHOWCASE.leftItems },

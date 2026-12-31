@@ -9,7 +9,7 @@ export default async function pipeline(ctx) {
   await fontsReady();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  scene.add(new THREE.HemisphereLight('#c9defc', '#06122c', 0.65));
+  scene.add(new THREE.HemisphereLight('#d8ede5', '#101c22', 0.65));
   scene.add(keyLight('#ffffff', 2.3, [-3, 8, 6], 6, ctx.isMobile ? 512 : 1024));
   const root = new THREE.Group();
   scene.add(root);
@@ -17,13 +17,13 @@ export default async function pipeline(ctx) {
   const pads = [];
   const X = [-3.75, -1.25, 1.25, 3.75];
   X.forEach((x, i) => {
-    const pad = new THREE.Mesh(slabGeo(2.1, 2.1, 0.16, 0.3, 0.03, 8), metal('#213a68', 0.4, { metalness: 0.7 }));
+    const pad = new THREE.Mesh(slabGeo(2.1, 2.1, 0.16, 0.3, 0.03, 8), metal('#334956', 0.4, { metalness: 0.7 }));
     pad.rotation.x = -Math.PI / 2;
     pad.position.set(x, -0.08, 0);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.016, 8, 72), glow(i % 2 ? C.green : C.cyan, 1.6));
     ring.rotation.x = Math.PI / 2;
     ring.position.set(x, 0.012, 0);
-    const aura = halo(i % 2 ? C.green : C.blue, 3, 0);
+    const aura = halo(i % 2 ? C.green : C.emerald, 3, 0);
     aura.position.set(x, 0.9, -0.7);
     root.add(pad, ring, aura);
     pads.push({ ring, aura, k: 0 });
@@ -52,7 +52,7 @@ export default async function pipeline(ctx) {
 
   const discs = [0, 1, 2].map((i) => {
     const d = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.38, 56), metal('#3d7fd0', 0.24));
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.38, 56), metal('#269c75', 0.24));
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.625, 0.014, 8, 64), glow(C.cyan, 1.8));
     ring.rotation.x = Math.PI / 2;
     d.add(body, ring);
@@ -80,7 +80,7 @@ export default async function pipeline(ctx) {
       ));
     });
   }
-  curves.forEach((c) => root.add(tube(c, C.blue, 0.018, 0.55)));
+  curves.forEach((c) => root.add(tube(c, C.emerald, 0.018, 0.55)));
   const packets = flow(curves, { perCurve: 3, size: 0.05, speed: 0.3, colors: [C.cyan, C.green] });
   root.add(packets);
   castAll(root);

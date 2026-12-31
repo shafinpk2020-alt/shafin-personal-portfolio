@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Compass, GraduationCap, Monitor, ShieldCheck } from 'lucide-react';
 import { ABOUT_CONTENT, EDUCATION_TIMELINE, PORTFOLIO_STATS, PROFILE } from '../data/portfolioData';
+import { revealOnce, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
 import Scene from './Scene';
 import SceneFallback from './SceneFallback';
@@ -52,6 +53,12 @@ export default function About() {
   const chapter = CHAPTERS.find((c) => c.id === active);
   const sceneProps = useMemo(() => ({ active, onSelect: setActive }), [active]);
 
+  const ref = useRef(null);
+  useGsap(ref, () => {
+    revealOnce('.fact-sheet > div', { from: { y: 0, x: -18 }, stagger: 0.05 });
+    revealOnce('.about-facts .tilt-card-wrap', { from: { y: 36, scale: 0.96 } });
+  });
+
   const facts = [
     ['Name', educationSummary.name],
     ['Education', educationSummary.education],
@@ -62,7 +69,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="section">
+    <section ref={ref} id="about" className="section">
       <div className="container">
         <Heading3D lead="Pick something up from my desk. Each object opens a part of how I got here and where I'm heading.">
           {ABOUT_CONTENT.heading}
