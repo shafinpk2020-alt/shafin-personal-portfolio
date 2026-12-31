@@ -54,7 +54,7 @@ export function brandMesh(key, { size = 1, color, roughness = 0.3 } = {}) {
 /* Concepts that have no brand mark get a small modelled symbol. */
 function radarSymbol() {
   const g = new THREE.Group();
-  [0.46, 0.3, 0.14].forEach((r) => g.add(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 8, 48), metal('#7cc4ff', 0.25))));
+  [0.46, 0.3, 0.14].forEach((r) => g.add(new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 8, 48), metal('#a2d9c5', 0.25))));
   const hand = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.035, 0.05), glow(C.cyan, 1.8));
   hand.geometry.translate(0.23, 0, 0);
   g.add(hand);
@@ -68,7 +68,7 @@ function pulseSymbol() {
   const g = new THREE.Group();
   const shield = new THREE.Mesh(
     new THREE.ExtrudeGeometry(shieldShape(0.48), { depth: 0.1, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }),
-    metal('#2f7bff', 0.25)
+    metal('#16c48a', 0.25)
   );
   shield.position.z = -0.08;
   g.add(shield);
@@ -82,12 +82,12 @@ function networkSymbol() {
   const g = new THREE.Group();
   const nodes = [[0, 0.34], [-0.36, -0.22], [0.36, -0.22], [0, -0.02]].map(([x, y]) => new THREE.Vector3(x, y, 0));
   nodes.forEach((p, i) => {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(i === 3 ? 0.13 : 0.1, 20, 14), i === 3 ? glow(C.green, 1.2) : metal('#7cc4ff', 0.2));
+    const s = new THREE.Mesh(new THREE.SphereGeometry(i === 3 ? 0.13 : 0.1, 20, 14), i === 3 ? glow(C.green, 1.2) : metal('#a2d9c5', 0.2));
     s.position.copy(p);
     g.add(s);
   });
   [[0, 3], [1, 3], [2, 3], [1, 2]].forEach(([a, b]) => {
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(nodes[a], nodes[b]), 1, 0.025, 8), metal('#cfe2ff', 0.25)));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(nodes[a], nodes[b]), 1, 0.025, 8), metal('#ddf1ea', 0.25)));
   });
   return g;
 }

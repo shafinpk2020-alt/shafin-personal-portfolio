@@ -4,7 +4,7 @@ import { techMark } from '../logos';
 import { buildPanel, buildRack, buildRadar } from '../models';
 import { editorPanel, trafficPanel } from '../screens';
 
-const TINT = { all: C.blue, frontend: '#4aa3ff', backend: C.green, databases: C.cyan, cybersecurity: '#2f7bff', tools: '#8db4ff' };
+const TINT = { all: C.emerald, frontend: '#18d596', backend: C.green, databases: C.cyan, cybersecurity: '#16c48a', tools: '#aedecc' };
 
 /* Each skill environment has its own set piece behind the logo cards. */
 function buildSets() {
@@ -14,7 +14,7 @@ function buildSets() {
   const front = new THREE.Group();
   [[-3.5, 1.9, -1.8, 0.4, editorPanel, [640, 480]], [3.5, 1.9, -1.8, -0.4, trafficPanel, [640, 480]]].forEach(([x, y, z, ry, draw, size], i) => {
     const c = canvasTex(size[0], size[1], draw);
-    const p = buildPanel({ tex: c.tex, w: 2.5, h: 1.87, color: i ? C.cyan : C.blue });
+    const p = buildPanel({ tex: c.tex, w: 2.5, h: 1.87, color: i ? C.cyan : C.emerald });
     p.position.set(x, y, z);
     p.rotation.y = ry;
     front.add(p);
@@ -36,7 +36,7 @@ function buildSets() {
   const spin = [];
   [[-3.1, -1.5], [3.1, -1.5]].forEach(([x, z], k) => {
     for (let i = 0; i < 4; i += 1) {
-      const d = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.42, 56, 1), metal(k ? '#3a7fd6' : '#2aa6c9', 0.24));
+      const d = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.42, 56, 1), metal(k ? '#22a277' : '#2aa6c9', 0.24));
       d.position.set(x, 0.35 + i * 0.56, z);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.955, 0.016, 8, 72), glow(i % 2 ? C.green : C.cyan, 1.8));
       ring.rotation.x = Math.PI / 2;
@@ -48,7 +48,7 @@ function buildSets() {
   const a = new THREE.Vector3(-2.2, 1.2, -1.4);
   const b = new THREE.Vector3(2.2, 1.2, -1.4);
   const lanes = [0.6, 1.5, 2.4].map((y) => new THREE.QuadraticBezierCurve3(a.clone().setY(y), new THREE.Vector3(0, y + 0.5, -2.8), b.clone().setY(y)));
-  const rows = flow(lanes, { perCurve: 6, size: 0.04, colors: [C.cyan, C.green, C.blue] });
+  const rows = flow(lanes, { perCurve: 6, size: 0.04, colors: [C.cyan, C.green, C.emerald] });
   lanes.forEach((l) => db.add(tube(l, C.cyan, 0.008, 0.4)));
   db.add(rows);
   tick.push(['databases', (t) => {
@@ -71,7 +71,7 @@ function buildSets() {
   const main = new THREE.LineCurve3(new THREE.Vector3(-4.6, 0.9, -2), new THREE.Vector3(4.6, 0.9, -2));
   const branch = new THREE.CatmullRomCurve3([[-3, 0.9], [-2, 2.1], [0.4, 2.1], [1.4, 0.9]].map(([x, y]) => new THREE.Vector3(x, y, -2)), false, 'catmullrom', 0.3);
   const fix = new THREE.CatmullRomCurve3([[-0.6, 0.9], [0.6, 3], [2.8, 3], [3.8, 0.9]].map(([x, y]) => new THREE.Vector3(x, y, -2)), false, 'catmullrom', 0.3);
-  [[main, '#8db4ff'], [branch, C.green], [fix, C.cyan]].forEach(([c, col], i) => {
+  [[main, '#aedecc'], [branch, C.green], [fix, C.cyan]].forEach(([c, col], i) => {
     tools.add(new THREE.Mesh(new THREE.TubeGeometry(c, 60, 0.035, 8), metal(col, 0.25)));
     for (let k = 1; k < (i ? 4 : 7); k += 1) {
       const n = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), metal(col, 0.15));
@@ -91,15 +91,15 @@ export default async function tech(ctx) {
   await fontsReady();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
-  scene.add(new THREE.HemisphereLight('#bcd6ff', '#04102a', 0.6));
+  scene.add(new THREE.HemisphereLight('#cfece1', '#0e1a20', 0.6));
   scene.add(keyLight('#ffffff', 2, [3, 8, 6], 6, ctx.isMobile ? 512 : 1024));
-  const tint = new THREE.PointLight(C.blue, 40, 14);
+  const tint = new THREE.PointLight(C.emerald, 40, 14);
   tint.position.set(0, 3, 2.5);
   scene.add(tint);
 
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(7, 64),
-    new THREE.MeshStandardMaterial({ color: '#0b1c40', metalness: 0.75, roughness: 0.38, transparent: true, alphaMap: null })
+    new THREE.MeshStandardMaterial({ color: '#182933', metalness: 0.75, roughness: 0.38, transparent: true, alphaMap: null })
   );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
@@ -123,7 +123,7 @@ export default async function tech(ctx) {
   const rimGeo = slabGeo(1.24, 1.24, 0.07, 0.23, 0.02, 6);
   const cards = models.map((m, i) => {
     const g = new THREE.Group();
-    const tile = new THREE.Mesh(tileGeo, new THREE.MeshPhysicalMaterial({ color: '#0a1a3c', metalness: 0.35, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 }));
+    const tile = new THREE.Mesh(tileGeo, new THREE.MeshPhysicalMaterial({ color: '#162630', metalness: 0.35, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 }));
     const rim = new THREE.Mesh(rimGeo, metal(m.accent, 0.28, { emissive: m.accent, emissiveIntensity: 0.15 }));
     rim.position.z = -0.03;
     const mark = techMark(m.id);
@@ -229,7 +229,7 @@ export default async function tech(ctx) {
         s.position.y = (1 - s.userData.k) * -1.5;
       });
       tick.forEach(([id, fn]) => sets[id].visible && fn(t));
-      tint.color.lerp(col.set(TINT[cluster] || C.blue), c.reduced ? 1 : 0.06);
+      tint.color.lerp(col.set(TINT[cluster] || C.emerald), c.reduced ? 1 : 0.06);
 
       const z = (narrow ? 10.8 : 9.8) * zoomLevel;
       camera.position.x = damp(camera.position.x, c.pointer.x * 0.7, 4, d);

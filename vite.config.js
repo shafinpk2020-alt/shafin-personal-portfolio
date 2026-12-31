@@ -18,7 +18,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
+          'vendor-react': ['react', 'react-dom', 'react-dom/client'],
           'vendor-three': ['three'],
           'vendor-motion': ['framer-motion', 'gsap'],
           'vendor-icons': ['lucide-react'],

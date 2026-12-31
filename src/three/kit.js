@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 
 export const C = {
-  navy: '#071022',
-  steel: '#1b2a45',
-  blue: '#2f7bff',
+  navy: '#0e161b',
+  steel: '#26333a',
+  emerald: '#12b27c',
   cyan: '#22d3ee',
-  green: '#22c58b',
-  ice: '#dbe9fb',
+  green: '#34d399',
+  ice: '#e4f2ed',
   red: '#ff5470',
   amber: '#ffb648',
 };
@@ -89,14 +89,14 @@ export function shieldShape(s = 1) {
   return p;
 }
 
-export const metal = (color = '#8fa3c4', roughness = 0.3, extra = {}) =>
+export const metal = (color = '#9eb5ac', roughness = 0.3, extra = {}) =>
   new THREE.MeshStandardMaterial({ color, metalness: 1, roughness, ...extra });
 
 export const matte = (color = C.steel, roughness = 0.6, extra = {}) =>
   new THREE.MeshStandardMaterial({ color, metalness: 0.2, roughness, ...extra });
 
 /** Clear-coated dark glass: reads as glass without a costly transmission pass. */
-export const glass = (color = '#0c1a36', opacity = 0.62, extra = {}) =>
+export const glass = (color = '#16242c', opacity = 0.62, extra = {}) =>
   new THREE.MeshPhysicalMaterial({
     color,
     metalness: 0.1,
@@ -176,7 +176,7 @@ export const screenMat = (tex, extra = {}) =>
   new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, ...extra });
 
 /** Drifting dust that parts around the pointer. Runs entirely on the GPU. */
-export function particles({ count = 400, box = [12, 7, 8], size = 5, colors = [C.cyan, C.blue, C.green] }) {
+export function particles({ count = 400, box = [12, 7, 8], size = 5, colors = [C.cyan, C.emerald, C.green] }) {
   const pos = new Float32Array(count * 3);
   const col = new Float32Array(count * 3);
   const seed = new Float32Array(count);

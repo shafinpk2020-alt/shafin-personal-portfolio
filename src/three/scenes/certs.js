@@ -3,7 +3,7 @@ import { C, canvasTex, castAll, damp, fontsReady, glow, halo, keyLight, matte, m
 import { checkShape } from '../logos';
 import { text } from '../screens';
 
-const ACCENT = { sec: C.blue, dev: C.green, hybrid: C.cyan };
+const ACCENT = { sec: C.emerald, dev: C.green, hybrid: C.cyan };
 const W = 2.5;
 const H = 1.68;
 
@@ -25,33 +25,33 @@ const wrap = (g, s, x, y, max, size, lh, color, opt) => {
 
 const frontFace = (cert, accent) => (g, w, h) => {
   const k = g.createLinearGradient(0, 0, w, h);
-  k.addColorStop(0, '#fbfdff');
-  k.addColorStop(1, '#dce8fa');
+  k.addColorStop(0, '#fcfefd');
+  k.addColorStop(1, '#e5f1ed');
   g.fillStyle = k;
   g.fillRect(0, 0, w, h);
   g.fillStyle = accent;
   g.fillRect(0, 0, 22, h);
-  g.strokeStyle = 'rgba(16,42,94,.18)';
+  g.strokeStyle = 'rgba(36,60,74,.18)';
   g.lineWidth = 3;
   g.strokeRect(50, 32, w - 82, h - 64);
-  text(g, cert.issuer, 84, 98, 30, '#31558f', { weight: 700, max: w - 160 });
-  wrap(g, cert.title, 84, 178, w - 190, 52, 58, '#0b1f49', { weight: 800 });
-  text(g, 'Mohammed Shafin PK', 84, h - 122, 32, '#0b1f49', { weight: 700 });
-  text(g, cert.date || 'Completed', 84, h - 78, 28, '#2c4672', { weight: 600 });
+  text(g, cert.issuer, 84, 98, 30, '#236750', { weight: 700, max: w - 160 });
+  wrap(g, cert.title, 84, 178, w - 190, 52, 58, '#1a2e3a', { weight: 800 });
+  text(g, 'Mohammed Shafin PK', 84, h - 122, 32, '#1a2e3a', { weight: 700 });
+  text(g, cert.date || 'Completed', 84, h - 78, 28, '#205241', { weight: 600 });
 };
 
 const backFace = (cert, accent) => (g, w, h) => {
   const k = g.createLinearGradient(0, 0, w, h);
-  k.addColorStop(0, '#0d2450');
-  k.addColorStop(1, '#071632');
+  k.addColorStop(0, '#1e333f');
+  k.addColorStop(1, '#121f27');
   g.fillStyle = k;
   g.fillRect(0, 0, w, h);
   g.fillStyle = accent;
   g.fillRect(w - 22, 0, 22, h);
-  text(g, 'What it covered', 64, 92, 32, '#8fc0ff', { weight: 700 });
-  const y = wrap(g, cert.details, 64, 152, w - 150, 32, 46, '#eaf2ff', { weight: 500 });
-  if (cert.instructorNote) wrap(g, cert.instructorNote, 64, y + 64, w - 150, 26, 36, '#a9bfe6', { weight: 500 });
-  text(g, cert.issuer, 64, h - 56, 26, '#a9bfe6', { weight: 600, max: w - 150 });
+  text(g, 'What it covered', 64, 92, 32, '#afdfcd', { weight: 700 });
+  const y = wrap(g, cert.details, 64, 152, w - 150, 32, 46, '#f0f9f6', { weight: 500 });
+  if (cert.instructorNote) wrap(g, cert.instructorNote, 64, y + 64, w - 150, 26, 36, '#bbd4cb', { weight: 500 });
+  text(g, cert.issuer, 64, h - 56, 26, '#bbd4cb', { weight: 600, max: w - 150 });
 };
 
 /** Coverflow of certificate slabs. Click one to centre it, click again to flip. */
@@ -59,9 +59,9 @@ export default async function certs(ctx) {
   await fontsReady();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  scene.add(new THREE.HemisphereLight('#dbe9ff', '#06122c', 0.95));
+  scene.add(new THREE.HemisphereLight('#e5f5ef', '#101c22', 0.95));
   scene.add(keyLight('#ffffff', 2, [1.5, 6, 7], 6, ctx.isMobile ? 512 : 1024));
-  const lamp = new THREE.PointLight('#9fd8ff', 7, 8);
+  const lamp = new THREE.PointLight('#bbe3d4', 7, 8);
   scene.add(lamp);
 
   const slab = slabGeo(W + 0.1, H + 0.1, 0.09, 0.1, 0.022, 6);
@@ -72,10 +72,10 @@ export default async function certs(ctx) {
     const g = new THREE.Group();
     const inner = new THREE.Group();
     g.add(inner);
-    inner.add(new THREE.Mesh(slab, metal('#a9bfe3', 0.22)));
+    inner.add(new THREE.Mesh(slab, metal('#bad2c9', 0.22)));
     const mk = (draw) => {
       const { tex } = canvasTex(1024, 688, draw);
-      return new THREE.Mesh(face, new THREE.MeshPhysicalMaterial({ map: tex, color: '#e3e9f5', roughness: 0.7, clearcoat: 0.22, clearcoatRoughness: 0.35, envMapIntensity: 0.3 }));
+      return new THREE.Mesh(face, new THREE.MeshPhysicalMaterial({ map: tex, color: '#e8f0ed', roughness: 0.7, clearcoat: 0.22, clearcoatRoughness: 0.35, envMapIntensity: 0.3 }));
     };
     const front = mk(frontFace(cert, accent));
     front.position.z = 0.0475;
@@ -112,7 +112,7 @@ export default async function certs(ctx) {
     return g;
   });
 
-  const rail = new THREE.Mesh(new THREE.TorusGeometry(5.4, 0.012, 6, 120), glow(C.blue, 1.5));
+  const rail = new THREE.Mesh(new THREE.TorusGeometry(5.4, 0.012, 6, 120), glow(C.emerald, 1.5));
   rail.rotation.x = Math.PI / 2;
   rail.position.set(0, -1.25, -4.4);
   const rail2 = new THREE.Mesh(new THREE.TorusGeometry(5.0, 0.006, 6, 120), glow(C.cyan, 1.2));

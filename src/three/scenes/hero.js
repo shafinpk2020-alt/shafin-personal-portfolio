@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { C, canvasTex, castAll, contactShadow, damp, flow, fontsReady, keyLight, particles } from '../kit';
+import { C, canvasTex, castAll, contactShadow, damp, flow, fontsReady, halo, keyLight, metal, particles } from '../kit';
 import { buildWord, chrome, chromeSide } from '../lettering';
 import { buildGlobe, buildLaptop, buildPanel, buildRadar, buildShield } from '../models';
 import { editorPanel, heroScreen, terminalPanel, trafficPanel } from '../screens';
@@ -15,7 +15,7 @@ export default async function hero(ctx) {
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
   const small = ctx.isMobile;
 
-  scene.add(new THREE.HemisphereLight('#bcd6ff', '#04102a', 0.5));
+  scene.add(new THREE.HemisphereLight('#cfece1', '#0e1a20', 0.5));
   const key = keyLight('#ffffff', 2.2, [4, 9, 8], 6, small ? 512 : 1024);
   scene.add(key);
   const pointerLight = new THREE.PointLight('#9fe9ff', 26, 9, 1.6);
@@ -51,7 +51,7 @@ export default async function hero(ctx) {
       transparent: true,
       depthWrite: false,
       vertexShader: 'varying vec2 p; void main(){ p=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: 'varying vec2 p; void main(){ float d=length(p)/3.6; gl_FragColor=vec4(vec3(.006,.016,.045), .84*smoothstep(1.,.62,d)); }',
+      fragmentShader: 'varying vec2 p; void main(){ float d=length(p)/3.6; gl_FragColor=vec4(vec3(.004,.014,.02), .84*smoothstep(1.,.62,d)); }',
     })
   );
   floor.rotation.x = -Math.PI / 2;
@@ -74,7 +74,7 @@ export default async function hero(ctx) {
   stage.add(globe);
 
   const panels = [
-    { draw: editorPanel, px: [640, 480], w: 1.5, h: 1.12, at: [-2.15, 1.95, -0.95], ry: 0.42, color: C.blue },
+    { draw: editorPanel, px: [640, 480], w: 1.5, h: 1.12, at: [-2.15, 1.95, -0.95], ry: 0.42, color: C.emerald },
     { draw: terminalPanel, px: [560, 380], w: 1.3, h: 0.88, at: [2.2, 0.95, 0.15], ry: -0.5, color: C.green },
     { draw: trafficPanel, px: [520, 320], w: 1.15, h: 0.71, at: [-1.95, 0.62, 0.75], ry: 0.5, color: C.cyan },
   ].slice(0, small ? 2 : 3).map((p, i) => {
@@ -86,9 +86,24 @@ export default async function hero(ctx) {
     return { m, c, y: p.at[1], ph: i * 2.1 };
   });
 
-  const shield = buildShield({ s: 0.42 });
-  shield.position.set(-0.55, 3.05, -1.2);
-  stage.add(shield);
+  // The shield stands guard in front of the globe and is the one thing to play with.
+  const guard = new THREE.Group();
+  const shield = buildShield({ s: 0.78, depth: 0.26 });
+  shield.userData.pick = 'shield';
+  const aura = halo(C.emerald, 3.6, 0.3);
+  aura.position.z = -0.5;
+  const orbitMat = metal('#bff0dc', 0.22, { emissive: C.emerald, emissiveIntensity: 0.5 });
+  const orbits = [1.16, 1.3].map((r) => new THREE.Mesh(new THREE.TorusGeometry(r, 0.011, 8, 96), orbitMat));
+  const pulse = new THREE.Mesh(
+    new THREE.RingGeometry(0.96, 1, 72),
+    new THREE.MeshBasicMaterial({ color: C.green, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })
+  );
+  guard.add(aura, shield, ...orbits, pulse);
+  stage.add(guard);
+  let hovered = false;
+  let glowK = 0;
+  const scan = { spin: 0, lock: 0, pulse: 0 };
+  let scanTl = null;
 
   const dust = particles({ count: small ? 160 : 420, box: [20, 11, 9], size: 5 });
   dust.position.z = -1.5;
@@ -123,7 +138,9 @@ export default async function hero(ctx) {
     // Stacked layouts put the name right above the globe, so tuck it lower there.
     const stacked = w < 1024;
     globe.position.y = stacked ? 1.95 : 2.6;
-    globe.scale.setScalar(stacked ? 0.82 : 1);
+    globe.scale.setScalar(stacked ? 0.82 : 1.08);
+    guard.position.set(0.72, stacked ? 2.15 : 2.72, -0.72);
+    guard.scale.setScalar(stacked ? 0.86 : 1);
     const s = slot('stage');
     const k = Math.min(s.w / 6, s.h / 5);
     rig.scale.setScalar(k);
@@ -132,14 +149,27 @@ export default async function hero(ctx) {
     rig.position.set(layout.stageX, layout.stageY, 0);
   };
 
+  /** One turn, the lock opens and snaps shut, and a ring sweeps outward. */
+  function runScan() {
+    if (ctx.reduced || scanTl?.isActive()) return;
+    Object.assign(scan, { spin: 0, lock: 0, pulse: 0 });
+    scanTl = gsap
+      .timeline()
+      .to(scan, { spin: 1, duration: 1.5, ease: 'expo.inOut' }, 0)
+      .to(scan, { lock: 1, duration: 0.4, ease: 'power2.out' }, 0.05)
+      .to(scan, { lock: 0, duration: 0.28, ease: 'power3.in' }, 0.95)
+      .to(scan, { pulse: 1, duration: 1.3, ease: 'expo.out' }, 1.2);
+  }
+
   // --- Opening sequence ---------------------------------------------------
-  const intro = { lid: 0, rise: 0, cam: 1 };
+  const intro = { lid: 0, rise: 0, cam: 1, tl: null };
   const start = () => {
     if (ctx.reduced) {
       Object.assign(intro, { lid: 1, rise: 1, cam: 0 });
       return;
     }
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    intro.tl = tl;
     letters.forEach((l, i) => {
       const order = (i % 8) * 0.055 + (i >= 8 ? 0.16 : 0);
       tl.from(l.position, { z: 5 + (i % 3), duration: 1.5 }, order);
@@ -150,7 +180,9 @@ export default async function hero(ctx) {
     tl.to(intro, { rise: 1, duration: 1.6 }, 0.25);
     tl.to(intro, { lid: 1, duration: 1.7, ease: 'power3.inOut' }, 0.5);
     panels.forEach((p, i) => tl.from(p.m.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.9, ease: 'back.out(1.5)' }, 1.15 + i * 0.14));
-    tl.from(shield.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.9, ease: 'back.out(1.8)' }, 1.5);
+    tl.from(shield.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 1.1, ease: 'back.out(1.4)' }, 1.1);
+    tl.from(orbits.map((o) => o.scale), { x: 0.4, y: 0.4, z: 0.4, duration: 1.4, stagger: 0.12 }, 1.2);
+    tl.add(runScan, 2.1);
   };
 
   return {
@@ -158,6 +190,15 @@ export default async function hero(ctx) {
     camera,
     resize,
     start,
+    targets: () => (ctx.reduced ? [] : [shield]),
+    hover: (id) => {
+      hovered = id === 'shield';
+    },
+    click: runScan,
+    dispose: () => {
+      intro.tl?.kill();
+      scanTl?.kill();
+    },
     update(t, dt, c) {
       const { x: px, y: py } = c.pointer;
       const e = c.exit;
@@ -198,8 +239,22 @@ export default async function hero(ctx) {
         p.m.position.y = p.y + Math.sin(t * 0.9 + p.ph) * 0.05;
         p.c.tick(t + p.ph, 10);
       });
-      shield.rotation.y = Math.sin(t * 0.7) * 0.5;
-      shield.position.y = 3.05 + Math.sin(t * 1.1) * 0.05;
+
+      // The shield turns to face the pointer; the stage's own angle is cancelled out.
+      glowK = damp(glowK, hovered ? 1 : 0, 7, dt || 1);
+      const { core, shackle, lockY } = shield.userData;
+      shield.rotation.y = 0.34 + px * 0.6 + Math.sin(t * 0.6) * 0.16 + scan.spin * Math.PI * 2;
+      shield.rotation.x = -0.2 - py * 0.3;
+      shield.position.y = Math.sin(t * 1.1) * 0.05;
+      shackle.position.y = lockY + scan.lock * 0.1;
+      const flare = Math.sin(Math.min(scan.pulse * 2.2, 1) * Math.PI);
+      core.material.emissiveIntensity = 0.14 + glowK * 0.4 + flare * 0.7;
+      aura.material.opacity = 0.26 + glowK * 0.18 + flare * 0.25;
+      orbits[0].rotation.set(1.25 + py * 0.2, t * 0.35, 0);
+      orbits[1].rotation.set(1.8, -t * 0.26 + 1, 0.3);
+      pulse.rotation.set(-0.2, 0.34, 0);
+      pulse.scale.setScalar(0.8 + scan.pulse * 1.9);
+      pulse.material.opacity = scan.pulse > 0 && scan.pulse < 1 ? (1 - scan.pulse) * 0.8 : 0;
       screen.tick(t, 12);
       dust.userData.update(t, c, c.pointer.inside ? wx : 99, c.pointer.inside ? wy : 99);
     },

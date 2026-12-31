@@ -2,7 +2,7 @@ import { C, FONT_DISPLAY, FONT_MONO } from './kit';
 
 /** Painters for every in-scene display. Each is (g, w, h, t). */
 
-const bg = (g, w, h, a = '#050c1c', b = '#0b1a38') => {
+const bg = (g, w, h, a = '#0b1216', b = '#16242d') => {
   const k = g.createLinearGradient(0, 0, w, h);
   k.addColorStop(0, a);
   k.addColorStop(1, b);
@@ -34,7 +34,7 @@ export const text = (g, s, x, y, size, color, { mono, weight = 600, align = 'lef
 };
 
 const chromeBar = (g, w, title) => {
-  g.fillStyle = '#0d1b38';
+  g.fillStyle = '#18252d';
   g.fillRect(0, 0, w, 44);
   ['#ff6b78', '#ffc24d', '#35cf94'].forEach((c, i) => {
     g.fillStyle = c;
@@ -42,7 +42,7 @@ const chromeBar = (g, w, title) => {
     g.arc(26 + i * 22, 22, 6, 0, 7);
     g.fill();
   });
-  text(g, title, w / 2, 28, 16, '#9db4d8', { mono: true, weight: 500, align: 'center' });
+  text(g, title, w / 2, 28, 16, '#aec7be', { mono: true, weight: 500, align: 'center' });
 };
 
 const radar = (g, cx, cy, r, t) => {
@@ -86,19 +86,19 @@ const radar = (g, cx, cy, r, t) => {
   g.restore();
 };
 
-const W = '#e8f1ff';
+const W = '#eff8f5';
 const CODE = [
-  [['import ', C.blue], ['express ', W], ['from ', C.blue], ["'express';", C.green]],
-  [['import ', C.blue], ['{ logEvent } ', W], ['from ', C.blue], ["'./db.js';", C.green]],
+  [['import ', C.emerald], ['express ', W], ['from ', C.emerald], ["'express';", C.green]],
+  [['import ', C.emerald], ['{ logEvent } ', W], ['from ', C.emerald], ["'./db.js';", C.green]],
   [],
-  [['const ', C.blue], ['app = ', W], ['express', C.cyan], ['();', W]],
+  [['const ', C.emerald], ['app = ', W], ['express', C.cyan], ['();', W]],
   [['app.', W], ['use', C.cyan], ['(securityHeaders);', W]],
   [['app.', W], ['use', C.cyan], ['(rateLimit);', W]],
   [],
   [['app.', W], ['post', C.cyan], ['(', W], ["'/login'", C.green], [', (req, res) => {', W]],
-  [['  const ', C.blue], ['ok = ', W], ['verify', C.cyan], ['(req.body);', W]],
+  [['  const ', C.emerald], ['ok = ', W], ['verify', C.cyan], ['(req.body);', W]],
   [['  logEvent', C.cyan], ['(req.ip, ok);', W]],
-  [['  if ', C.blue], ['(!ok) ', W], ['flagAttempt', C.cyan], ['(req.ip);', W]],
+  [['  if ', C.emerald], ['(!ok) ', W], ['flagAttempt', C.cyan], ['(req.ip);', W]],
   [['  res.', W], ['json', C.cyan], ['({ ok });', W]],
   [['});', W]],
 ];
@@ -113,7 +113,7 @@ const typeCode = (g, x, y, size, lh, t) => {
   CODE.forEach((line, i) => {
     if (left <= 0) return;
     const ly = y + i * lh;
-    g.fillStyle = '#3d5680';
+    g.fillStyle = '#2c5c4c';
     g.fillText(String(i + 1).padStart(2), x, ly);
     let lx = x + size * 2;
     left -= 1;
@@ -138,12 +138,12 @@ export function heroScreen(g, w, h, t) {
   bg(g, w, h);
   chromeBar(g, w, 'bluewatch / server.js');
   typeCode(g, 30, 92, 21, 38, t + 10);
-  rr(g, w - 356, 66, 330, h - 92, 14, 'rgba(9,20,44,.95)', 'rgba(34,211,238,.3)');
+  rr(g, w - 356, 66, 330, h - 92, 14, 'rgba(18,29,35,.95)', 'rgba(34,211,238,.3)');
   text(g, 'Login monitor', w - 334, 102, 22, W, { weight: 700 });
   radar(g, w - 191, 232, 104, t);
   for (let i = 0; i < 26; i += 1) {
     const v = 22 + 100 * Math.abs(Math.sin(i * 0.7 + t * 0.9) * Math.cos(i * 0.31 + t * 0.4));
-    g.fillStyle = i % 9 === 4 ? C.blue : C.cyan;
+    g.fillStyle = i % 9 === 4 ? C.emerald : C.cyan;
     g.globalAlpha = 0.85;
     g.fillRect(w - 334 + i * 11.3, h - 50 - v, 7, v);
   }
@@ -151,17 +151,17 @@ export function heroScreen(g, w, h, t) {
 }
 
 export function editorPanel(g, w, h, t) {
-  bg(g, w, h, '#071328', '#0b1d40');
+  bg(g, w, h, '#0f1a20', '#182933');
   chromeBar(g, w, 'routes/auth.js');
   typeCode(g, 26, 84, 19, 30, t + 5);
 }
 
 export function terminalPanel(g, w, h, t) {
-  bg(g, w, h, '#04101c', '#072033');
+  bg(g, w, h, '#0a1216', '#122028');
   chromeBar(g, w, 'kali: ~/lab');
   const lines = [
     ['$ nmap -sV 192.168.56.0/24', C.cyan],
-    ['PORT     STATE  SERVICE', '#8fa9d0'],
+    ['PORT     STATE  SERVICE', '#a2bdb3'],
     ['22/tcp   open   ssh', W],
     ['80/tcp   open   http', W],
     ['3306/tcp open   mysql', W],
@@ -177,7 +177,7 @@ export function terminalPanel(g, w, h, t) {
 }
 
 export function trafficPanel(g, w, h, t) {
-  bg(g, w, h, '#061226', '#0a1f3f');
+  bg(g, w, h, '#0e181e', '#172832');
   text(g, 'Network traffic', 26, 48, 26, W, { weight: 700 });
   [
     [C.cyan, 0, 0.9],
@@ -204,28 +204,28 @@ export function trafficPanel(g, w, h, t) {
 }
 
 export function threatPanel(g, w, h, t) {
-  bg(g, w, h, '#061226', '#0a1f3f');
+  bg(g, w, h, '#0e181e', '#172832');
   text(g, 'Threat detection', 26, 48, 26, W, { weight: 700 });
   radar(g, w * 0.3, h * 0.58, h * 0.32, t);
   ['Failed logins', 'Port scans', 'New devices', 'File changes'].forEach((s, i) => {
     const y = 108 + i * ((h - 130) / 4);
     const v = 0.25 + 0.6 * Math.abs(Math.sin(t * 0.35 + i * 1.7));
-    text(g, s, w * 0.56, y, 20, '#b8cdf0');
-    rr(g, w * 0.56, y + 12, w * 0.38, 12, 6, 'rgba(143,169,208,.22)');
+    text(g, s, w * 0.56, y, 20, '#c8e0d7');
+    rr(g, w * 0.56, y + 12, w * 0.38, 12, 6, 'rgba(162,189,179,.22)');
     rr(g, w * 0.56, y + 12, w * 0.38 * v, 12, 6, v > 0.72 ? C.red : C.cyan);
   });
 }
 
 export function logPanel(g, w, h, t) {
-  bg(g, w, h, '#061226', '#0a1f3f');
+  bg(g, w, h, '#0e181e', '#172832');
   text(g, 'Event log', 26, 48, 26, W, { weight: 700 });
   const kinds = [
     ['login ok', C.green],
-    ['http GET /', '#9fc4ff'],
-    ['dns query', '#9fc4ff'],
+    ['http GET /', '#bbe3d4'],
+    ['dns query', '#bbe3d4'],
     ['login failed', C.red],
     ['db write', C.green],
-    ['tls handshake', '#9fc4ff'],
+    ['tls handshake', '#bbe3d4'],
   ];
   const s = Math.floor(t * 2.2);
   const rows = Math.floor((h - 80) / 34);
@@ -233,7 +233,7 @@ export function logPanel(g, w, h, t) {
     const k = s + rows - r;
     const [label, c] = kinds[(k * 5 + ((k / 3) | 0)) % kinds.length];
     const y = 92 + r * 34;
-    text(g, `10.0.${k % 4}.${(k * 37) % 250}`, 26, y, 19, '#8fa9d0', { mono: true, weight: 500 });
+    text(g, `10.0.${k % 4}.${(k * 37) % 250}`, 26, y, 19, '#a2bdb3', { mono: true, weight: 500 });
     text(g, label, w * 0.45, y, 19, c, { mono: true, weight: 500 });
   }
 }
@@ -281,13 +281,13 @@ export const placementScreen = (modules) => (g, w, h, t) => {
 };
 
 export function bluewatchScreen(g, w, h, t) {
-  bg(g, w, h, '#040b1a', '#08183a');
+  bg(g, w, h, '#091014', '#14242e');
   text(g, 'BlueWatch', 30, 54, 32, W, { weight: 800 });
-  text(g, 'Mini SOC login monitoring', 222, 52, 18, '#8fa9d0', { weight: 500 });
-  const panel = (x, y, pw, ph) => rr(g, x, y, pw, ph, 14, 'rgba(12,28,60,.9)', 'rgba(47,123,255,.4)');
+  text(g, 'Mini SOC login monitoring', 222, 52, 18, '#a2bdb3', { weight: 500 });
+  const panel = (x, y, pw, ph) => rr(g, x, y, pw, ph, 14, 'rgba(24,39,48,.9)', 'rgba(22,196,138,.4)');
   panel(30, 80, 330, h - 110);
   radar(g, 195, 262, 138, t);
-  text(g, 'Suspicious login check', 195, h - 62, 18, '#b8cdf0', { align: 'center' });
+  text(g, 'Suspicious login check', 195, h - 62, 18, '#c8e0d7', { align: 'center' });
   panel(384, 80, w - 414, 190);
   text(g, 'Login events', 408, 116, 20, W, { weight: 700 });
   const n = 30;
@@ -310,7 +310,7 @@ export function bluewatchScreen(g, w, h, t) {
     const mono = { mono: true, weight: 500 };
     text(g, `user-${String((k * 7) % 23).padStart(2, '0')}`, 410, y, 18, W, mono);
     text(g, bad ? 'repeated failed login' : 'login ok', 530, y, 18, bad ? C.red : C.green, mono);
-    text(g, bad ? 'flagged' : 'logged', w - 56, y, 18, bad ? C.red : '#7d96bf', { ...mono, align: 'right' });
+    text(g, bad ? 'flagged' : 'logged', w - 56, y, 18, bad ? C.red : '#8aa7b2', { ...mono, align: 'right' });
   }
 }
 
@@ -358,7 +358,7 @@ const angle = (a, b, c) => {
 };
 
 export function yogaScreen(g, w, h, t) {
-  bg(g, w, h, '#07142c', '#123061');
+  bg(g, w, h, '#101c23', '#263f4d');
   const { j, name, settled } = poseAt(t);
   const S = h * 0.36;
   const P = ([x, y]) => [w * 0.36 + x * S, h - 74 - y * S];
@@ -384,10 +384,10 @@ export function yogaScreen(g, w, h, t) {
   const x1 = Math.max(...pts.map((p) => p[0])) + 40;
   const y1 = Math.max(...pts.map((p) => p[1])) + 26;
   g.setLineDash([12, 10]);
-  rr(g, x0, y0, x1 - x0, y1 - y0, 10, null, 'rgba(232,241,255,.6)');
+  rr(g, x0, y0, x1 - x0, y1 - y0, 10, null, 'rgba(239,248,245,.6)');
   g.setLineDash([]);
-  rr(g, w - 326, 40, 290, h - 80, 16, 'rgba(6,16,38,.85)', 'rgba(34,211,238,.35)');
-  text(g, 'Pose', w - 300, 84, 18, '#8fa9d0');
+  rr(g, w - 326, 40, 290, h - 80, 16, 'rgba(14,24,30,.85)', 'rgba(34,211,238,.35)');
+  text(g, 'Pose', w - 300, 84, 18, '#a2bdb3');
   text(g, settled ? name : 'Detecting', w - 300, 124, 34, '#ffffff', { weight: 800 });
   [
     ['Left elbow', 'lSho', 'lElb', 'lWri'],
@@ -397,15 +397,15 @@ export function yogaScreen(g, w, h, t) {
   ].forEach(([s, a, b, c], i) => {
     const y = 184 + i * 88;
     const d = angle(j[a], j[b], j[c]);
-    text(g, s, w - 300, y, 19, '#b8cdf0');
+    text(g, s, w - 300, y, 19, '#c8e0d7');
     text(g, `${d}°`, w - 62, y, 22, '#ffffff', { align: 'right', weight: 700 });
-    rr(g, w - 300, y + 16, 238, 10, 5, 'rgba(143,169,208,.25)');
+    rr(g, w - 300, y + 16, 238, 10, 5, 'rgba(162,189,179,.25)');
     rr(g, w - 300, y + 16, 238 * (d / 180), 10, 5, C.green);
   });
 }
 
 export function scraperScreen(g, w, h, t) {
-  bg(g, w, h, '#050d1d', '#0a1b39');
+  bg(g, w, h, '#0b1317', '#16252d');
   chromeBar(g, w, 'scraper.py');
   [
     ['page = requests.get(url)', W],
@@ -419,14 +419,14 @@ export function scraperScreen(g, w, h, t) {
   const k = (t * 0.55) % 9;
   g.fillStyle = 'rgba(34,211,238,.12)';
   g.fillRect(20, 104 + 3 * 38 - 27, w * 0.54, 76);
-  rr(g, w * 0.6, 74, w * 0.37, h - 108, 12, 'rgba(8,20,46,.95)', 'rgba(34,197,139,.5)');
+  rr(g, w * 0.6, 74, w * 0.37, h - 108, 12, 'rgba(18,30,36,.95)', 'rgba(34,197,139,.5)');
   ['title', 'link', 'text'].forEach((s, i) => text(g, s, w * 0.625 + i * w * 0.115, 112, 19, C.green, { mono: true }));
   for (let r = 0; r < 9; r += 1) {
     g.globalAlpha = Math.max(0, Math.min(1, k - r * 0.85));
     const y = 140 + r * 44;
     for (let c = 0; c < 3; c += 1) {
       const bw = w * (0.05 + 0.045 * Math.abs(Math.sin(r * 1.9 + c)));
-      rr(g, w * 0.625 + c * w * 0.115, y, bw, 14, 7, c ? '#4e6da3' : '#9cc0f5');
+      rr(g, w * 0.625 + c * w * 0.115, y, bw, 14, 7, c ? '#387561' : '#b6dbcd');
     }
   }
   g.globalAlpha = 1;

@@ -51,9 +51,9 @@ function pillow(geo, w, kx = 0.5, ky = 0.8) {
   }
 }
 
-export const chrome = () => metal('#e6eefb', 0.16, { envMapIntensity: 1.25 });
+export const chrome = () => metal('#ecf5f2', 0.16, { envMapIntensity: 1.25 });
 export const chromeSide = () =>
-  metal('#2b62c9', 0.26, { envMapIntensity: 1.15, emissive: '#0a2a6b', emissiveIntensity: 0.35 });
+  metal('#14835f', 0.26, { envMapIntensity: 1.15, emissive: '#0a4a36', emissiveIntensity: 0.4 });
 
 /** Returns a group of letter groups; `userData.width` is the line width. */
 export function buildWord(text, { depth = 0.3, bevel = 0.026, materials } = {}) {

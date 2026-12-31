@@ -12,14 +12,14 @@ import { BONES, JOINTS, bluewatchScreen, editorPanel, logPanel, placementScreen,
 const BUILDERS = {
   'saas-placement'(root, project, shot) {
     const s = shot || canvasTex(1100, 690, placementScreen(project.modules));
-    const lap = buildLaptop({ tex: s.tex, body: '#8ea2c4' });
+    const lap = buildLaptop({ tex: s.tex, body: '#9eb4ac' });
     root.add(lap);
     // Five modules as connected tokens
     const tokens = project.modules.map((m, i) => {
       const a = Math.PI * (0.12 + (i / 4) * 0.76);
       const g = new THREE.Group();
       g.position.set(Math.cos(a) * -2.3, 0.75 + Math.sin(a) * 1.75, -0.9);
-      const slab = new THREE.Mesh(slabGeo(0.5, 0.5, 0.12, 0.12, 0.025), metal(i % 2 ? C.green : C.blue, 0.26));
+      const slab = new THREE.Mesh(slabGeo(0.5, 0.5, 0.12, 0.12, 0.025), metal(i % 2 ? C.green : C.emerald, 0.26));
       g.add(slab);
       // Person, building, calendar, document, key: simple relief symbols
       const ink = matte('#ffffff', 0.3);
@@ -64,7 +64,7 @@ const BUILDERS = {
     const shield = buildShield({ s: 0.62 });
     shield.position.set(1.8, 0.82, 0.7);
     root.add(shield);
-    const aura = halo(C.blue, 2.6, 0.4);
+    const aura = halo(C.emerald, 2.6, 0.4);
     aura.position.set(1.8, 0.85, 0.3);
     root.add(aura);
     const rack = buildRack({ accent: C.cyan, seed: 4 });
@@ -85,7 +85,7 @@ const BUILDERS = {
 
   'portfolio-3d'(root, project, shot) {
     const s = shot || canvasTex(1100, 690, editorPanel);
-    const lap = buildLaptop({ tex: s.tex, body: '#5d6f8f' });
+    const lap = buildLaptop({ tex: s.tex, body: '#677d85' });
     root.add(lap);
     const word = buildWord('SHAFIN PK', { depth: 0.3 });
     const k = 2.9 / word.userData.width;
@@ -128,7 +128,7 @@ const BUILDERS = {
     yogaMat.rotation.x = -Math.PI / 2;
     yogaMat.position.set(0.08, -0.02, 0);
     fig.add(yogaMat);
-    const skin = metal('#dfe9fb', 0.3);
+    const skin = metal('#e7f3ef', 0.3);
     const bone = BONES.map(([a, b]) => {
       const torso = a === 'neck' && b === 'hip';
       const thick = torso ? 0.115 : a.includes('Hip') && !b.includes('Hip') ? 0.075 : b.includes('Ank') ? 0.058 : 0.05;
@@ -167,7 +167,7 @@ const BUILDERS = {
 
   'python-scraper'(root, project, shot) {
     const s = shot || canvasTex(1100, 690, scraperScreen);
-    const lap = buildLaptop({ tex: s.tex, body: '#62769a', keyGlow: C.green });
+    const lap = buildLaptop({ tex: s.tex, body: '#6d868f', keyGlow: C.green });
     lap.position.x = -0.55;
     lap.rotation.y = 0.16;
     root.add(lap);
@@ -179,9 +179,9 @@ const BUILDERS = {
     const rows = new THREE.InstancedMesh(slabGeo(0.26, 0.15, 0.08, 0.03, 0.012), metal('#ffffff', 0.28), N);
     rows.frustumCulled = false;
     const c = new THREE.Color();
-    for (let i = 0; i < N; i += 1) rows.setColorAt(i, c.set(i % 3 ? (i % 3 === 1 ? C.blue : C.green) : '#bcd6ff'));
+    for (let i = 0; i < N; i += 1) rows.setColorAt(i, c.set(i % 3 ? (i % 3 === 1 ? C.emerald : C.green) : '#cfece1'));
     root.add(rows);
-    const tray = new THREE.Mesh(slabGeo(1.08, 1.8, 0.05, 0.08, 0.012), metal('#22385f', 0.35));
+    const tray = new THREE.Mesh(slabGeo(1.08, 1.8, 0.05, 0.08, 0.012), metal('#314550', 0.35));
     tray.position.set(2.05, 1.05, -0.1);
     tray.rotation.y = -0.35;
     root.add(tray);
@@ -218,9 +218,9 @@ export default async function project(ctx) {
   const { project: p } = ctx.props;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
-  scene.add(new THREE.HemisphereLight('#c9defc', '#06122c', 0.7));
+  scene.add(new THREE.HemisphereLight('#d8ede5', '#101c22', 0.7));
   scene.add(keyLight('#ffffff', 2.4, [-3, 7, 5], 3.8, ctx.isMobile ? 512 : 1024));
-  const lamp = new THREE.PointLight('#8fd8ff', 14, 8);
+  const lamp = new THREE.PointLight('#afdfcd', 14, 8);
   scene.add(lamp);
 
   // A real screenshot, when the project has one, goes straight on the display.

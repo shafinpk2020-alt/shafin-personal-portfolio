@@ -43,7 +43,7 @@ export function onContextLost(fn) {
   return () => lostListeners.delete(fn);
 }
 
-/** A small virtual photo studio: navy room, softboxes, cyan/blue/green rims. */
+/** A small virtual photo studio: obsidian room, softboxes, emerald and cyan rims. */
 function buildStudio() {
   const s = new THREE.Scene();
   const panel = (color, intensity, w, h, pos) => {
@@ -64,14 +64,14 @@ function buildStudio() {
       side: THREE.BackSide,
       vertexShader: 'varying vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       fragmentShader:
-        'varying vec3 p; void main(){ float y=normalize(p).y; vec3 lo=vec3(.004,.008,.02); vec3 mid=vec3(.02,.05,.12); vec3 hi=vec3(.10,.17,.30); vec3 c= y<0. ? mix(mid,lo,-y) : mix(mid,hi,y); gl_FragColor=vec4(c,1.); }',
+        'varying vec3 p; void main(){ float y=normalize(p).y; vec3 lo=vec3(.004,.008,.012); vec3 mid=vec3(.018,.05,.06); vec3 hi=vec3(.09,.17,.19); vec3 c= y<0. ? mix(mid,lo,-y) : mix(mid,hi,y); gl_FragColor=vec4(c,1.); }',
     })
   );
   s.add(room);
   panel('#ffffff', 11, 12, 4, [0, 13, 5]);
-  panel('#dcebff', 6, 4, 11, [-13, 4, 7]);
-  panel('#2f7bff', 9, 3, 14, [14, 2, 2]);
-  panel('#4da3ff', 2.4, 13, 1.4, [3, -6, 13]);
+  panel('#e6f5ef', 6, 4, 11, [-13, 4, 7]);
+  panel('#16c48a', 5.5, 3, 14, [14, 2, 2]);
+  panel('#2bb6a6', 2, 13, 1.4, [3, -6, 13]);
   panel('#22d3ee', 5, 2.4, 12, [-12, 0, -9]);
   panel('#14b88a', 3.5, 8, 2, [9, -7, -8]);
   panel('#ffffff', 5, 18, 0.7, [0, 4.5, 15]);
@@ -195,7 +195,7 @@ function drawView(view, t, dt) {
 /** Trade resolution for smoothness on slower GPUs, and claw it back if idle. */
 function adapt(dtMs) {
   if (dtMs > 200) return;
-  if (dtMs > 27) {
+  if (dtMs > 23) {
     slowFrames += 1;
     fastFrames = 0;
   } else {
@@ -211,20 +211,27 @@ function adapt(dtMs) {
   }
 }
 
+// High-refresh screens would otherwise draw twice as often for no visible gain.
+const MIN_FRAME = 9.5;
+
 function loop(now) {
   raf = requestAnimationFrame(loop);
   const dtMs = now - last;
+  if (dtMs < MIN_FRAME) return;
   last = now;
   if (document.hidden) return;
   const dt = Math.min(dtMs / 1000, 0.05);
   let drew = false;
   let visible = 0;
   frame += 1;
+  // While a dialog is open only the scene inside it is drawn.
+  const modal = document.body.dataset.modal === 'open';
+  const active = (v) => v.ready && v.visible && (!modal || v.inModal);
   views.forEach((v) => {
-    if (v.ready && v.visible) visible += 1;
+    if (active(v)) visible += 1;
   });
   views.forEach((v) => {
-    if (!v.ready || !v.visible) return;
+    if (!active(v)) return;
     if (v.ctx.reduced && !v.dirty) return;
     // A scene mostly scrolled away runs at half rate beside the one in focus.
     const half = visible > 1 && v.shown && v.onScreen < 0.6;
@@ -272,6 +279,7 @@ export function createView(host, setup, { props = {}, eventTarget = host, onRead
     ctx2d: canvas.getContext('2d'),
     ready: false,
     visible: false,
+    inModal: Boolean(host.closest('.modal-panel')),
     dirty: true,
     shown: false,
     start: performance.now() / 1000,

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { applyMotion, initialMotion, isReduced } from './lib/motion';
+import { MotionModeContext, applyMotion, initialMotion, isCoarse } from './lib/motion';
+import { useScrollRefresh } from './lib/scroll';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -47,6 +48,12 @@ function ScrollProgressBar() {
   );
 }
 
+/** Lives inside the motion context, so it follows the animation switch. */
+function ScrollRefresh() {
+  useScrollRefresh();
+  return null;
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
@@ -63,7 +70,7 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', theme === 'dark' ? '#050b1a' : '#f4f7fb');
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#060b11' : '#f4f8f6');
     }
     try {
       localStorage.setItem('shafin-theme', theme);
@@ -90,13 +97,12 @@ export default function App() {
     });
 
     return () => observer.disconnect();
-  }, [motionMode]);
+  }, []);
 
   useEffect(() => {
     const el = spotlightRef.current;
     if (!el || theme !== 'dark') return undefined;
-    if (window.matchMedia('(pointer: coarse)').matches) return undefined;
-    if (isReduced()) return undefined;
+    if (isCoarse() || motionMode === 'reduced') return undefined;
 
     const onPointerMove = (e) => {
       el.style.background = `radial-gradient(560px circle at ${e.clientX}px ${e.clientY}px, rgba(47, 123, 255, 0.13), rgba(34, 211, 238, 0.04) 44%, transparent 74%)`;
@@ -104,7 +110,7 @@ export default function App() {
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     return () => window.removeEventListener('pointermove', onPointerMove);
-  }, [theme]);
+  }, [theme, motionMode]);
 
   const toggleMotion = () => {
     const next = motionMode === 'full' ? 'reduced' : 'full';
@@ -117,41 +123,43 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion={motionMode === 'reduced' ? 'always' : 'never'}>
-      <div id="top" className="app-shell">
-        <ScrollProgressBar />
-        <div className="backdrop" aria-hidden="true" />
-        {theme === 'dark' && (
-          <div ref={spotlightRef} className="cursor-spotlight" aria-hidden="true" />
-        )}
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          motionMode={motionMode}
-          onToggleMotion={toggleMotion}
-          activeSection={activeSection}
-        />
-        {/* Scenes read the motion preference when they are built, so a change remounts them. */}
-        <main id="main-content" key={motionMode}>
-          <Hero />
-          <About />
-          <TechUniverseSection />
-          <CyberSecurityLabSection />
-          <FullStackSection />
-          <HybridShowcase />
-          <Skills />
-          <Projects />
-          <Certifications />
-          <ExperienceAndEducation />
-          <Services />
-          <ResumeAndProfiles />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
+    <MotionModeContext.Provider value={motionMode}>
+      <MotionConfig reducedMotion={motionMode === 'reduced' ? 'always' : 'never'}>
+        <ScrollRefresh />
+        <div id="top" className="app-shell">
+          <ScrollProgressBar />
+          <div className="backdrop" aria-hidden="true" />
+          {theme === 'dark' && (
+            <div ref={spotlightRef} className="cursor-spotlight" aria-hidden="true" />
+          )}
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Navbar
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            motionMode={motionMode}
+            onToggleMotion={toggleMotion}
+            activeSection={activeSection}
+          />
+          <main id="main-content">
+            <Hero />
+            <About />
+            <TechUniverseSection />
+            <CyberSecurityLabSection />
+            <FullStackSection />
+            <HybridShowcase />
+            <Skills />
+            <Projects />
+            <Certifications />
+            <ExperienceAndEducation />
+            <Services />
+            <ResumeAndProfiles />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </MotionConfig>
+    </MotionModeContext.Provider>
   );
 }

@@ -2,6 +2,9 @@ import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { HERO_IDENTITY_CARDS, PROFILE } from '../data/portfolioData';
+import { revealOnce, useGsap } from '../lib/scroll';
+import Magnetic from './Magnetic';
+import RevealText from './RevealText';
 import Scene from './Scene';
 import SceneFallback from './SceneFallback';
 import TechIcon from './TechIcon';
@@ -15,8 +18,12 @@ const rise = (i) => ({
   transition: { duration: 0.9, delay: 0.25 + i * 0.09, ease: [0.16, 1, 0.3, 1] },
 });
 
+const ROLES = PROFILE.professionalTitle.split(' | ');
+
 export default function Hero() {
   const heroRef = useRef(null);
+  const cardsRef = useRef(null);
+  useGsap(cardsRef, () => revealOnce('.tilt-card-wrap', { from: { y: 44 }, stagger: 0.12 }));
   // 'idle' until the 3D letters are drawn, then 'lit'; 'flat' when WebGL is unavailable.
   const [scene, setScene] = useState('idle');
   const [first, ...rest] = PROFILE.heroHeading.split(' ');
@@ -33,21 +40,30 @@ export default function Hero() {
               <span>{first}</span> <span>{rest.join(' ')}</span>
             </h1>
 
-            <motion.p className="hero-role" {...rise(0)}>
-              {PROFILE.professionalTitle}
-            </motion.p>
-            <motion.p className="hero-tagline" {...rise(1)}>
-              {PROFILE.headline}
-            </motion.p>
+            <p className="hero-role">
+              {ROLES.map((role, i) => (
+                <React.Fragment key={role}>
+                  {i > 0 && <span className="role-divider"> | </span>}
+                  <span className="role-part">
+                    <RevealText text={role} delay={0.3 + i * 0.22} step={0.07} />
+                  </span>
+                </React.Fragment>
+              ))}
+            </p>
+            <p className="hero-tagline">
+              <RevealText text={PROFILE.headline} delay={0.75} />
+            </p>
             <motion.p className="hero-description" {...rise(2)}>
               BCA student at MES Kalladi College, graduating April 2027. I build full stack web platforms, 3D interfaces and BlueWatch, a mini SOC for login monitoring.
             </motion.p>
 
             <motion.div className="hero-actions" {...rise(3)}>
-              <a href="#projects" className="btn btn-primary">
-                Explore My Work
-                <ArrowRight size={17} />
-              </a>
+              <Magnetic>
+                <a href="#projects" className="btn btn-primary">
+                  Explore My Work
+                  <ArrowRight size={17} className="btn-arrow" />
+                </a>
+              </Magnetic>
               <a href={PROFILE.resumeFile} download={PROFILE.resumeFileName} className="btn btn-outline">
                 <Download size={17} />
                 Download Resume
@@ -83,7 +99,7 @@ export default function Hero() {
       </section>
 
       <section className="identity" aria-label="What I do">
-        <div className="container identity-grid">
+        <div ref={cardsRef} className="container identity-grid">
           {HERO_IDENTITY_CARDS.map((card) => (
             <TiltCard key={card.id} maxTilt={3}>
               <article className="glass-card identity-card">

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { Check, Code2, Database, Expand, LayoutDashboard, Lock, Mail, Radar, ShieldCheck, Webhook } from 'lucide-react';
 import { SERVICES, SERVICE_TECH, SERVICE_TECH_CATEGORIES, SERVICE_TECH_LEVELS } from '../data/portfolioData';
+import { revealOnce, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
 import Modal from './Modal';
 import Tabs from './Tabs';
@@ -65,9 +67,11 @@ function ServiceTech({ names }) {
 
 export default function Services() {
   const [open, setOpen] = useState(null);
+  const ref = useRef(null);
+  useGsap(ref, () => revealOnce('.tilt-card-wrap', { from: { y: 40 }, stagger: 0.08 }));
 
   return (
-    <section id="services" className="section section-alt">
+    <section ref={ref} id="services" className="section section-alt">
       <div className="container">
         <Heading3D lead="Work I can take on at a student and entry-level scope.">What I can help with</Heading3D>
         <div className="service-grid">
@@ -77,7 +81,7 @@ export default function Services() {
               <TiltCard key={service.id} maxTilt={8}>
                 <article className="glass-card card-pad service-card">
                   <span className="icon-tile">
-                    <Icon size={28} color="#7cc4ff" />
+                    <Icon size={28} color="var(--icon-line)" />
                   </span>
                   <h3>{service.title}</h3>
                   <FeatureList items={service.items} />
@@ -94,38 +98,40 @@ export default function Services() {
         </div>
       </div>
 
-      {open && (
-        <Modal labelledBy="service-modal-title" onClose={() => setOpen(null)} maxWidth="980px" closeLabel="Close service details" className="project-modal">
-          <span className="card-sub">Service details</span>
-          <h3 id="service-modal-title">{open.title}</h3>
-          <p>{open.description}</p>
-          <div className="modal-columns">
-            <div>
-              <h4>What I can do</h4>
-              <FeatureList items={open.capabilities} />
+      <AnimatePresence>
+        {open && (
+          <Modal key="service" labelledBy="service-modal-title" onClose={() => setOpen(null)} maxWidth="980px" closeLabel="Close service details" className="project-modal">
+            <span className="card-sub">Service details</span>
+            <h3 id="service-modal-title">{open.title}</h3>
+            <p>{open.description}</p>
+            <div className="modal-columns">
+              <div>
+                <h4>What I can do</h4>
+                <FeatureList items={open.capabilities} />
+              </div>
+              <div>
+                <h4>Where I&apos;ve applied it</h4>
+                <ul className="module-list">
+                  {open.appliedIn.map((place) => (
+                    <li key={place}>{place}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <div>
-              <h4>Where I&apos;ve applied it</h4>
-              <ul className="module-list">
-                {open.appliedIn.map((place) => (
-                  <li key={place}>{place}</li>
-                ))}
-              </ul>
+            <h4>Technologies and tools</h4>
+            <ServiceTech names={open.tech} />
+            <div className="project-links" style={{ marginTop: '1.6rem' }}>
+              <a href="#contact" className="btn btn-primary" onClick={() => setOpen(null)}>
+                <Mail size={17} />
+                Contact me
+              </a>
+              <button type="button" className="btn btn-outline" onClick={() => setOpen(null)}>
+                Close
+              </button>
             </div>
-          </div>
-          <h4>Technologies and tools</h4>
-          <ServiceTech names={open.tech} />
-          <div className="project-links" style={{ marginTop: '1.6rem' }}>
-            <a href="#contact" className="btn btn-primary" onClick={() => setOpen(null)}>
-              <Mail size={17} />
-              Contact me
-            </a>
-            <button type="button" className="btn btn-outline" onClick={() => setOpen(null)}>
-              Close
-            </button>
-          </div>
-        </Modal>
-      )}
+          </Modal>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

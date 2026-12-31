@@ -14,12 +14,12 @@ const KEY_ROWS = [
 ];
 
 /** Notebook, 3 units wide. Lid angle is driven through `setOpen(0..1)`. */
-export function buildLaptop({ tex, body = '#5d6f8f', keyGlow = C.cyan } = {}) {
+export function buildLaptop({ tex, body = '#677d85', keyGlow = C.cyan } = {}) {
   const g = new THREE.Group();
   const W = 3;
   const D = 2;
   const alu = metal(body, 0.34, { envMapIntensity: 1.1 });
-  const dark = matte('#05080f', 0.5);
+  const dark = matte('#080b0c', 0.5);
   const flat = (mesh, y, z = 0) => {
     mesh.rotation.x = -Math.PI / 2;
     mesh.position.set(0, y, z);
@@ -34,7 +34,7 @@ export function buildLaptop({ tex, body = '#5d6f8f', keyGlow = C.cyan } = {}) {
   flat(
     new THREE.Mesh(
       screenGeo(2.56, 0.84, 0.05),
-      new THREE.MeshStandardMaterial({ color: '#03060d', roughness: 0.7, emissive: keyGlow, emissiveIntensity: 0.32 })
+      new THREE.MeshStandardMaterial({ color: '#06090a', roughness: 0.7, emissive: keyGlow, emissiveIntensity: 0.32 })
     ),
     0.0435,
     -0.2
@@ -54,7 +54,7 @@ export function buildLaptop({ tex, body = '#5d6f8f', keyGlow = C.cyan } = {}) {
       x += kw;
     });
   });
-  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 1, 0.12), matte('#141c2c', 0.55), cells.length);
+  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 1, 0.12), matte('#1a2226', 0.55), cells.length);
   const m = new THREE.Matrix4();
   cells.forEach(([x, z, w, h], i) => {
     m.makeScale(w, 0.028, h).setPosition(x, 0.053, z);
@@ -62,8 +62,8 @@ export function buildLaptop({ tex, body = '#5d6f8f', keyGlow = C.cyan } = {}) {
   });
   g.add(keys);
 
-  flat(new THREE.Mesh(screenGeo(1.08, 0.62, 0.055), matte('#0b1220', 0.6)), 0.0434, 0.6);
-  flat(new THREE.Mesh(screenGeo(1.06, 0.6, 0.05), metal('#4c5d7c', 0.42)), 0.0446, 0.6);
+  flat(new THREE.Mesh(screenGeo(1.08, 0.62, 0.055), matte('#10171b', 0.6)), 0.0434, 0.6);
+  flat(new THREE.Mesh(screenGeo(1.06, 0.6, 0.05), metal('#566b72', 0.42)), 0.0446, 0.6);
 
   const notch = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.022, 0.03, 2, 0.008), dark);
   notch.position.set(0, 0.038, D / 2 - 0.006);
@@ -76,7 +76,7 @@ export function buildLaptop({ tex, body = '#5d6f8f', keyGlow = C.cyan } = {}) {
     });
   });
 
-  const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.3, 16), matte('#0a0f1a', 0.4));
+  const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.3, 16), matte('#0e1316', 0.4));
   hinge.rotation.z = Math.PI / 2;
   hinge.position.set(0, 0.04, -D / 2 + 0.05);
   g.add(hinge);
@@ -89,14 +89,14 @@ export function buildLaptop({ tex, body = '#5d6f8f', keyGlow = C.cyan } = {}) {
   lid.add(shell);
   const bezel = new THREE.Mesh(
     screenGeo(W - 0.06, 1.92, 0.1),
-    new THREE.MeshPhysicalMaterial({ color: '#020409', roughness: 0.12, clearcoat: 1 })
+    new THREE.MeshPhysicalMaterial({ color: '#040607', roughness: 0.12, clearcoat: 1 })
   );
   bezel.position.set(0, 0.99, 0.027);
   lid.add(bezel);
   const screen = new THREE.Mesh(screenGeo(2.8, 1.75, 0.035), screenMat(tex));
   screen.position.set(0, 1.0, 0.031);
   lid.add(screen);
-  const cam = new THREE.Mesh(new THREE.CircleGeometry(0.012, 12), glow('#3a5a8f', 0.8));
+  const cam = new THREE.Mesh(new THREE.CircleGeometry(0.012, 12), glow('#2a6753', 0.8));
   cam.position.set(0, 1.91, 0.031);
   lid.add(cam);
   const emblem = new THREE.Mesh(new THREE.ShapeGeometry(shieldShape(0.17), 12), glow(C.cyan, 1.4));
@@ -113,7 +113,7 @@ export function buildLaptop({ tex, body = '#5d6f8f', keyGlow = C.cyan } = {}) {
 }
 
 /** Thin-bezel desktop monitor on a stand; origin at the desk surface. */
-export function buildMonitor({ tex, w = 3.2, h = 2, body = '#42516d', stand = true }) {
+export function buildMonitor({ tex, w = 3.2, h = 2, body = '#4b5e64', stand = true }) {
   const g = new THREE.Group();
   const alu = metal(body, 0.36);
   const head = new THREE.Group();
@@ -122,7 +122,7 @@ export function buildMonitor({ tex, w = 3.2, h = 2, body = '#42516d', stand = tr
   head.add(new THREE.Mesh(slabGeo(w, h, 0.09, 0.07, 0.016, 5), alu));
   const bezel = new THREE.Mesh(
     screenGeo(w - 0.04, h - 0.04, 0.06),
-    new THREE.MeshPhysicalMaterial({ color: '#020409', roughness: 0.12, clearcoat: 1 })
+    new THREE.MeshPhysicalMaterial({ color: '#040607', roughness: 0.12, clearcoat: 1 })
   );
   bezel.position.z = 0.047;
   head.add(bezel);
@@ -149,24 +149,24 @@ export function buildRack({ units = 9, accent = C.cyan, seed = 0 } = {}) {
   const H = 2.6;
   const shell = new THREE.Mesh(
     new RoundedBoxGeometry(1.06, H, 1, 2, 0.03),
-    matte('#0b1324', 0.5, { metalness: 0.7 })
+    matte('#11191e', 0.5, { metalness: 0.7 })
   );
   shell.position.set(0, H / 2, -0.03);
   g.add(shell);
   [-0.5, 0.5].forEach((x) => {
-    const rail = new THREE.Mesh(new RoundedBoxGeometry(0.06, H - 0.06, 0.05, 1, 0.01), metal('#3b4f74', 0.36));
+    const rail = new THREE.Mesh(new RoundedBoxGeometry(0.06, H - 0.06, 0.05, 1, 0.01), metal('#465f69', 0.36));
     rail.position.set(x, H / 2, 0.48);
     g.add(rail);
   });
   const uh = (H - 0.24) / units;
   const faces = new THREE.InstancedMesh(
     new RoundedBoxGeometry(0.9, uh - 0.035, 0.06, 1, 0.012),
-    metal('#3a4f70', 0.42),
+    metal('#455d65', 0.42),
     units
   );
   const vents = new THREE.InstancedMesh(
     new THREE.BoxGeometry(0.018, uh - 0.11, 0.02),
-    matte('#060a14', 0.6),
+    matte('#0a0e10', 0.6),
     units * 12
   );
   const leds = new THREE.InstancedMesh(
@@ -188,7 +188,7 @@ export function buildRack({ units = 9, accent = C.cyan, seed = 0 } = {}) {
 
   const on = new THREE.Color(accent);
   const alt = new THREE.Color(C.green);
-  const off = new THREE.Color('#12324a');
+  const off = new THREE.Color('#20323c');
   let lastStep = -1;
   g.userData.update = (t) => {
     const step = Math.floor(t * 7);
@@ -275,7 +275,7 @@ export function buildGlobe({ r = 1, dots = 5200, arcs = true } = {}) {
         vertexShader: `varying vec3 n; varying vec3 v;
           void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
         fragmentShader: `varying vec3 n; varying vec3 v;
-          void main(){ float f=pow(1.-max(dot(n,v),0.),2.6); vec3 c=mix(vec3(.006,.018,.05),vec3(.08,.42,.95),f); gl_FragColor=vec4(c,1.);
+          void main(){ float f=pow(1.-max(dot(n,v),0.),2.6); vec3 c=mix(vec3(.004,.016,.022),vec3(.06,.62,.46),f); gl_FragColor=vec4(c,1.);
           #include <colorspace_fragment>
           }`,
       })
@@ -308,7 +308,7 @@ export function buildPanel({ tex, w, h, color = C.cyan, r = 0.05, opacity = 0.94
   const g = new THREE.Group();
   const back = new THREE.Mesh(
     slabGeo(w + 0.05, h + 0.05, 0.04, r + 0.02, 0.01, 5),
-    metal('#1a2c4d', 0.25, { envMapIntensity: 1.3 })
+    metal('#273740', 0.25, { envMapIntensity: 1.3 })
   );
   back.position.z = -0.026;
   g.add(back);
@@ -325,7 +325,7 @@ export function buildPanel({ tex, w, h, color = C.cyan, r = 0.05, opacity = 0.94
   return g;
 }
 
-export function buildShield({ s = 1, depth = 0.22, color = '#1d62d8', rim = '#cfe2ff' } = {}) {
+export function buildShield({ s = 1, depth = 0.22, color = '#159c6f', rim = '#ddf1ea' } = {}) {
   const g = new THREE.Group();
   const opt = { bevelEnabled: true, bevelThickness: 0.05 * s, bevelSegments: 3, curveSegments: 16 };
   const outer = shieldShape(s);
@@ -341,7 +341,7 @@ export function buildShield({ s = 1, depth = 0.22, color = '#1d62d8', rim = '#cf
   );
   core.position.z = -depth * 0.18;
   g.add(frame, core);
-  const lockMat = metal('#f1f6ff', 0.15);
+  const lockMat = metal('#f5fbf9', 0.15);
   const body = new THREE.Mesh(slabGeo(0.62 * s, 0.48 * s, 0.16 * s, 0.08 * s, 0.02 * s), lockMat);
   body.position.set(0, -0.16 * s, depth * 0.55);
   const shackle = new THREE.Mesh(new THREE.TorusGeometry(0.19 * s, 0.045 * s, 10, 24, Math.PI), lockMat);
@@ -349,6 +349,7 @@ export function buildShield({ s = 1, depth = 0.22, color = '#1d62d8', rim = '#cf
   const hole = new THREE.Mesh(new THREE.CircleGeometry(0.062 * s, 16), glow(C.green, 2));
   hole.position.set(0, -0.15 * s, depth * 0.55 + 0.083 * s);
   g.add(body, shackle, hole);
+  g.userData = { core, shackle, lockY: shackle.position.y };
   return g;
 }
 
@@ -361,7 +362,7 @@ export function buildRadar({ r = 3, color = C.cyan } = {}) {
     x.translate(512, 512);
     const fill = x.createRadialGradient(0, 0, 0, 0, 0, 500);
     fill.addColorStop(0, 'rgba(34,211,238,.20)');
-    fill.addColorStop(1, 'rgba(20,70,170,.05)');
+    fill.addColorStop(1, 'rgba(14,122,86,.05)');
     x.fillStyle = fill;
     x.beginPath();
     x.arc(0, 0, 500, 0, 7);

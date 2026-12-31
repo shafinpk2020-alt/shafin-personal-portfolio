@@ -21,11 +21,15 @@ export default function Navbar({ theme, onToggleTheme, motionMode, onToggleMotio
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    // Lock <html>, not <body>: a locked body becomes its own scroller and carries the sticky bar away.
+    const root = document.documentElement;
+    root.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
-      document.body.style.overflow = '';
+      root.style.overflow = '';
     };
   }, [mobileOpen]);
+
+  const motionLabel = motionMode === 'full' ? 'Pause animations' : 'Play animations';
 
   const handleLinkClick = () => {
     setMobileOpen(false);
@@ -85,11 +89,11 @@ export default function Navbar({ theme, onToggleTheme, motionMode, onToggleMotio
 
           <button
             type="button"
-            className={`icon-btn${motionMode === 'reduced' ? ' motion-off' : ''}`}
+            className={`icon-btn hide-phone${motionMode === 'reduced' ? ' motion-off' : ''}`}
             onClick={onToggleMotion}
             aria-pressed={motionMode === 'full'}
-            aria-label={motionMode === 'full' ? 'Pause animations' : 'Play animations'}
-            title={motionMode === 'full' ? 'Pause animations' : 'Play animations'}
+            aria-label={motionLabel}
+            title={motionLabel}
           >
             {motionMode === 'full' ? <Pause size={17} /> : <Play size={17} />}
           </button>
@@ -158,6 +162,10 @@ export default function Navbar({ theme, onToggleTheme, motionMode, onToggleMotio
               gap: '0.75rem',
             }}
           >
+            <button type="button" className="btn btn-outline show-phone" onClick={onToggleMotion}>
+              {motionMode === 'full' ? <Pause size={16} /> : <Play size={16} />}
+              {motionLabel}
+            </button>
             <div style={{ display: 'flex', gap: '0.65rem' }}>
               <a
                 href={PROFILE.contact.github}

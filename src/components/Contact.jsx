@@ -1,7 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { AlertCircle, Check, CheckCircle2, Copy, ExternalLink, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { revealOnce, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
+import Magnetic from './Magnetic';
 import Modal from './Modal';
 import Scene from './Scene';
 import SceneFallback from './SceneFallback';
@@ -57,6 +60,12 @@ export default function Contact() {
   const [confirmationPopup, setConfirmationPopup] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
+  const ref = useRef(null);
+  useGsap(ref, () => {
+    revealOnce('.channel-card', { from: { y: 32 }, stagger: 0.07 });
+    revealOnce('.contact-grid > *', { from: { y: 44 }, stagger: 0.12 });
+  });
+
   const [active, setActive] = useState(null);
   const sceneProps = useMemo(() => ({ channels: CHANNELS, active, onOpen: openChannel }), [active]);
 
@@ -105,6 +114,9 @@ export default function Contact() {
         type: 'error',
         message: 'Some fields need attention before this can be sent.',
       });
+      // Take the visitor straight to the first field that needs a fix.
+      const firstInvalid = FIELDS.find(({ key }) => validationErrors[key]);
+      document.getElementById(`contact-${firstInvalid.key}`)?.focus();
       return;
     }
 
@@ -158,7 +170,7 @@ export default function Contact() {
   )}`;
 
   return (
-    <section id="contact" className="section">
+    <section ref={ref} id="contact" className="section">
       <div className="container">
         <Heading3D lead="Open to internships, entry-level roles and technical conversations about full stack development and cybersecurity.">
           Let&apos;s build something secure
@@ -251,7 +263,7 @@ export default function Contact() {
           {FIELDS.map(({ key, label, type, placeholder, autoComplete }) => {
             const Input = type ? 'input' : 'textarea';
             return (
-              <div key={key}>
+              <div key={key} className="field">
                 <label htmlFor={`contact-${key}`}>{label}</label>
                 <Input
                   id={`contact-${key}`}
@@ -303,28 +315,32 @@ export default function Contact() {
             </div>
           )}
 
-          <button type="submit" disabled={submitting} className="btn btn-primary">
-            <Send size={17} />
-            {submitting ? 'Sending…' : 'Send message'}
-          </button>
+          <Magnetic className="magnetic-block" pull={0.1}>
+            <button type="submit" disabled={submitting} className="btn btn-primary btn-send">
+              <Send size={17} />
+              {submitting ? 'Sending…' : 'Send message'}
+            </button>
+          </Magnetic>
         </form>
       </div>
 
-      {confirmationPopup && (
-        <Modal labelledBy="contact-confirmation-title" onClose={() => setConfirmationPopup(null)} maxWidth="480px" closeLabel="Close confirmation" className="confirm-modal">
-          <CheckCircle2 size={46} color="var(--accent-emerald)" />
-          <h3 id="contact-confirmation-title">Message sent</h3>
-          <p className="break-anywhere">
-            Thank you, <strong>{confirmationPopup.fullName}</strong>. I&apos;ll reply to <strong>{confirmationPopup.email}</strong> soon.
-          </p>
-          <p className="break-anywhere">
-            <strong>Subject:</strong> {confirmationPopup.subject}
-          </p>
-          <button type="button" className="btn btn-primary" onClick={() => setConfirmationPopup(null)}>
-            Done
-          </button>
-        </Modal>
-      )}
+      <AnimatePresence>
+        {confirmationPopup && (
+          <Modal key="sent" labelledBy="contact-confirmation-title" onClose={() => setConfirmationPopup(null)} maxWidth="480px" closeLabel="Close confirmation" className="confirm-modal">
+            <CheckCircle2 size={46} color="var(--accent-emerald)" />
+            <h3 id="contact-confirmation-title">Message sent</h3>
+            <p className="break-anywhere">
+              Thank you, <strong>{confirmationPopup.fullName}</strong>. I&apos;ll reply to <strong>{confirmationPopup.email}</strong> soon.
+            </p>
+            <p className="break-anywhere">
+              <strong>Subject:</strong> {confirmationPopup.subject}
+            </p>
+            <button type="button" className="btn btn-primary" onClick={() => setConfirmationPopup(null)}>
+              Done
+            </button>
+          </Modal>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

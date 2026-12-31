@@ -8,22 +8,22 @@ export default async function soc(ctx) {
   await fontsReady();
   const small = ctx.isMobile;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog('#06112a', 11, 24);
+  scene.fog = new THREE.Fog('#0f1a21', 11, 24);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
-  scene.add(new THREE.HemisphereLight('#9cc4ff', '#030a1c', 0.55));
-  scene.add(keyLight('#dcebff', 1.7, [2, 9, 6], 8, small ? 512 : 1024));
+  scene.add(new THREE.HemisphereLight('#b9e2d3', '#091116', 0.55));
+  scene.add(keyLight('#e6f5ef', 1.7, [2, 9, 6], 8, small ? 512 : 1024));
   const pool = new THREE.PointLight(C.cyan, 34, 11);
   pool.position.set(0, 2.4, 0.6);
   scene.add(pool);
 
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(40, 26),
-    new THREE.MeshStandardMaterial({ color: '#0a1938', metalness: 0.8, roughness: 0.36 })
+    new THREE.MeshStandardMaterial({ color: '#15242c', metalness: 0.8, roughness: 0.36 })
   );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
-  const grid = new THREE.GridHelper(40, 40, '#1d4796', '#12305f');
+  const grid = new THREE.GridHelper(40, 40, '#156c4f', '#253e4c');
   grid.material.transparent = true;
   grid.material.opacity = 0.35;
   grid.position.y = 0.004;
@@ -32,7 +32,7 @@ export default async function soc(ctx) {
   // Radar table
   const table = new THREE.Group();
   scene.add(table);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.72, 0.42, 72), metal('#24375a', 0.36));
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.72, 0.42, 72), metal('#31434d', 0.36));
   base.position.y = 0.21;
   const lip = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.035, 10, 96), glow(C.cyan, 1.8));
   lip.rotation.x = Math.PI / 2;
@@ -85,7 +85,7 @@ export default async function soc(ctx) {
   const racks = [];
   [-1, 1].forEach((s) => {
     for (let i = 0; i < (small ? 2 : 4); i += 1) {
-      const r = buildRack({ seed: i * 3 + s, accent: i % 2 ? C.blue : C.cyan });
+      const r = buildRack({ seed: i * 3 + s, accent: i % 2 ? C.emerald : C.cyan });
       r.scale.setScalar(1.12);
       r.position.set(s * (5 - i * 0.02), 0, -3.4 + i * 1.42);
       r.rotation.y = -s * 1.05;
@@ -97,7 +97,7 @@ export default async function soc(ctx) {
 
   // Dashboards
   const panels = [
-    { draw: threatPanel, w: 2.9, h: 1.75, at: [-2.95, 3, -2.6], ry: 0.36, color: C.blue },
+    { draw: threatPanel, w: 2.9, h: 1.75, at: [-2.95, 3, -2.6], ry: 0.36, color: C.emerald },
     { draw: trafficPanel, w: 2.9, h: 1.75, at: [2.95, 3, -2.6], ry: -0.36, color: C.cyan },
     { draw: logPanel, w: 2.5, h: 1.5, at: [0, 4.1, -4.3], ry: 0, color: C.green },
   ].map((p, i) => {
@@ -117,8 +117,8 @@ export default async function soc(ctx) {
     const to = new THREE.Vector3(Math.cos(ang) * 2.5, 0.5, Math.sin(ang) * 2.5);
     return new THREE.CubicBezierCurve3(from, from.clone().add(new THREE.Vector3(-Math.sign(from.x) * 0.9, 0.5, 0)), to.clone().setY(1.5), to);
   });
-  links.forEach((l) => scene.add(tube(l, C.blue, 0.012, 0.5)));
-  const stream = flow(links, { perCurve: 5, size: 0.038, speed: 0.26, colors: [C.cyan, '#8db4ff', C.green] });
+  links.forEach((l) => scene.add(tube(l, C.emerald, 0.012, 0.5)));
+  const stream = flow(links, { perCurve: 5, size: 0.038, speed: 0.26, colors: [C.cyan, '#aedecc', C.green] });
   scene.add(stream);
   const threat = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), glow(C.red, 2.4));
   const threatAura = halo(C.red, 1.1, 0.8);

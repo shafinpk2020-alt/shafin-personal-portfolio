@@ -155,7 +155,7 @@ export default function InteractiveTerminal() {
           marginTop: '2.5rem',
           overflow: 'hidden',
           borderTop: '2px solid var(--accent-neon)',
-          background: 'linear-gradient(160deg, rgba(11, 19, 38, 0.95), rgba(4, 7, 17, 0.97))',
+          background: 'linear-gradient(160deg, rgba(18, 26, 31, 0.95), rgba(7, 11, 14, 0.97))',
         }}
       >
         {/* Terminal Header Bar */}
@@ -168,14 +168,14 @@ export default function InteractiveTerminal() {
             gap: '0.6rem',
             padding: '0.75rem 1.15rem',
             borderBottom: '1px solid var(--border-subtle)',
-            background: 'rgba(15, 25, 48, 0.8)',
+            background: 'rgba(23, 34, 40, 0.8)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{ width: 9, height: 9, borderRadius: 99, background: '#22D3EE' }} />
-            <span style={{ width: 9, height: 9, borderRadius: 99, background: '#38BDF8' }} />
+            <span style={{ width: 9, height: 9, borderRadius: 99, background: '#16c58b' }} />
             <span style={{ width: 9, height: 9, borderRadius: 99, background: '#10B981' }} />
-            <span className="font-mono" style={{ fontSize: '0.76rem', color: '#CBD5E1', marginLeft: '0.35rem' }}>
+            <span className="font-mono" style={{ fontSize: '0.76rem', color: '#d1dbd7', marginLeft: '0.35rem' }}>
               <TerminalIcon size={13} style={{ verticalAlign: 'middle', marginRight: 6, color: '#22D3EE' }} />
               shafin-console // interactive-terminal
             </span>
@@ -192,7 +192,7 @@ export default function InteractiveTerminal() {
                   fontSize: '0.69rem',
                   cursor: 'pointer',
                   borderColor: 'rgba(34, 211, 238, 0.28)',
-                  background: 'rgba(6, 11, 24, 0.85)',
+                  background: 'rgba(10, 16, 20, 0.85)',
                   color: '#22D3EE',
                 }}
               >
@@ -224,7 +224,7 @@ export default function InteractiveTerminal() {
               style={{
                 color:
                   entry.type === 'cmd'
-                    ? '#F8FAFC'
+                    ? '#f9fbfa'
                     : entry.type === 'err'
                     ? '#FDA4AF'
                     : entry.type === 'system'
@@ -247,7 +247,7 @@ export default function InteractiveTerminal() {
             gap: '0.6rem',
             padding: '0.7rem 1.15rem',
             borderTop: '1px solid var(--border-subtle)',
-            background: 'rgba(4, 7, 17, 0.88)',
+            background: 'rgba(7, 11, 14, 0.88)',
           }}
         >
           <label htmlFor="obsidian-terminal-input" className="sr-only">
@@ -265,7 +265,7 @@ export default function InteractiveTerminal() {
             placeholder="Enter command (e.g. help, whoami, ls skills, ls projects, goto contact)"
             className="font-mono terminal-input"
           />
-          <button type="submit" className="btn btn-sec btn-sm" style={{ minHeight: 32, padding: '0.25rem 0.75rem', color: '#22D3EE' }}>
+          <button type="submit" className="btn btn-sec btn-sm" style={{ paddingBlock: '0.25rem', color: '#22D3EE' }}>
             Run
           </button>
         </form>

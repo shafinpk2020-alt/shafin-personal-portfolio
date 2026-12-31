@@ -1,3 +1,5 @@
+import { createContext, useContext } from 'react';
+
 /**
  * Motion preference. Follows the operating system by default; the switch in the
  * navbar overrides it and is remembered. CSS reads `data-motion` on <html>.
@@ -26,3 +28,12 @@ export function applyMotion(mode, remember = false) {
 }
 
 export const isReduced = () => document.documentElement.dataset.motion === 'reduced';
+export const isCoarse = () => window.matchMedia('(pointer: coarse)').matches;
+
+/**
+ * The current mode for React. Components list it as an effect dependency, so
+ * the navbar switch rebuilds their animation without losing any state, such as
+ * a half-written contact message.
+ */
+export const MotionModeContext = createContext('full');
+export const useMotionMode = () => useContext(MotionModeContext);
