@@ -30,10 +30,24 @@ npm start
 - **Output Directory**: `dist`
 - **Node.js Version**: `24.x` (configured via `package.json` `engines.node`)
 - **Git Repository Requirement**: Ensure the connected GitHub repository uses standard **SHA-1** (`object-format=sha1`) rather than SHA-256 so Vercel's Git cloner can clone it, and grant the **Vercel GitHub App** access to the repository.
-- **Optional Contact Form Env Vars on Vercel**:
-  - `RESEND_API_KEY` (and optional `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL`) to deliver contact form submissions via Resend, **or**
-  - `CONTACT_WEBHOOK_URL` to forward validated JSON inquiries to a webhook endpoint.
-  - Without either env var configured on Vercel, `/api/contact` returns HTTP `503` and guides visitors to use the direct `Email Me` (`mailto:`) action instead of showing a false confirmation.
+- **Contact form email**: see below. Without `RESEND_API_KEY`, the form shows an error with other ways to get in touch, never a false confirmation.
+
+## Contact form email
+
+The form posts to `/api/contact`, which validates the message and sends it through [Resend](https://resend.com). The same code (`server/contactService.js`) runs on Vercel and in the local Express server.
+
+1. Create a Resend account with the address that should receive the messages. The default sender, `onboarding@resend.dev`, only delivers to the account owner's address. To send anywhere else, verify a domain in Resend and set `CONTACT_FROM_EMAIL`.
+2. Create an API key with **Sending access**.
+3. Local: copy `.env.example` to `.env` and fill in `RESEND_API_KEY`. Vercel: add the same names under Project > Settings > Environment Variables, then redeploy.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | Yes | Resend key. Server only: never prefix it with `VITE_`. |
+| `CONTACT_TO_EMAIL` | No | Recipient. Defaults to the address below. |
+| `CONTACT_FROM_EMAIL` | No | Sender. Defaults to `onboarding@resend.dev`. |
+| `CONTACT_WEBHOOK_URL` | No | Used instead of Resend when there is no Resend key. |
+
+Run the tests with `npm test`. They never send real email.
 
 ## Contact
 

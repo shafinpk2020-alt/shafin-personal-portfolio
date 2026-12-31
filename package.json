@@ -13,7 +13,8 @@
     "dev:server": "node server/index.js",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "test": "node --test server/contact.test.js"
   },
   "dependencies": {
     "express": "^4.21.2",

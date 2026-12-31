@@ -1476,18 +1476,302 @@
 }
 
 /* ---------- Services ---------- */
-.service-card {
+/* Two lights per service, as RGB triples: --a leads, --b answers from the far corner. */
+[data-service] {
+  --a: 52 211 153;
+  --b: 34 211 238;
+  --svc-ink: rgb(var(--a));
+  --svc-text: #c6d6d0;
+  --svc-base: linear-gradient(165deg, #10242c 0%, #0b1822 45%, #070f17 100%);
+  --svc-art: 0.34;
+}
+[data-service='security-assessment'] {
+  --b: 13 148 136;
+}
+[data-service='full-stack'] {
+  --a: 56 189 248;
+  --b: 59 130 246;
+}
+[data-service='soc-monitoring'] {
+  --a: 45 212 191;
+}
+[data-service='dashboard-ui'] {
+  --a: 34 211 238;
+  --b: 52 211 153;
+}
+[data-service='web-app-security'] {
+  --a: 74 222 128;
+  --b: 16 185 129;
+}
+[data-service='api-integration'] {
+  --a: 103 232 249;
+  --b: 45 212 191;
+}
+[data-service='database-design'] {
+  --a: 94 234 212;
+  --b: 56 189 248;
+}
+[data-theme='light'] [data-service] {
+  --a: 5 130 95;
+  --b: 8 125 155;
+  --svc-ink: #04583f;
+  --svc-text: var(--text-secondary);
+  --svc-base: linear-gradient(165deg, #ffffff, #f3faf7);
+  --svc-art: 0.24;
+}
+[data-theme='light'] [data-service='full-stack'],
+[data-theme='light'] [data-service='dashboard-ui'],
+[data-theme='light'] [data-service='api-integration'] {
+  --a: 8 115 150;
+  --b: 5 130 95;
+  --svc-ink: #074f68;
+}
+
+@property --svc-turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.service-card,
+[data-theme='light'] .service-card.glass-card {
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding: clamp(1.3rem, 2vw, 1.75rem);
+  border-color: transparent;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(75% 80% at 100% 0%, rgb(var(--a) / 0.17), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, rgb(var(--b) / 0.11), transparent 72%),
+    var(--svc-base);
+  background-origin: border-box;
+  box-shadow: 0 22px 44px -26px rgba(2, 8, 12, 0.85);
+  transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.service-card .project-links {
-  margin-top: auto;
-  padding-top: 1.3rem;
+[data-theme='light'] .service-card.glass-card {
+  box-shadow: 0 20px 38px -26px rgba(13, 42, 34, 0.45);
 }
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass edge: lit at two opposite corners, and the light travels round while the card is active. */
+.service-card::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from calc(-60deg + var(--svc-turn)) at 50% 50%,
+    rgb(var(--a) / 0.16),
+    rgb(var(--a) / 0.75) 14%,
+    rgb(var(--a) / 0.16) 30%,
+    rgb(var(--b) / 0.14) 50%,
+    rgb(var(--b) / 0.55) 64%,
+    rgb(var(--b) / 0.14) 80%,
+    rgb(var(--a) / 0.16)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@keyframes svc-turn {
+  to {
+    --svc-turn: 360deg;
+  }
+}
+
+.service-card > .service-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  color: var(--svc-ink);
+}
+/* Fine grid under the artwork, fading out before it reaches the text. */
+.service-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  background-image:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: 100% 0;
+  -webkit-mask-image: radial-gradient(90% 90% at 100% 0%, #000, transparent 75%);
+  mask-image: radial-gradient(90% 90% at 100% 0%, #000, transparent 75%);
+}
+.service-backdrop svg {
+  position: absolute;
+  top: -6px;
+  right: -14px;
+  width: min(290px, 76%);
+  height: auto;
+  opacity: var(--svc-art);
+  -webkit-mask-image: linear-gradient(215deg, #000 38%, transparent 72%);
+  mask-image: linear-gradient(215deg, #000 38%, transparent 72%);
+  transition: opacity 0.45s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.svc-dot {
+  fill: currentColor;
+  stroke: none;
+}
+.svc-live {
+  opacity: 0.7;
+  transition: opacity 0.45s;
+}
+.svc-sweep {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.22;
+}
+@keyframes svc-sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.service-icon {
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgb(var(--a) / 0.5);
+  border-radius: 1.05rem;
+  color: #f4fffb;
+  background:
+    radial-gradient(90% 70% at 25% 0%, rgba(255, 255, 255, 0.3), transparent 60%),
+    linear-gradient(145deg, rgb(var(--a) / 0.55), rgb(var(--b) / 0.28)),
+    #07141a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 12px 26px -10px rgb(var(--a) / 0.6);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s;
+}
+.service-icon svg {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .service-card h3 {
-  margin: 1.3rem 0 1rem;
-  font-size: 1.2rem;
+  margin: 1.35rem 0 0.95rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.38rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.service-card .feature-list {
+  color: var(--svc-text);
+}
+.service-card .feature-list li {
+  grid-template-columns: 22px 1fr;
+}
+.service-card .feature-list svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.08rem;
+  padding: 5px;
+  border-radius: 50%;
+  color: var(--svc-ink);
+  background: rgb(var(--a) / 0.14);
+  stroke-width: 3;
+}
+.service-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+.service-foot .btn {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.service-foot .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-120%);
+}
+.service-tools {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  /* One row high: a mark that doesn't fit wraps out of sight. */
+  height: 19px;
+  overflow: hidden;
+  color: var(--text-secondary);
+}
+
+/* The same states for a mouse over the card and a keyboard focus inside it. */
+@media (hover: hover) {
+  .service-card:hover {
+    --svc-art: 0.6;
+    box-shadow:
+      0 34px 60px -28px rgba(2, 8, 12, 0.95),
+      0 18px 50px -24px rgb(var(--a) / 0.5);
+  }
+  .service-card:hover::before {
+    animation: svc-turn 5s linear infinite;
+  }
+  .service-card:hover .service-backdrop svg {
+    transform: translate(calc((50% - var(--gx, 50%)) * 0.06), calc((50% - var(--gy, 50%)) * 0.06)) scale(1.04);
+  }
+  .service-card:hover .svc-live {
+    opacity: 1;
+  }
+  .service-card:hover .svc-sweep {
+    animation: svc-sweep 4s linear infinite;
+  }
+  .service-card:hover .service-icon {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 16px 34px -8px rgb(var(--a) / 0.85);
+  }
+  .service-card:hover .service-icon svg {
+    transform: scale(1.1);
+  }
+  .service-foot .btn:hover::before {
+    transform: translateX(260%);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.service-card:focus-within {
+  --svc-art: 0.6;
+}
+.service-card:focus-within .svc-live {
+  opacity: 1;
+}
+[data-theme='light'] .service-card:hover,
+[data-theme='light'] .service-card:focus-within {
+  --svc-art: 0.42;
+}
+
+.service-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 0.9rem;
+  padding-right: 3rem;
+}
+.service-modal-head .service-icon {
+  transform: none;
+}
+.service-modal-head h3 {
+  margin: 0.1rem 0 0;
 }
 
 /* ---------- Résumé ---------- */
@@ -1693,6 +1977,24 @@
   color: #ff8296;
   font-size: 0.88rem;
 }
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Spam trap: off screen rather than display:none, which scripts look for. */
+.form-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .form-note {
   display: flex;
   gap: 0.7rem;
@@ -1819,6 +2121,15 @@
   }
   .service-grid > :nth-child(n + 4) {
     grid-column: span 3;
+  }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .service-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* Seven cards in two columns: the last one takes the full row. */
+  .service-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
