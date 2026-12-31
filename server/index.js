@@ -1,9 +1,11 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
-import { checkRateLimit, validateContactPayload } from './validateContact.js';
+import { handleContact } from './contactService.js';
+
+// Local settings such as RESEND_API_KEY. On a host they come from its dashboard.
+if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
@@ -27,7 +29,7 @@ db.exec(`
 `);
 
 const insertStmt = db.prepare(`
-  INSERT INTO contact_messages (id, full_name, email, subject, message, created_at)
+  INSERT OR IGNORE INTO contact_messages (id, full_name, email, subject, message, created_at)
   VALUES (?, ?, ?, ?, ?, ?)
 `);
 
@@ -45,41 +47,23 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'shafin-portfolio-api' });
 });
 
-app.post('/api/contact', (req, res) => {
-  const ip = req.ip || 'unknown';
-  if (!checkRateLimit(ip)) {
-    return res.status(429).json({
-      success: false,
-      error: 'Too many submissions. Please wait a few minutes or email directly.',
-    });
-  }
-
-  const validation = validateContactPayload(req.body);
-  if (!validation.valid) {
-    return res.status(400).json({
-      success: false,
-      error: validation.error,
-    });
-  }
-
-  const { fullName, email, subject, message } = validation.data;
-
-  try {
-    const referenceId = `MSG-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-    const createdAt = new Date().toISOString();
-    insertStmt.run(referenceId, fullName, email, subject, message, createdAt);
-
-    return res.status(201).json({
-      success: true,
-      referenceId,
-      timestamp: createdAt,
-    });
-  } catch {
-    return res.status(500).json({
-      success: false,
-      error: 'Could not save inquiry right now. Please try Email Me directly.',
-    });
-  }
+app.post('/api/contact', async (req, res) => {
+  const result = await handleContact({
+    body: req.body,
+    ip: req.ip,
+    origin: req.get('origin'),
+    host: req.get('host'),
+    contentType: req.get('content-type'),
+    // Keep a local copy too. A database problem must not stop the email.
+    onAccepted: ({ referenceId, fullName, email, subject, message }) => {
+      try {
+        insertStmt.run(referenceId, fullName, email, subject, message, new Date().toISOString());
+      } catch (error) {
+        console.error(`Could not save a local copy of the message: ${error.message}`);
+      }
+    },
+  });
+  res.set(result.headers || {}).status(result.status).json(result.body);
 });
 
 // Serve built frontend if dist/ exists
@@ -90,6 +74,12 @@ if (fs.existsSync(DIST_DIR)) {
     res.sendFile(path.join(DIST_DIR, 'index.html'));
   });
 }
+
+// Malformed or oversized requests get JSON, never a stack trace.
+app.use((err, _req, res, _next) => {
+  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+  res.status(status).json({ success: false, error: status === 500 ? 'Something went wrong.' : 'Invalid request.' });
+});
 
 app.listen(PORT, () => {
   console.log(`Portfolio server listening on http://localhost:${PORT}`);

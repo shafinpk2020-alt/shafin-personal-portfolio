@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { AlertCircle, Check, CheckCircle2, Copy, ExternalLink, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { AlertCircle, Check, CheckCircle2, Copy, ExternalLink, LoaderCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { revealOnce, useGsap } from '../lib/scroll';
 import Heading3D from './Heading3D';
@@ -33,23 +33,39 @@ const INITIAL_FORM = {
   message: '',
 };
 
-const GOOGLE_FORM_ACTION =
-  'https://docs.google.com/forms/d/e/1FAIpQLSfE7omA9sRPOxPY7EuTUCj2MeCYlCoimTkiakMRP4eZaaSjbQ/formResponse';
+// Offered as a fallback when a message can't be sent.
 const GOOGLE_FORM_VIEW_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSfE7omA9sRPOxPY7EuTUCj2MeCYlCoimTkiakMRP4eZaaSjbQ/viewform';
 
-const GOOGLE_FORM_FIELDS = {
-  fullName: 'entry.1077408053',
-  email: 'entry.1065962161',
-  subject: 'entry.1143227313',
-  message: 'entry.195995741',
-};
+const SEND_FAILED = 'Your message could not be sent. Please try again, or use one of the options below.';
+
+/** Sends the message to our own API. Throws unless the server confirms delivery was accepted. */
+async function sendMessage(payload) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 20000);
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const reply = await res.json().catch(() => ({}));
+    if (!res.ok || reply.success !== true) {
+      throw Object.assign(new Error(reply.error || SEND_FAILED), { fromServer: true, field: reply.field });
+    }
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+const newSubmissionId = () => window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 const FIELDS = [
-  { key: 'fullName', label: 'Full name', type: 'text', placeholder: 'Your full name', autoComplete: 'name' },
-  { key: 'email', label: 'Email', type: 'email', placeholder: 'you@example.com', autoComplete: 'email' },
-  { key: 'subject', label: 'Subject', type: 'text', placeholder: 'Internship, collaboration or question' },
-  { key: 'message', label: 'Message', placeholder: 'Write your message here' },
+  { key: 'fullName', label: 'Full name', type: 'text', placeholder: 'Your full name', autoComplete: 'name', maxLength: 120 },
+  { key: 'email', label: 'Email', type: 'email', placeholder: 'you@example.com', autoComplete: 'email', maxLength: 160 },
+  { key: 'subject', label: 'Subject', type: 'text', placeholder: 'Internship, collaboration or question', maxLength: 180 },
+  { key: 'message', label: 'Message', placeholder: 'Write your message here', maxLength: 4000 },
 ];
 
 export default function Contact() {
@@ -59,6 +75,11 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmationPopup, setConfirmationPopup] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const sendingRef = useRef(false);
+  const trapRef = useRef(null);
+  const openedAt = useRef(Date.now());
+  const submissionId = useRef(newSubmissionId());
 
   const ref = useRef(null);
   useGsap(ref, () => {
@@ -107,6 +128,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sendingRef.current) return;
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -120,45 +142,36 @@ export default function Contact() {
       return;
     }
 
+    sendingRef.current = true;
     setSubmitting(true);
     setStatus({ type: 'idle', message: '' });
 
+    const message = {
+      fullName: form.fullName.trim(),
+      email: form.email.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    };
+
     try {
-      const submittedSnapshot = {
-        fullName: form.fullName.trim(),
-        email: form.email.trim(),
-        subject: form.subject.trim(),
-      };
-
-      const payload = new URLSearchParams();
-      payload.append(GOOGLE_FORM_FIELDS.fullName, submittedSnapshot.fullName);
-      payload.append(GOOGLE_FORM_FIELDS.email, submittedSnapshot.email);
-      payload.append(GOOGLE_FORM_FIELDS.subject, submittedSnapshot.subject);
-      payload.append(GOOGLE_FORM_FIELDS.message, form.message.trim());
-
-      await fetch(GOOGLE_FORM_ACTION, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
-        },
-        body: payload.toString(),
+      await sendMessage({
+        ...message,
+        website: trapRef.current?.value || '',
+        elapsedMs: Date.now() - openedAt.current,
+        // Unchanged retries reuse this, so a lost reply never means two emails.
+        submissionId: submissionId.current,
       });
-
-      setConfirmationPopup(submittedSnapshot);
-      setStatus({
-        type: 'success',
-        message: 'Your message has been sent via Google Forms. Thank you for reaching out!',
-      });
+      submissionId.current = newSubmissionId();
+      setConfirmationPopup(message);
+      setStatus({ type: 'success', message: 'Your message has been sent. Thank you for reaching out!' });
       setForm(INITIAL_FORM);
       setErrors({});
-    } catch {
-      setStatus({
-        type: 'server-error',
-        message:
-          'Unable to reach Google Forms right now. Please open the form directly or use Email Me below.',
-      });
+    } catch (error) {
+      // The draft stays in the form, so nothing has to be typed again.
+      if (error.field) setErrors({ [error.field]: error.message });
+      setStatus({ type: 'server-error', message: error.fromServer ? error.message : SEND_FAILED });
     } finally {
+      sendingRef.current = false;
       setSubmitting(false);
     }
   };
@@ -258,9 +271,9 @@ export default function Contact() {
           </div>
         </TiltCard>
 
-        <form onSubmit={handleSubmit} noValidate className="glass-card contact-panel contact-form">
+        <form onSubmit={handleSubmit} noValidate aria-busy={submitting} className="glass-card contact-panel contact-form">
           <h3>Send a message</h3>
-          {FIELDS.map(({ key, label, type, placeholder, autoComplete }) => {
+          {FIELDS.map(({ key, label, type, placeholder, autoComplete, maxLength }) => {
             const Input = type ? 'input' : 'textarea';
             return (
               <div key={key} className="field">
@@ -271,6 +284,7 @@ export default function Contact() {
                   type={type}
                   rows={type ? undefined : 5}
                   autoComplete={autoComplete}
+                  maxLength={maxLength}
                   value={form[key]}
                   onChange={handleChange(key)}
                   placeholder={placeholder}
@@ -287,6 +301,12 @@ export default function Contact() {
               </div>
             );
           })}
+
+          {/* Hidden from people and screen readers. Only automated scripts fill it in. */}
+          <div className="form-trap" aria-hidden="true">
+            <label htmlFor="contact-website">Leave this empty</label>
+            <input ref={trapRef} id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
 
           {status.type === 'success' && (
             <p role="status" className="form-note form-note-ok">
@@ -317,7 +337,7 @@ export default function Contact() {
 
           <Magnetic className="magnetic-block" pull={0.1}>
             <button type="submit" disabled={submitting} className="btn btn-primary btn-send">
-              <Send size={17} />
+              {submitting ? <LoaderCircle size={17} className="spin" /> : <Send size={17} />}
               {submitting ? 'Sending…' : 'Send message'}
             </button>
           </Magnetic>
